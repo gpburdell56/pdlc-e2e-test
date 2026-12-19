@@ -7,7 +7,9 @@ Types: **domain term** (a concept in the problem space), **actor** (a person, ro
 | Term | Type | Definition | Owning spec |
 | --- | --- | --- | --- |
 | Caller | actor | Python code, written by a developer, that imports textkit and calls its public functions. | |
+| Slug | domain term | A non-empty `str` of lowercase ASCII letters and digits in runs joined by single hyphens, with no hyphen at the start or end. | [001-slugs](001-slugs/spec.md) |
 | Text | domain term | The `str` value a textkit function takes as input. | |
+| Title | domain term | A human-readable `str` that a Caller wants to turn into a Slug. | [001-slugs](001-slugs/spec.md) |
 | Word | domain term | A maximal run of non-whitespace characters in a Text. | |
 | Word count | domain term | The number of Words in a Text; 0 for an empty or all-whitespace Text. | |
 
