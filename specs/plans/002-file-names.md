@@ -60,7 +60,7 @@ Callers that save documents under their Titles get one call, `file_name`, that m
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (G1) Tests and code for `split_runs` in `textkit/_runs.py`: Runs in order, NFC (both forms of an accent), `lower` flag, non-ASCII kept, underscores and punctuation separate, empty list for no letters or digits
+- [x] (G1) Tests and code for `split_runs` in `textkit/_runs.py`: Runs in order, NFC (both forms of an accent), `lower` flag, non-ASCII kept, underscores and punctuation separate, empty list for no letters or digits
 - [ ] (G2) Tests and code for `fit_runs`: fits whole Runs, exact limit, over-long first Run cut hard, any joiner
 - [ ] (001 AC1–AC4) Refactor `slugify` to use `split_runs(title, lower=True)` and `fit_runs(runs, "-", _MAX_LENGTH)`; `tests/test_slugs.py` stays green without changes
 - [ ] (AC1, AC6) `file_name` in `textkit/file_names.py`, exported from `textkit`: Runs in original case joined by `_`; `ValueError` with the Title's `repr` for no letters or digits
