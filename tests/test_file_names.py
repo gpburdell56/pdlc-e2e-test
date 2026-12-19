@@ -136,3 +136,14 @@ class FileNameTest(unittest.TestCase):
         result = file_name(title, existing)
         self.assertEqual(result, "X" * 47 + "_12")
         self.assertLessEqual(len(result), 50)
+
+    def test_ac5_clash_uses_casefold_not_lower(self):
+        self.assertEqual(file_name("Stra\u00dfe", ["STRASSE"]), "Stra\u00dfe_2")
+
+    def test_ac5_candidate_name_is_nfc_normalized_before_matching(self):
+        # U+F900 is a letter that NFC turns into U+8C48; casefold() alone
+        # leaves it as it is.
+        self.assertEqual(
+            file_name("Report", ["Report.\u8c48"], extension=".\uf900"),
+            "Report_2.\uf900",
+        )
