@@ -158,7 +158,7 @@ class EmptySlugTest(unittest.TestCase):
     def assert_raises_empty(self, title):
         with self.assertRaises(ValueError) as caught:
             slugify(title)
-        self.assertEqual(str(caught.exception), EMPTY_MESSAGE)
+        self.assertEqual(str(caught.exception), EMPTY_MESSAGE + ": " + repr(title))
 
     def test_ac4_empty_string(self):
         self.assert_raises_empty("")
@@ -171,6 +171,26 @@ class EmptySlugTest(unittest.TestCase):
 
     def test_ac4_no_ascii_form_only(self):
         self.assert_raises_empty("日本")
+
+    def test_ac4_message_shows_title_as_given_not_casefolded(self):
+        self.assert_raises_empty("Ж!")
+
+    def test_ac4_message_examples_from_spec(self):
+        with self.assertRaises(ValueError) as caught:
+            slugify("!!!")
+        self.assertEqual(
+            str(caught.exception),
+            "title has no letters or digits that can appear in a slug: '!!!'",
+        )
+        with self.assertRaises(ValueError) as caught:
+            slugify("")
+        self.assertEqual(
+            str(caught.exception),
+            "title has no letters or digits that can appear in a slug: ''",
+        )
+
+    def test_ac4_long_title_appears_in_full(self):
+        self.assert_raises_empty("!" * 500)
 
 
 class NonStringTest(unittest.TestCase):

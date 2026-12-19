@@ -16,7 +16,8 @@ def slugify(title: str, *, max_length: int | None = 50) -> str:
 
     Raises TypeError if title is not a str or max_length is not an int or None
     (bool included), ValueError if max_length is below 1, and ValueError if
-    title has no letters or digits that can appear in a slug.
+    title has no letters or digits that can appear in a slug; that message ends
+    with repr() of title as given.
     """
     if not isinstance(title, str):
         raise TypeError(f"title must be a str, not {type(title).__name__}")
@@ -29,7 +30,7 @@ def slugify(title: str, *, max_length: int | None = 50) -> str:
     folded = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
     runs = re.findall(r"[a-z0-9]+", folded)
     if not runs:
-        raise ValueError("title has no letters or digits that can appear in a slug")
+        raise ValueError(f"title has no letters or digits that can appear in a slug: {title!r}")
     slug = "-".join(runs)
     if max_length is None or len(slug) <= max_length:
         return slug

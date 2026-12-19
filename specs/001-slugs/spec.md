@@ -21,7 +21,7 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 
 **Alternatives and failures**
 - The *Title* has letters with no ASCII form, such as `"Tokyo 日本 2026"`: the **Library user** gets `tokyo-2026`. → AC3
-- The *Title* has no letters or digits that can appear in a *Slug*, such as `""`, `"!!!"` or `"日本"`: the **Library user** gets a `ValueError` and picks their own fallback, such as an id. → AC4
+- The *Title* has no letters or digits that can appear in a *Slug*, such as `""`, `"!!!"` or `"日本"`: the **Library user** gets a `ValueError` whose message shows that *Title*, and picks their own fallback, such as an id. → AC4
 - The **Library user** passes something that is not a string, such as `None` or `123`: they get a `TypeError`. → AC5
 - The *Title* is long: the **Library user** gets a *Slug* of at most 50 characters that ends on a whole *Slug part*. → AC6
 - The first *Slug part* alone is longer than the limit: the **Library user** gets that part cut at the limit. → AC7
@@ -49,7 +49,8 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 ### AC4 — A Title with nothing usable raises ValueError
 - **Given** a *Title* with no letters or digits that can appear in a *Slug* after AC2, such as `""`, `"   "`, `"!!!"` or `"日本"`
 - **When** the **Library user** calls `slugify(title)`
-- **Then** it raises `ValueError` with the message `title has no letters or digits that can appear in a slug`
+- **Then** it raises `ValueError` with the message `title has no letters or digits that can appear in a slug: ` followed by `repr()` of the *Title* as given, in full
+- **And** `slugify("!!!")` gives the message `title has no letters or digits that can appear in a slug: '!!!'`, and `slugify("")` gives `title has no letters or digits that can appear in a slug: ''`
 
 ### AC5 — Input that is not a string raises TypeError
 - **Given** a value that is not a `str`, such as `None`, `123` or `b"bytes"`
@@ -100,7 +101,7 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
    If `max_length` is not `None` and is a `bool` or not an `int`, raise `TypeError(f"max_length must be an int or None, not {type(max_length).__name__}")`; if it is an `int` below 1, raise `ValueError(f"max_length must be at least 1, not {max_length}")` (AC9). Both checks run before step 4.
 2. `casefold()` the title (so `ß` becomes `ss`), normalise it with `unicodedata.normalize("NFKD", ...)`, then drop characters where `unicodedata.combining(ch)` is non-zero (AC2).
 3. Find runs with `re.findall(r"[a-z0-9]+", ...)`; every other character, including letters with no ASCII form, separates runs (AC1, AC3).
-4. If there are no runs, raise `ValueError("title has no letters or digits that can appear in a slug")` (AC4); otherwise `slug = "-".join(runs)` (AC1).
+4. If there are no runs, raise `ValueError(f"title has no letters or digits that can appear in a slug: {title!r}")`, using the original `title`, not the folded one (AC4); otherwise `slug = "-".join(runs)` (AC1).
 5. If `max_length` is `None` or `len(slug) <= max_length`, return `slug` (AC6, AC8). If `len(runs[0]) > max_length`, return `runs[0][:max_length]` (AC7). Otherwise add whole runs from the start while the joined length stays within `max_length`, and return them joined by hyphens (AC6).
 
 `README.md` describes `slugify`, including `max_length` and its default (constitution: definition of done).

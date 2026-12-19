@@ -14,7 +14,7 @@ slugify("abcdef ghi", max_length=3)         # "abc"
 slugify("a long title", max_length=None)    # "a-long-title", never shortened
 ```
 
-- Raises `ValueError` if the title has no letters or digits that can appear in a slug (e.g. `""`, `"!!!"`, `"日本"`).
+- Raises `ValueError` if the title has no letters or digits that can appear in a slug (e.g. `""`, `"!!!"`, `"日本"`). The message includes the title, e.g. `title has no letters or digits that can appear in a slug: '!!!'`.
 - Raises `TypeError` if the title is not a `str`.
 - Raises `TypeError` if `max_length` is not an `int` or `None` (`bool` included), e.g. `max_length must be an int or None, not str`.
 - Raises `ValueError` if `max_length` is below 1, e.g. `max_length must be at least 1, not 0`. This is checked before the title's content.
