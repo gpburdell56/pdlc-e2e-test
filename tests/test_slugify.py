@@ -64,3 +64,7 @@ class SlugifyTest(unittest.TestCase):
     def test_ac4_long_title_is_cut_after_last_whole_slug_word(self):
         title = "How to configure the network settings on a Raspberry Pi for remote access"
         self.assertEqual(slugify(title), "how-to-configure-the-network-settings-on-a")
+
+    def test_ac4_slug_word_ending_at_character_50_is_kept_without_hyphen(self):
+        title = "a" * 24 + " " + "b" * 25 + " c"
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
