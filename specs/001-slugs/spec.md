@@ -16,8 +16,8 @@ textkit turns a **Title** into a **Slug** of at most 50 characters that a **Call
 - Checking that the **Title** is a string; the type hints say it is.
 
 ## User journey
-1. The **Caller** passes a **Title** such as `"Hello, World!"` to `slugify`. → AC1
-2. The **Caller** gets back the **Slug** `"hello-world"` and uses it in a URL. → AC1
+1. The **Caller** passes one string, the **Title**, such as `"Hello, World!"`, to `slugify`, and gets back one string, its **Slug**: `"hello-world"`. → AC1
+2. The **Caller** uses the **Slug** in a URL. → AC1
 3. The **Caller** passes a **Title** with accented letters, such as `"Café"`, and gets `"cafe"`. → AC2
 4. The **Caller** passes a long **Title**, such as a full article heading, and gets a **Slug** of at most 50 characters that ends with a whole **Slug word**. → AC4
 
