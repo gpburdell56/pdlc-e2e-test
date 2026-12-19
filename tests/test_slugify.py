@@ -40,9 +40,9 @@ class SlugifyTest(unittest.TestCase):
     def test_ac3_drops_curly_apostrophe(self):
         self.assertEqual(slugify("Don’t Panic"), "dont-panic")
 
-    def assert_no_slug(self, title):
+    def assert_no_slug(self, title, **kwargs):
         with self.assertRaises(ValueError) as caught:
-            slugify(title)
+            slugify(title, **kwargs)
         self.assertEqual(
             str(caught.exception),
             "Title has no ASCII letters or digits to make a slug from",
@@ -65,3 +65,50 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac4_apostrophes_only_title_raises_value_error(self):
         self.assert_no_slug("'’")
+
+    def test_ac4_unusable_title_with_max_length_raises_value_error(self):
+        self.assert_no_slug("!!!", max_length=1)
+        self.assert_no_slug("日本語", max_length=50)
+
+    def test_ac5_slug_under_max_length_is_unchanged(self):
+        self.assertEqual(slugify("Hello, World!", max_length=20), "hello-world")
+
+    def test_ac5_slug_exactly_at_max_length_is_unchanged(self):
+        self.assertEqual(slugify("Hello, World!", max_length=11), "hello-world")
+
+    def test_ac5_d4_long_slug_without_max_length_is_not_capped(self):
+        title = " ".join(["word"] * 40)
+        self.assertEqual(slugify(title), "-".join(["word"] * 40))
+
+    def test_ac5_cut_inside_a_group_drops_that_group(self):
+        self.assertEqual(
+            slugify("A Very Long Title About Slugs", max_length=12), "a-very-long"
+        )
+
+    def test_ac5_cut_right_after_a_group_drops_only_the_hyphen(self):
+        self.assertEqual(slugify("hello world", max_length=5), "hello")
+
+    def test_ac5_keeps_several_whole_groups_ending_at_the_limit(self):
+        self.assertEqual(slugify("A Very Long Title", max_length=11), "a-very-long")
+
+    def test_ac6_first_group_longer_than_max_length_is_cut(self):
+        self.assertEqual(
+            slugify("Supercalifragilistic day", max_length=5), "super"
+        )
+
+    def test_ac6_max_length_1_keeps_first_character(self):
+        self.assertEqual(slugify("Hello World", max_length=1), "h")
+
+    def assert_bad_max_length(self, title, max_length):
+        with self.assertRaises(ValueError) as caught:
+            slugify(title, max_length=max_length)
+        self.assertEqual(str(caught.exception), "max_length must be 1 or more")
+
+    def test_ac7_max_length_0_raises_value_error(self):
+        self.assert_bad_max_length("Hello World", 0)
+
+    def test_ac7_negative_max_length_raises_value_error(self):
+        self.assert_bad_max_length("Hello World", -5)
+
+    def test_ac7_max_length_checked_before_title(self):
+        self.assert_bad_max_length("!!!", 0)
