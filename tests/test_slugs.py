@@ -51,6 +51,9 @@ class SlugifyTest(unittest.TestCase):
         self.assertLessEqual(len(slug), 50)
         self.assertEqual(slug, "-".join(["ab3"] * 12))
 
+    def test_ac3_first_run_over_50_is_cut_hard(self):
+        self.assertEqual(slugify("a" * 60 + " b"), "a" * 50)
+
     def test_ac4_rejects_empty_title(self):
         with self.assertRaisesRegex(ValueError, "no letters or digits"):
             slugify("")

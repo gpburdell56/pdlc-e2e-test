@@ -18,7 +18,7 @@ def slugify(title: str) -> str:
     runs = "".join(c if c.isalnum() else " " for c in text).split()
     if not runs:
         raise ValueError("title has no letters or digits")
-    slug = runs[0]
+    slug = runs[0][:_MAX_LENGTH]
     for run in runs[1:]:
         if len(slug) + 1 + len(run) > _MAX_LENGTH:
             break
