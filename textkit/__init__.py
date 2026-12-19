@@ -11,7 +11,8 @@ def slugify(title: str, *, max_length: int | None = None) -> str:
     """Turn a Title into a Slug of lowercase ASCII letters and digits joined by hyphens.
 
     Accented letters are folded to ASCII, apostrophes are dropped and other
-    non-ASCII characters are left out. Raises ValueError if nothing is left.
+    non-ASCII characters are left out. Raises ValueError if nothing is left;
+    its message includes the Title as given, shown with repr().
 
     If max_length is given, the Slug has at most that many characters: it keeps
     the leading whole groups that fit, and if the first group alone is too long,
@@ -24,7 +25,9 @@ def slugify(title: str, *, max_length: int | None = None) -> str:
     ascii_title = folded.encode("ascii", "ignore").decode("ascii")
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_title.lower()).strip("-")
     if not slug:
-        raise ValueError("Title has no ASCII letters or digits to make a slug from")
+        raise ValueError(
+            f"Title has no ASCII letters or digits to make a slug from: {title!r}"
+        )
     if max_length is not None and len(slug) > max_length:
         head = slug[: max_length + 1]
         if "-" in head:

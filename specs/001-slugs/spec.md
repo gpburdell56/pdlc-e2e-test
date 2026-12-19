@@ -23,7 +23,7 @@
 4. **Caller** passes a long Title with a maximum length, such as `max_length=50`, and gets a Slug of at most that many characters that ends on a whole group → AC5
 
 **Alternatives and failures**
-- The Title has no letters or digits that can be written in ASCII: the **Caller** gets a `ValueError`, catches it and asks for another Title → AC4
+- The Title has no letters or digits that can be written in ASCII: the **Caller** gets a `ValueError` whose message shows that Title, catches it and asks for another Title → AC4
 - The first group of the Slug alone is longer than the maximum length: the **Caller** gets that group cut to the maximum length → AC6
 - The **Caller** passes a maximum length below 1: they get a `ValueError` → AC7
 
@@ -50,7 +50,7 @@
 ### AC4 — No usable characters raises ValueError
 - **Given** a Title with no ASCII letters or digits after accented letters are folded (AC2), such as `""`, `"   "`, `"!!!"` or `"日本語"`
 - **When** the Caller calls `slugify(title)`, or `slugify(title, max_length=n)` with `n` of 1 or more
-- **Then** it raises `ValueError` with the message `"Title has no ASCII letters or digits to make a slug from"`
+- **Then** it raises `ValueError` whose message is `"Title has no ASCII letters or digits to make a slug from: "` followed by `repr(title)`, the Title as given, so `"!!!"` gives `Title has no ASCII letters or digits to make a slug from: '!!!'` and `""` gives `Title has no ASCII letters or digits to make a slug from: ''`
 
 ### AC5 — A capped Slug keeps the leading whole groups that fit
 - **Given** a Title whose Slug under AC1–AC3 has a first group of `n` characters or fewer, and a maximum length `n` of 1 or more
@@ -83,7 +83,7 @@
 **Components used:** none
 
 - **API:** `slugify(title: str, *, max_length: int | None = None) -> str` in `textkit/__init__.py`, with type hints and a docstring, next to `word_count`. Standard library only (`unicodedata`, `re`).
-- **Flow:** if `max_length` is not `None` and below 1, raise `ValueError`; remove `'` and `’`; apply Unicode NFKD to the Title and encode it to ASCII, ignoring what doesn't fit (this splits `é` into `e` plus an accent mark and drops the mark); lower-case; replace each run of characters outside `a-z0-9` with one hyphen; strip hyphens from both ends; raise `ValueError` if the result is empty.
+- **Flow:** if `max_length` is not `None` and below 1, raise `ValueError`; remove `'` and `’`; apply Unicode NFKD to the Title and encode it to ASCII, ignoring what doesn't fit (this splits `é` into `e` plus an accent mark and drops the mark); lower-case; replace each run of characters outside `a-z0-9` with one hyphen; strip hyphens from both ends; raise `ValueError` if the result is empty, with the original `title` (not the folded one) in its message.
 - **Cap:** if `max_length` is set and the Slug is longer, take its first `max_length + 1` characters. If that has a hyphen, keep everything before the last hyphen; if not, keep the first `max_length` characters (AC6). Looking one character past the limit means a group that ends exactly at the limit is kept whole.
 - **Risks:** letters such as `ß`, `ø` and `ł` have no NFKD decomposition, so they are left out (`"Straße"` gives `"strae"`, `"Ørsted"` gives `"rsted"`). This follows D1 and AC2; a Caller who needs these letters spelled out needs a later change.
 - **README:** `README.md` names `slugify` with a one-line example, and a second example with `max_length`, as the constitution's definition of done requires.
