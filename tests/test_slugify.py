@@ -43,14 +43,23 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("日本語 x"), "x")
 
     def test_ac3_empty_title_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "letters or digits"):
+        with self.assertRaisesRegex(ValueError, "letters or digits") as cm:
             slugify("")
+        self.assertIn(repr(""), str(cm.exception))
 
     def test_ac3_title_without_usable_characters_is_rejected(self):
         for title in ["   ", "!!!", "日本語"]:
             with self.subTest(title=title):
-                with self.assertRaisesRegex(ValueError, "letters or digits"):
+                with self.assertRaisesRegex(ValueError, "letters or digits") as cm:
                     slugify(title)
+                self.assertIn(repr(title), str(cm.exception))
+
+    def test_ac3_message_shows_the_title_as_given(self):
+        # NFKD turns "…" into "...": the message must show the Title as passed.
+        with self.assertRaisesRegex(ValueError, "letters or digits") as cm:
+            slugify("…")
+        self.assertIn(repr("…"), str(cm.exception))
+        self.assertNotIn(repr("..."), str(cm.exception))
 
     def test_ac4_none_is_rejected_naming_its_type(self):
         with self.assertRaisesRegex(TypeError, "NoneType"):

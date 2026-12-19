@@ -27,7 +27,7 @@
 - The first Slug part alone is longer than the limit (a 60-letter word): the Caller gets that Slug part cut at the limit. → AC5
 - The Caller passes `max_length=20` for a shorter Slug (→ AC5), or `max_length=None` for no limit (→ AC6).
 - The Caller passes a `max_length` that isn't an `int` or `None`, or is below 1: the Caller gets a TypeError or a ValueError. → AC7
-- The Title has nothing that can go in a Slug (`""`, `"!!!"`, `"日本語"`): the Caller gets a ValueError. → AC3
+- The Title has nothing that can go in a Slug (`""`, `"!!!"`, `"日本語"`): the Caller gets a ValueError whose message shows that Title. → AC3
 - The Caller passes something that isn't a `str` (`None`, `b"abc"`): the Caller gets a TypeError. → AC4
 
 ## Requirements & acceptance criteria
@@ -45,7 +45,7 @@
 ### AC3 — A Title with no usable characters is rejected
 - **Given** a Title that would give an empty Slug, because it holds no ASCII letter or digit once characters are replaced by their plain ASCII form
 - **When** the Caller calls `slugify(title)`
-- **Then** it raises ValueError with a message that says the Title has no letters or digits that can make a Slug.
+- **Then** it raises ValueError with a message that says the Title has no letters or digits that can make a Slug, and shows the whole Title as given, as Python's `repr` writes it (so `''` and `'   '` are visible).
 
 ### AC4 — Input that isn't a str is rejected
 - **Given** a value that isn't a `str`
@@ -86,7 +86,7 @@
   1. If `title` isn't a `str`, raise `TypeError`. Then check `max_length` (D8): if it is not `None` and `type(max_length) is not int`, raise `TypeError` naming its type; if it is below 1, raise `ValueError`. `type(...) is int` rather than `isinstance` rejects `True` and `False`.
   2. `unicodedata.normalize("NFKD", title)` gives each character's compatibility decomposition (`é` → `e` plus an accent mark, `ﬁ` → `fi`, `²` → `2`). Remove the accent marks: the characters for which `unicodedata.combining(c)` is non-zero.
   3. Lowercase the result, then split it with `re.split(r"[^a-z0-9]+", ...)` and join the non-empty parts with `"-"`. Any non-ASCII character left after step 2 matches `[^a-z0-9]`, so it separates words (D1): `"a日b"` gives `"a-b"`, `"日本語 x"` gives `"x"`.
-  4. If the result is empty, raise `ValueError`.
+  4. If the result is empty, raise `ValueError`, with `{title!r}` in the message: the `title` argument, not the text after steps 2 and 3.
   5. If `max_length` is not `None` and the Slug is longer than it, cut it (AC5, D7): starting from the first Slug part, keep each next one while the joined length stays within `max_length`. If not even the first Slug part fits, return its first `max_length` characters. Every Slug part is ASCII, so the length counts the Slug's characters, not the Title's.
 - Don't use `.encode("ascii", "ignore")` in step 2: it removes characters with no ASCII form before step 3 sees them, which joins words (`"a日b"` → `"ab"`) and breaks D1.
 - `README.md` mentions `slugify`, its 50-character default limit and `max_length` (constitution: Definition of done, additions).

@@ -32,7 +32,7 @@ def slugify(title: str, max_length: int | None = 50) -> str:
     parts = [part for part in re.split(r"[^a-z0-9]+", plain.lower()) if part]
     slug = "-".join(parts)
     if not slug:
-        raise ValueError("title has no letters or digits that can make a slug")
+        raise ValueError(f"title {title!r} has no letters or digits that can make a slug")
     if max_length is not None and len(slug) > max_length:
         kept = parts[0][:max_length]
         for part in parts[1:]:
