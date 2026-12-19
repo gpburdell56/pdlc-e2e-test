@@ -8,6 +8,7 @@ Types: **domain term** (a concept in the problem space), **actor** (a person, ro
 | --- | --- | --- | --- |
 | Library user | actor | A Python developer who imports textkit and calls its functions. | |
 | Slug | domain term | A URL-safe identifier made from a *Title*: lowercase ASCII letters and digits, in runs joined by single hyphens. | [001-slugs](001-slugs/spec.md) |
+| Slug part | domain term | A run of lowercase ASCII letters and digits in a *Slug*, with a hyphen, the start or the end of the *Slug* on each side. | [001-slugs](001-slugs/spec.md) |
 | Text | domain term | The string a textkit function takes as input. | |
 | Title | domain term | A *Text* written for people, from which a *Slug* is made. | [001-slugs](001-slugs/spec.md) |
 | Word | domain term | A maximal run of non-whitespace characters in a *Text*. | |
