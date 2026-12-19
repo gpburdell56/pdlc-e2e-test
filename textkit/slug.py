@@ -1,5 +1,4 @@
-import re
-import unicodedata
+from ._names import ascii_parts, check_max_length, join_within
 
 
 def slugify(title: str, max_length: int | None = 50) -> str:
@@ -20,24 +19,8 @@ def slugify(title: str, max_length: int | None = 50) -> str:
     """
     if not isinstance(title, str):
         raise TypeError(f"title must be a str, not {type(title).__name__}")
-    if max_length is not None:
-        if type(max_length) is not int:
-            raise TypeError(
-                f"max_length must be an int or None, not {type(max_length).__name__}"
-            )
-        if max_length < 1:
-            raise ValueError("max_length must be at least 1")
-    decomposed = unicodedata.normalize("NFKD", title)
-    plain = "".join(c for c in decomposed if not unicodedata.combining(c))
-    parts = [part for part in re.split(r"[^a-z0-9]+", plain.lower()) if part]
-    slug = "-".join(parts)
-    if not slug:
+    check_max_length(max_length)
+    parts = [part.lower() for part in ascii_parts(title)]
+    if not parts:
         raise ValueError(f"title {title!r} has no letters or digits that can make a slug")
-    if max_length is not None and len(slug) > max_length:
-        kept = parts[0][:max_length]
-        for part in parts[1:]:
-            if len(kept) + 1 + len(part) > max_length:
-                break
-            kept += "-" + part
-        slug = kept
-    return slug
+    return join_within(parts, "-", max_length)
