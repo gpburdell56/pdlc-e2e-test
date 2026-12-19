@@ -45,7 +45,15 @@ class SlugifyTest(unittest.TestCase):
             slugify(title, **kwargs)
         self.assertEqual(
             str(caught.exception),
-            "Title has no ASCII letters or digits to make a slug from",
+            "Title has no ASCII letters or digits to make a slug from: " + repr(title),
+        )
+
+    def test_ac4_message_shows_title_as_in_spec_example(self):
+        with self.assertRaises(ValueError) as caught:
+            slugify("!!!")
+        self.assertEqual(
+            str(caught.exception),
+            "Title has no ASCII letters or digits to make a slug from: '!!!'",
         )
 
     def test_ac4_empty_title_raises_value_error(self):
