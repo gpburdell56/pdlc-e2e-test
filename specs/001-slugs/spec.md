@@ -1,0 +1,61 @@
+# Capability 001: Slugs
+
+> Living spec: it describes the current state of this capability. Terms are defined in `specs/glossary.md`; use them exactly and don't define terms here. Shared components are specified in `specs/components/` and referenced, not restated. Tasks are in each change's plan in `specs/plans/` on its branch; open problems are `finding` issues in the tracker; the record of changes and history are in git. `/build` always works from the current version. Keep within the Spec limits (defaults in `.claude/rules/pdlc.md`, overrides in `specs/constitution.md`).
+
+## Summary
+textkit turns a **Title** into a **Slug** that a **Caller** can put in a URL path, a file name or an anchor. The same **Title** always gives the same **Slug**. A **Title** that can't give a usable **Slug** raises an error instead of giving an empty string.
+
+## Goals
+- One predictable rule for punctuation, repeated spaces, accents and hyphens at either end.
+- A loud failure for a **Title** with nothing to keep, so no broken URL is built from it.
+
+## Non-goals
+- A maximum **Slug** length.
+- Keeping letters that have no ASCII form, such as Japanese or Greek letters.
+- Checking that the **Title** is a string; the type hints say it is.
+
+## User journey
+1. The **Caller** passes a **Title** such as `"Hello, World!"` to `slugify`. → AC1
+2. The **Caller** gets back the **Slug** `"hello-world"` and uses it in a URL. → AC1
+3. The **Caller** passes a **Title** with accented letters, such as `"Café"`, and gets `"cafe"`. → AC2
+
+**Alternatives and failures**
+- The **Title** has no ASCII letters or digits once accents are removed (`""`, `"   "`, `"!?"`, `"日本"`): the **Caller** gets a `ValueError` and can choose a fallback. → AC3
+
+## Requirements & acceptance criteria
+
+### AC1 — Slug rule
+- **Given** a **Title** that has at least one ASCII letter or digit once accents are removed (AC2)
+- **When** the **Caller** calls `slugify` with it
+- **Then** the result is those ASCII letters, lowercased, and digits, in order; each run of other characters between two of them becomes one hyphen, and the result has no hyphen at the start or end
+
+### AC2 — Accents are folded
+- **Given** a **Title** with letters that carry accents, such as `é` or `Ü`, or other non-ASCII characters, such as `日`, `ß`, `ﬁ` or `²`
+- **When** the **Caller** calls `slugify` with it
+- **Then** each accented letter counts as its letter without the accent (`"Café"` gives `"cafe"`), and each other non-ASCII character counts as a separator, like punctuation
+
+### AC3 — Nothing to keep is an error
+- **Given** a **Title** with no ASCII letters or digits once accents are removed, such as an empty, whitespace-only or punctuation-only **Title**
+- **When** the **Caller** calls `slugify` with it
+- **Then** `slugify` raises `ValueError` with a message saying the **Title** has no ASCII letters or digits
+
+## Decisions
+- **D1 — Fold accents, treat other non-ASCII characters as separators.** Chosen over keeping all Unicode letters and digits, and over dropping all non-ASCII without folding, because URL slugs are conventionally ASCII and folding keeps common Latin titles readable. Only accents fold: compatibility forms such as `ﬁ`, `²` or fullwidth `Ａ` are separators, chosen over folding them too (Unicode NFKD) because the narrower rule is easier to predict.
+- **D2 — Every character that isn't an ASCII letter or digit is a separator, apostrophes included.** Chosen over dropping apostrophes (`"dont-stop"`) because one rule for all such characters is easier to predict.
+- **D3 — Raise `ValueError` when nothing is left.** Chosen over returning an empty string or a placeholder such as `"untitled"` because an empty **Slug** builds a broken URL silently, and the **Caller** knows best what fallback fits.
+- **D4 — No length limit.** Chosen over an optional `max_length` parameter because no **Caller** needs it yet; it can come as its own change.
+
+## Implementation
+
+**Components used:** none
+
+- `slugify(title: str) -> str` lives in `textkit/slug.py` and is exported from `textkit/__init__.py`, with type hints and a docstring. `README.md` lists it with a one-line description.
+- Flow: decompose the **Title** with `unicodedata.normalize("NFD", title)` (not NFKD, see D1), drop combining marks (`unicodedata.combining(ch)` is non-zero), lowercase, replace each run of characters outside `[a-z0-9]` with one hyphen (`re.sub`), then strip hyphens at both ends. If the result is empty, raise `ValueError("title has no ASCII letters or digits")`.
+- Risk: encoding to ASCII with `errors="ignore"` would drop letters with no ASCII form instead of treating them as separators, so `"a日b"` would give `"ab"` instead of `"a-b"` (AC2). The flow above avoids this because the `re.sub` step turns every remaining non-ASCII character into a separator.
+- Standard library only (`unicodedata`, `re`); no I/O and no global state.
+
+| AC | Test location | Code |
+| --- | --- | --- |
+| AC1 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
+| AC2 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
+| AC3 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
