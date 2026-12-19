@@ -1,3 +1,4 @@
+from .filename import safe_filename
 from .slug import slugify
 
 
