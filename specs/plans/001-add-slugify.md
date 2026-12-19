@@ -47,7 +47,7 @@ Examples for the tests: AC1: `"Hello, World!"` → `"hello-world"`, `"a  --  b"`
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC1) Write failing tests for the slug rule, then add `textkit/slug.py` `slugify` and export it from `textkit`
+- [x] (AC1) Write failing tests for the slug rule, then add `textkit/slug.py` `slugify` and export it from `textkit`
 - [ ] (AC2) Write failing tests for accent folding and other non-ASCII characters as separators, then make them pass
 - [ ] (AC3) Write failing tests for a **Title** with no ASCII letters or digits, then raise `ValueError` with the message
 - [ ] (AC1–AC3) List `word_count` and `slugify` in `README.md`, one line each
