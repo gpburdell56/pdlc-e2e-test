@@ -1,48 +1,62 @@
 # 001-slug-length-cap: Cap a Slug at 50 characters on a word boundary
 
-<!-- The start of this change's plan, on branch spec/001-slug-length-cap. /spec turns this file into the
-     plan once the idea is in the spec; /build deletes it when the work is built. -->
+<!-- specs/plans/001-slug-length-cap.md, on branch spec/001-slug-length-cap. This plan hands the work from
+     /spec to /build; the spec on the same branch says what the behaviour is. /build ticks the boxes as it
+     goes and deletes this file in its last commit. -->
 
-**Capability:** `specs/001-slugs/spec.md`
-**Idea captured:** 2026-12-19
+## Goal
+`slugify` currently returns a **Slug** as long as its **Title**. **Callers** that put **Slugs** in URL paths, file names or fixed-size columns need short **Slugs**, and they should not have to cut them mid-word themselves. `slugify` will return at most 50 characters, cut after the last whole **Slug word** that fits.
 
-Size: full — reverses decision D4 and the "maximum Slug length" non-goal, and adds an acceptance criterion.
+## Context
+- **Size:** full — reverses decision D4 and the "maximum Slug length" non-goal, changes AC1, adds AC4, D5 and the glossary term **Slug word**
+- **Capability spec:** `specs/001-slugs/spec.md` on this branch (the spec wins if it and this plan ever disagree)
+- **Component specs:** none
+- **Glossary:** `specs/glossary.md`; use its names in code and tests (**Slug**, **Slug word**, **Title**, **Caller**)
+- **Stacks on:** none
+- **What changed:** `git diff origin/main...HEAD -- specs/001-slugs specs/glossary.md` shows the spec change, old wording included
+- **Fixes findings:** none
 
-## Idea
+## Acceptance criteria
+- **AC1 — Slug rule** (changed): its Then clause now defers to AC4 for results over 50 characters. The existing AC1 tests stay as they are (all their results are short); no code change beyond AC4's.
+- **AC4 — A Slug is at most 50 characters** (added)
 
-### Problem
-`slugify` returns a **Slug** as long as the **Title** it came from. A **Caller** that puts a **Slug** in a URL path, a file name or a fixed-size database column gets very long or oversized values from long **Titles**. The **Caller** then has to cut it themselves, often in the middle of a word (`"how-to-configure-the-netw"`), which reads badly and differs from one **Caller** to the next.
+## Decisions
+- **D4** (changed; it replaces "no length limit"), **D5** (added); D1–D3 unchanged.
 
-### Why now
-Long **Titles**, such as full article headings, are a normal input for `slugify`. D4 leaves out a length limit only because no **Caller** needed one; this request is that need.
+## Where to work
 
-### Who benefits
-Every **Caller** of `slugify`, and the people who read the URLs and file names built from its **Slugs**.
+| AC | Test location | Code |
+| --- | --- | --- |
+| AC1 | `tests/test_slugify.py` (existing tests, unchanged) | `textkit/slug.py` `slugify` |
+| AC4 | `tests/test_slugify.py`, new `test_ac4_*` methods in `SlugifyTest` | `textkit/slug.py` `slugify` |
 
-### Signals of success
-- No **Slug** from `slugify` is longer than 50 characters.
-- A cut **Slug** ends with a whole word and no hyphen, e.g. `"how-to-configure-the-network"` rather than `"how-to-configure-the-netw"`.
-- A full **Slug** of 50 characters or fewer comes back whole, as AC1 to AC3 give it.
-- The same **Title** still always gives the same **Slug**.
+- `textkit/slug.py`: add a module constant `MAX_SLUG_LENGTH = 50`. In `slugify`, after the empty check, if `len(slug) > MAX_SLUG_LENGTH`: take `slug[:MAX_SLUG_LENGTH + 1]`, cut at its last hyphen; if it has no hyphen, take `slug[:MAX_SLUG_LENGTH]`. Update the docstring to mention the 50-character limit.
+- `README.md`: update the one-line description of `slugify` to mention the 50-character limit.
+- Follow the existing test style: one `unittest` method per example, named `test_ac<N>_<what>`.
 
-### Domain
-- **Actors:** **Caller**.
-- **Inputs:** a **Title** of any length, passed to `slugify`; no new parameter (Assumed (headless): the cap is always on, fixed at 50).
-- **Outputs:** a **Slug** of at most 50 characters. If the full **Slug** is longer, the result is its longest prefix that ends at the end of a word (a run of letters and digits between hyphens) and fits in 50 characters, with no hyphen at the end.
-- **Edge cases:** a **Slug** of exactly 50 characters (unchanged); a cut that would land right on a hyphen (drop the hyphen); a first word longer than 50 characters (see Open questions); a very long **Title** of thousands of characters; a **Title** whose accents fold (AC2) before the length is measured.
-- **Error states:** none new. A **Title** with nothing to keep still raises `ValueError` (AC3). Truncation never produces an empty **Slug**.
+## How to work
+- **Run the tests:** `python3 -m unittest`
+- **Lint / typecheck:** none configured
+- Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
-### Open questions
-- **The first word of the Slug alone is longer than 50 characters** (e.g. a 60-letter word or a long run of digits).
-  - Options: cut that word hard at 50 characters; keep the whole word and exceed 50; raise `ValueError`.
-  - Assumed (headless): cut it hard at 50 characters. Callers rely on the length limit (column sizes, file names), so it outranks the rule against cutting a word.
-- **Name for "a word in a Slug".** The glossary's **Word** splits **Text** on whitespace, but in a **Slug** the parts are split by hyphens.
-  - Options: add a glossary term such as **Slug word** (a run of ASCII letters and digits in a **Slug**, between hyphens or its ends); widen **Word**; describe it inline in the criterion.
-  - Assumed (headless): add the glossary term **Slug word** in /spec.
-- **Is the cap fixed or configurable?**
-  - Options: fixed at 50 with no parameter; an optional `max_length: int = 50` parameter.
-  - Assumed (headless): fixed at 50, no parameter. That is what the request asks for and it keeps one predictable rule. A parameter can come as its own change.
-- **How length is measured.**
-  - Options: characters of the **Slug**; bytes.
-  - Assumed (headless): characters. A **Slug** is ASCII, so the two are the same.
-- **Spec bookkeeping for /spec:** drop the "A maximum **Slug** length" non-goal and replace D4 with the new decision; update the Summary.
+## Tasks
+- [ ] (AC4) Test: a **Slug** of exactly 50 characters comes back whole.
+- [ ] (AC4) Test: a long **Title** whose cut would fall mid-word gives the leading whole **Slug words** that fit, with no hyphen at the end, at most 50 characters. Make it pass with the cut in `slugify`.
+- [ ] (AC4) Test: a cut that falls right on a hyphen (a **Slug word** ends at character 50, then a hyphen) keeps that word and drops the hyphen.
+- [ ] (AC4, D5) Test: a first **Slug word** longer than 50 characters (letters, and a long run of digits) gives its first 50 characters.
+- [ ] (AC4, AC2) Test: a long **Title** with accented letters is folded before the length is measured, e.g. accented words that make a 50-character **Slug** only once folded.
+- [ ] (AC4) Test: a **Title** of thousands of characters gives a **Slug** of at most 50 characters.
+- [ ] (AC4) Update the `slugify` docstring and its line in `README.md` to mention the 50-character limit.
+
+## Definition of done
+- [ ] Every task above is ticked
+- [ ] Each acceptance criterion above has a passing test
+- [ ] Full test suite passes; lint and typecheck pass, if configured
+- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [ ] Every public function is listed in `README.md` with a one-line description
+
+Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, workarounds, findings, and `Closes #N` for each finding above. The pull request `/spec` opened as a draft gets the record and is marked ready.
+
+## Out of scope
+- An optional `max_length` parameter or any length the **Caller** chooses (a separate change, per D4).
+- Any change to separators, accent folding or the error for a **Title** with nothing to keep (AC1–AC3 behaviour for short **Slugs**).
