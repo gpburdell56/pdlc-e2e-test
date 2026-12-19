@@ -17,7 +17,7 @@
 - Choosing a separator other than a hyphen.
 
 ## User journey
-1. **Caller** passes a Title to `slugify` and gets back a Slug of lowercase ASCII letters and digits, with single hyphens between groups → AC1
+1. **Caller** passes one argument, a Title such as `"Hello, World!"`, to `slugify`, and gets back one `str`, a Slug such as `"hello-world"`: the Title's ASCII letters in lower case and its digits, with a single hyphen in place of each run of other characters → AC1
 2. **Caller** passes a Title with accented letters and gets them as plain ASCII letters in the Slug → AC2
 3. **Caller** passes a Title with apostrophes inside words and gets the words joined up, without a hyphen → AC3
 4. **Caller** passes a long Title with a maximum length, such as `max_length=50`, and gets a Slug of at most that many characters that ends on a whole group → AC5
