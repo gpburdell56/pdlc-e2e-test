@@ -21,23 +21,23 @@ class SlugifyTest(unittest.TestCase):
     def test_ac1_slug_comes_back_unchanged(self):
         self.assertEqual(slugify("already-a-slug-42"), "already-a-slug-42")
 
-    def test_ac2_folds_accented_letters(self):
+    def test_g2_folds_accented_letters(self):
         self.assertEqual(slugify("Café Déjà Vu"), "cafe-deja-vu")
 
-    def test_ac2_folds_uppercase_accented_letters_to_lower_case(self):
+    def test_g2_folds_uppercase_accented_letters_to_lower_case(self):
         self.assertEqual(slugify("Ångström"), "angstrom")
 
-    def test_ac2_leaves_out_characters_with_no_ascii_form(self):
+    def test_g2_leaves_out_characters_with_no_ascii_form(self):
         self.assertEqual(slugify("Tokyo 東京"), "tokyo")
 
-    def test_ac2_leaves_out_letters_unicode_does_not_split(self):
+    def test_g2_leaves_out_letters_unicode_does_not_split(self):
         self.assertEqual(slugify("Straße"), "strae")
         self.assertEqual(slugify("Ørsted"), "rsted")
 
-    def test_ac3_drops_straight_apostrophe(self):
+    def test_g3_drops_straight_apostrophe(self):
         self.assertEqual(slugify("Don't Panic"), "dont-panic")
 
-    def test_ac3_drops_curly_apostrophe(self):
+    def test_g3_drops_curly_apostrophe(self):
         self.assertEqual(slugify("Don’t Panic"), "dont-panic")
 
     def assert_no_slug(self, title, **kwargs):
@@ -88,23 +88,23 @@ class SlugifyTest(unittest.TestCase):
         title = " ".join(["word"] * 40)
         self.assertEqual(slugify(title), "-".join(["word"] * 40))
 
-    def test_ac5_cut_inside_a_group_drops_that_group(self):
+    def test_g4_cut_inside_a_group_drops_that_group(self):
         self.assertEqual(
             slugify("A Very Long Title About Slugs", max_length=12), "a-very-long"
         )
 
-    def test_ac5_cut_right_after_a_group_drops_only_the_hyphen(self):
+    def test_g4_cut_right_after_a_group_drops_only_the_hyphen(self):
         self.assertEqual(slugify("hello world", max_length=5), "hello")
 
-    def test_ac5_keeps_several_whole_groups_ending_at_the_limit(self):
+    def test_g4_keeps_several_whole_groups_ending_at_the_limit(self):
         self.assertEqual(slugify("A Very Long Title", max_length=11), "a-very-long")
 
-    def test_ac6_first_group_longer_than_max_length_is_cut(self):
+    def test_g5_first_group_longer_than_max_length_is_cut(self):
         self.assertEqual(
             slugify("Supercalifragilistic day", max_length=5), "super"
         )
 
-    def test_ac6_max_length_1_keeps_first_character(self):
+    def test_g5_max_length_1_keeps_first_character(self):
         self.assertEqual(slugify("Hello World", max_length=1), "h")
 
     def assert_bad_max_length(self, title, max_length):
