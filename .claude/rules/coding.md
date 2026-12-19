@@ -1,0 +1,21 @@
+# Coding rules
+
+## The spec leads
+- `specs/NNN-slug/spec.md` is authoritative for the behaviour of its capability. Specs outrank tests, and tests outrank code (see the order of authority in `.claude/rules/pdlc.md`).
+- If code diverges from the spec, or you need behaviour the spec doesn't describe: revise the spec first (`/spec`), then write a failing test for the revised criterion, then change the code. Never change behaviour in code alone.
+
+## Test first
+- Every behaviour change starts with a failing test that fails for the expected reason. Then the smallest change that makes it pass, then refactor with the suite green.
+- Never weaken or delete a test to make it pass.
+
+## Keep it simple
+- Start with the simplest working implementation. Make it more general only when a criterion or test requires it.
+- Don't add features, options, abstractions or error handling for scenarios that can't happen. Trust internal callers and the type system; don't re-check what the code already guarantees.
+
+## Validate at the boundaries
+- Treat all external input as untrusted: user input, files, environment, network requests and responses, external APIs, data from other services.
+- Validate and normalise it once, at the boundary where it enters the system. Code inside the boundary works with already-validated values.
+
+## Secrets and privileges
+- Never commit secrets (keys, tokens, passwords, connection strings). Read them from environment variables or a secret manager, and keep example values obviously fake.
+- Apply least privilege to every credential, token, service account and tool the code uses: the narrowest scopes, permissions and access that the task needs.
