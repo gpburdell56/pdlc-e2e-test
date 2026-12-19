@@ -33,8 +33,8 @@ When `slugify` raises `ValueError` because a **Title** has no ASCII letters or d
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC3) In `tests/test_slugify.py`, add the `repr(title)` check to `assert_no_ascii_error` and add `test_ac3_lone_combining_accent_raises`; run them and see the AC3 tests fail because the message lacks the **Title**.
-- [ ] (AC3) In `textkit/slug.py`, change the message as the spec's Implementation says; run the full suite green.
+- [x] (AC3) In `tests/test_slugify.py`, add the `repr(title)` check to `assert_no_ascii_error` and add `test_ac3_lone_combining_accent_raises`; run them and see the AC3 tests fail because the message lacks the **Title**.
+- [x] (AC3) In `textkit/slug.py`, change the message as the spec's Implementation says; run the full suite green.
 - [ ] (AC3) If it fits in one phrase, update the `slugify` docstring to say the message shows the **Title**; `README.md` needs no change unless its one-line description mentions the message.
 
 ## Definition of done

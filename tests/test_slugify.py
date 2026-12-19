@@ -43,6 +43,7 @@ class SlugifyTest(unittest.TestCase):
         with self.assertRaises(ValueError) as caught:
             slugify(title)
         self.assertIn("no ASCII letters or digits", str(caught.exception))
+        self.assertIn(repr(title), str(caught.exception))
 
     def test_ac3_empty_title_raises(self):
         self.assert_no_ascii_error("")
@@ -55,6 +56,9 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac3_title_with_no_ascii_form_raises(self):
         self.assert_no_ascii_error("日本")
+
+    def test_ac3_lone_combining_accent_raises(self):
+        self.assert_no_ascii_error("\u0301!")
 
     def test_ac4_slug_of_exactly_50_characters_comes_back_whole(self):
         title = "a" * 24 + " " + "b" * 25

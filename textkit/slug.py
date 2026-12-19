@@ -16,7 +16,7 @@ def slugify(title: str) -> str:
     unaccented = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
     slug = re.sub(r"[^a-z0-9]+", "-", unaccented.lower()).strip("-")
     if not slug:
-        raise ValueError("title has no ASCII letters or digits")
+        raise ValueError(f"title has no ASCII letters or digits: {title!r}")
     if len(slug) > MAX_SLUG_LENGTH:
         head = slug[: MAX_SLUG_LENGTH + 1]
         cut = head.rfind("-")
