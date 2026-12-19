@@ -33,9 +33,9 @@ When `slugify` rejects a Title that has no letters or digits, the Caller sees wh
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC4) Extend the three AC4 tests to assert the message contains `repr` of the Title; see them fail
-- [ ] (AC4) Add a test with `"\u037e"` asserting the message contains `repr("\u037e")`, the Title as given, and not `repr(";")`, its NFC form; see it fail
-- [ ] (AC4) Change the `raise` in `slugify` to include `repr(title)`; update the docstring; full suite passes
+- [x] (AC4) Extend the three AC4 tests to assert the message contains `repr` of the Title; see them fail
+- [x] (AC4) Add a test with `"\u037e"` asserting the message contains `repr("\u037e")`, the Title as given, and not `repr(";")`, its NFC form; see it fail
+- [x] (AC4) Change the `raise` in `slugify` to include `repr(title)`; update the docstring; full suite passes
 
 ## Definition of done
 - [ ] Every task above is ticked
