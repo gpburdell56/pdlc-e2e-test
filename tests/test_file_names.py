@@ -52,3 +52,38 @@ class FileNameTest(unittest.TestCase):
         result = file_name(title)
         self.assertEqual(result, "_".join(["Caf\u00e9"] * 10))
         self.assertLessEqual(len(result), 50)
+
+    def test_ac3_extension_added_at_the_end(self):
+        self.assertEqual(file_name("Report", extension=".md"), "Report.md")
+
+    def test_ac3_extension_kept_exactly_as_given(self):
+        self.assertEqual(file_name("Report", extension=".MD"), "Report.MD")
+
+    def test_ac3_extension_not_counted_toward_50(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(
+            file_name(title, extension=".txt"), "a" * 24 + "_" + "b" * 25 + ".txt"
+        )
+
+    def test_ac3_empty_extension_adds_nothing(self):
+        self.assertEqual(file_name("Report"), "Report")
+        self.assertEqual(file_name("Report", extension=""), "Report")
+
+    def test_ac4_extension_without_dot_rejected(self):
+        with self.assertRaises(ValueError) as caught:
+            file_name("Report", extension="md")
+        self.assertEqual(str(caught.exception), "extension is not valid: 'md'")
+
+    def test_ac4_unsafe_extensions_rejected(self):
+        for extension in [".", ".tar.gz", "./x", ". md", ".m/d", "md."]:
+            with self.subTest(extension=extension):
+                with self.assertRaises(ValueError) as caught:
+                    file_name("Report", extension=extension)
+                self.assertEqual(
+                    str(caught.exception),
+                    f"extension is not valid: {extension!r}",
+                )
+
+    def test_ac4_non_ascii_letters_and_digits_accepted(self):
+        self.assertEqual(file_name("Report", extension=".mp3"), "Report.mp3")
+        self.assertEqual(file_name("Report", extension=".\u00e9t\u00e9"), "Report.\u00e9t\u00e9")
