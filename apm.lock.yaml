@@ -55,7 +55,7 @@ dependencies:
     .claude/skills/spec/scripts/check_specs.py: sha256:800ccaacf457305c8b04043076fd37bddf2409fa6071450e7eb22787f289e9aa
   source: local
   local_path: /Users/simon/repos/ai-pdlc/bootstrap
-  content_hash: sha256:867374215651be19de344cf9e8b06807f43b65c940088c72ffeb6980f01e0516
+  content_hash: sha256:be5f3468114f41acf7562059d397c2cd6a3f975c87b16f1f7b481f8f64f8c99b
   declared_license: MIT
 deployments:
 - kind: project-relative
