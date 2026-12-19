@@ -33,18 +33,18 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 ### AC1 — Runs of letters and digits joined by single hyphens
 - **Given** a *Title* that has at least one ASCII letter or digit after AC2
 - **When** the **Library user** calls `slugify(title)`
-- **Then** each run of ASCII letters and digits, after AC2, becomes a *Slug part*, lowercased and in order; the *Slug parts* are joined by single hyphens and the result is cut to the maximum length as AC6 and AC7 say
-- **And** every other character (spaces, punctuation, apostrophes, underscores, slashes) only separates runs, so the result never starts or ends with a hyphen and never has two hyphens in a row
+- **Then** each run from the [Name cleaner](../components/name-cleaner.md) (G1, G2) becomes a *Slug part*, lowercased and in order; the *Slug parts* are joined by single hyphens and the result is cut to the maximum length as AC6 and AC7 say
+- **And** so the result never starts or ends with a hyphen and never has two hyphens in a row, and `"Hello, World!"` gives `hello-world`
 
-### AC2 — Letters and digits with an ASCII equivalent become ASCII
-- **Given** a *Title* with letters or digits that have an ASCII equivalent: accented letters such as `é`, `ñ` or `Ü`, and other forms such as `ß`, `ﬁ` or full-width `２`
+### AC2 — Letters and digits with an ASCII equivalent appear in lowercase
+- **Given** a *Title* with letters or digits that the [Name cleaner](../components/name-cleaner.md) turns into ASCII (G1)
 - **When** the **Library user** calls `slugify(title)`
-- **Then** each such character appears in the *Slug* as its lowercase ASCII equivalent, so `"Café Über"` gives `cafe-uber`, `"Straße"` gives `strasse` and `"２０２６"` gives `2026`
+- **Then** they appear in the *Slug* in lowercase, so `"Café Über"` gives `cafe-uber`, `"Straße"` gives `strasse` and `"２０２６"` gives `2026`
 
-### AC3 — Letters with no ASCII form separate runs
-- **Given** a *Title* with letters or digits that have no ASCII form, such as `日本` or `Ж`, and at least one ASCII letter or digit
+### AC3 — Letters with no ASCII form separate Slug parts
+- **Given** a *Title* with characters that the [Name cleaner](../components/name-cleaner.md) treats as separators (G2), such as `日本` or `Ж`, and at least one ASCII letter or digit
 - **When** the **Library user** calls `slugify(title)`
-- **Then** those characters act as separators, so `"a日本b"` gives `a-b`
+- **Then** they separate *Slug parts*, so `"a日本b"` gives `a-b`
 
 ### AC4 — A Title with nothing usable raises ValueError
 - **Given** a *Title* with no letters or digits that can appear in a *Slug* after AC2, such as `""`, `"   "`, `"!!!"` or `"日本"`
@@ -61,13 +61,13 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 - **Given** a *Title* whose full *Slug* (AC1–AC3) is longer than the maximum length, which is `max_length` if the **Library user** passes it and 50 otherwise
 - **And** the first *Slug part* is no longer than the maximum length
 - **When** the **Library user** calls `slugify(title)` or `slugify(title, max_length=n)`
-- **Then** the result is as many whole *Slug parts* from the start of the full *Slug* as fit, joined by single hyphens, so that it is no longer than the maximum length
+- **Then** the result is the *Slug parts* fitted to the maximum length with hyphens by the [Name cleaner](../components/name-cleaner.md) (G3): as many whole *Slug parts* from the start as fit
 - **And** given a *Title* whose full *Slug* is no longer than the maximum length, the result is that full *Slug*, unchanged
 
 ### AC7 — A first Slug part longer than the maximum length is cut at the limit
-- **Given** a *Title* whose first *Slug part* is longer than the maximum length
+- **Given** a *Title* whose first *Slug part* is longer than the maximum length (AC6)
 - **When** the **Library user** calls `slugify(title)` or `slugify(title, max_length=n)`
-- **Then** the result is that *Slug part* cut to its first `n` characters, where `n` is the maximum length (AC6)
+- **Then** the result is that *Slug part* cut at the maximum length, as the [Name cleaner](../components/name-cleaner.md) does (G3)
 
 ### AC8 — max_length=None turns the limit off
 - **Given** any *Title* that can make a *Slug*
@@ -75,11 +75,10 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 - **Then** the result is the full *Slug* (AC1–AC3), however long it is
 
 ### AC9 — A max_length that is not a whole number of at least 1 is rejected
-- **Given** a `max_length` that is not `None` and not an `int`, or is a `bool`, such as `"50"`, `5.0` or `True`
+- **Given** a `max_length` that the [Name cleaner](../components/name-cleaner.md) rejects (G4), such as `"50"`, `True` or `0`
 - **When** the **Library user** calls `slugify(title, max_length=value)`
-- **Then** it raises `TypeError` with a message that names the type it got, such as `max_length must be an int or None, not str`
-- **And** given an `int` below 1, such as `0` or `-5`, it raises `ValueError` with a message that names the value, such as `max_length must be at least 1, not 0`
-- **And** these checks happen before the *Title*'s content is checked, so `slugify("!!!", max_length=0)` raises the `max_length` error
+- **Then** it raises the `TypeError` or `ValueError` that G4 gives
+- **And** this check happens before the *Title*'s content is checked, so `slugify("!!!", max_length=0)` raises the `max_length` error
 
 ## Decisions
 - **D1 — Letters outside ASCII: use the ASCII equivalent where Unicode defines one (accents dropped, `ß` → `ss`), treat the rest as separators.** Chosen over keeping Unicode letters in the *Slug* (not URL-safe without encoding) and spelling out every script in ASCII (needs a dependency, which the constitution rules out). *(Assumed (headless))*
@@ -93,16 +92,14 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 
 ## Implementation
 
-**Components used:** none
+**Components used:** [Name cleaner](../components/name-cleaner.md)
 
-`slugify(title: str, *, max_length: int | None = 50) -> str` lives in `textkit/__init__.py` next to `word_count`, with type hints and a docstring (constitution). It uses only the standard library (`unicodedata`, `re`):
+`slugify(title: str, *, max_length: int | None = 50) -> str` lives in `textkit/__init__.py` next to `word_count`, with type hints and a docstring (constitution). It uses only the standard library and the *Name cleaner* helpers from `textkit/_name_cleaner.py`:
 
-1. If `title` is not an instance of `str`, raise `TypeError(f"title must be a str, not {type(title).__name__}")` (AC5).
-   If `max_length` is not `None` and is a `bool` or not an `int`, raise `TypeError(f"max_length must be an int or None, not {type(max_length).__name__}")`; if it is an `int` below 1, raise `ValueError(f"max_length must be at least 1, not {max_length}")` (AC9). Both checks run before step 4.
-2. `casefold()` the title (so `ß` becomes `ss`), normalise it with `unicodedata.normalize("NFKD", ...)`, then drop characters where `unicodedata.combining(ch)` is non-zero (AC2).
-3. Find runs with `re.findall(r"[a-z0-9]+", ...)`; every other character, including letters with no ASCII form, separates runs (AC1, AC3).
-4. If there are no runs, raise `ValueError(f"title has no letters or digits that can appear in a slug: {title!r}")`, using the original `title`, not the folded one (AC4); otherwise `slug = "-".join(runs)` (AC1).
-5. If `max_length` is `None` or `len(slug) <= max_length`, return `slug` (AC6, AC8). If `len(runs[0]) > max_length`, return `runs[0][:max_length]` (AC7). Otherwise add whole runs from the start while the joined length stays within `max_length`, and return them joined by hyphens (AC6).
+1. If `title` is not an instance of `str`, raise `TypeError(f"title must be a str, not {type(title).__name__}")` (AC5). Then `check_max_length(max_length)` (AC9). Both checks run before step 3.
+2. `runs = [run.lower() for run in name_runs(title)]` (AC1–AC3).
+3. If there are no runs, raise `ValueError(f"title has no letters or digits that can appear in a slug: {title!r}")`, using the original `title`, not the folded one (AC4).
+4. Return `fit_runs(runs, "-", max_length)` (AC1, AC6–AC8).
 
 `README.md` describes `slugify`, including `max_length` and its default (constitution: definition of done).
 
