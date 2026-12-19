@@ -56,6 +56,37 @@ class SafeFileNameTest(unittest.TestCase):
     def test_ac3_non_ascii_extension_is_an_error(self):
         self.assert_bad_extension("é")
 
+    def test_ac4_taken_base_name_gets_suffix_2(self):
+        self.assertEqual(safe_file_name("Q3 Report", ["Q3_Report"]), "Q3_Report_2")
+
+    def test_ac4_lowest_free_suffix_after_several_taken(self):
+        taken = ["Q3_Report", "Q3_Report_2", "Q3_Report_3"]
+        self.assertEqual(safe_file_name("Q3 Report", taken), "Q3_Report_4")
+
+    def test_ac4_a_gap_is_filled_first(self):
+        taken = ["Q3_Report", "Q3_Report_3"]
+        self.assertEqual(safe_file_name("Q3 Report", taken), "Q3_Report_2")
+
+    def test_ac4_clash_ignores_case(self):
+        self.assertEqual(
+            safe_file_name("Q3 Report", ["q3_report.PDF"], extension="pdf"), "Q3_Report_2.pdf"
+        )
+
+    def test_ac4_existing_name_with_another_extension_does_not_clash(self):
+        self.assertEqual(
+            safe_file_name("Q3 Report", ["Q3_Report.docx"], extension="pdf"), "Q3_Report.pdf"
+        )
+
+    def test_ac4_existing_name_without_extension_does_not_clash(self):
+        self.assertEqual(safe_file_name("Q3 Report", ["Q3_Report"], extension="pdf"), "Q3_Report.pdf")
+
+    def test_ac4_existing_names_as_a_set(self):
+        self.assertEqual(safe_file_name("Q3 Report", {"Q3_Report", "Q3_Report_2"}), "Q3_Report_3")
+
+    def test_ac4_existing_names_as_a_generator(self):
+        names = (name for name in ["Q3_Report", "Q3_Report_2"])
+        self.assertEqual(safe_file_name("Q3 Report", names), "Q3_Report_3")
+
 
 if __name__ == "__main__":
     unittest.main()
