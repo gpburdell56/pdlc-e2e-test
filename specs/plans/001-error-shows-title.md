@@ -35,7 +35,7 @@ When `slugify` raises `ValueError` because a **Title** has no ASCII letters or d
 ## Tasks
 - [x] (AC3) In `tests/test_slugify.py`, add the `repr(title)` check to `assert_no_ascii_error` and add `test_ac3_lone_combining_accent_raises`; run them and see the AC3 tests fail because the message lacks the **Title**.
 - [x] (AC3) In `textkit/slug.py`, change the message as the spec's Implementation says; run the full suite green.
-- [ ] (AC3) If it fits in one phrase, update the `slugify` docstring to say the message shows the **Title**; `README.md` needs no change unless its one-line description mentions the message.
+- [x] (AC3) If it fits in one phrase, update the `slugify` docstring to say the message shows the **Title**; `README.md` needs no change unless its one-line description mentions the message.
 
 ## Definition of done
 - [ ] Every task above is ticked

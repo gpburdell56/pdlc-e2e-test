@@ -10,7 +10,7 @@ def slugify(title: str) -> str:
     Accents are removed from letters; every other character is a separator.
     The slug is at most 50 characters (MAX_SLUG_LENGTH): a longer one is cut after
     its last whole word that fits, or at 50 characters if its first word is longer.
-    Raises ValueError if the title has no ASCII letters or digits.
+    Raises ValueError, whose message quotes the title, if the title has no ASCII letters or digits.
     """
     decomposed = unicodedata.normalize("NFD", title)
     unaccented = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
