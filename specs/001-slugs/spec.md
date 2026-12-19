@@ -17,7 +17,7 @@
 - Keeping non-ASCII letters in the Slug.
 
 ## User journey
-1. **Caller** imports `slugify` from `textkit`. → AC1
+1. **Caller** imports `slugify` from `textkit`, passes it a Title as a `str`, and gets back that Title's Slug as a `str`. → AC1
 2. **Caller** passes a Title, such as `"  Hello, World!  "`, and gets back the Slug `"hello-world"`. → AC1
 3. **Caller** passes a Title with accented letters, such as `"Crème Brûlée"`, and gets back `"creme-brulee"`. → AC2
 4. **Caller** passes a long Title and gets back a Slug of at most 50 characters, cut between Slug parts. → AC5
