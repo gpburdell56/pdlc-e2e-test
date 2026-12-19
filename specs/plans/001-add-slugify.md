@@ -49,7 +49,7 @@ Examples for the tests: AC1: `"Hello, World!"` → `"hello-world"`, `"a  --  b"`
 ## Tasks
 - [x] (AC1) Write failing tests for the slug rule, then add `textkit/slug.py` `slugify` and export it from `textkit`
 - [x] (AC2) Write failing tests for accent folding and other non-ASCII characters as separators, then make them pass
-- [ ] (AC3) Write failing tests for a **Title** with no ASCII letters or digits, then raise `ValueError` with the message
+- [x] (AC3) Write failing tests for a **Title** with no ASCII letters or digits, then raise `ValueError` with the message
 - [ ] (AC1–AC3) List `word_count` and `slugify` in `README.md`, one line each
 
 ## Definition of done

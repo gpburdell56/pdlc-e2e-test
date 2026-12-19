@@ -38,3 +38,20 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac2_ligature_is_a_separator(self):
         self.assertEqual(slugify("ﬁle"), "le")
+
+    def assert_no_ascii_error(self, title):
+        with self.assertRaises(ValueError) as caught:
+            slugify(title)
+        self.assertIn("no ASCII letters or digits", str(caught.exception))
+
+    def test_ac3_empty_title_raises(self):
+        self.assert_no_ascii_error("")
+
+    def test_ac3_whitespace_only_title_raises(self):
+        self.assert_no_ascii_error("   ")
+
+    def test_ac3_punctuation_only_title_raises(self):
+        self.assert_no_ascii_error("!?")
+
+    def test_ac3_title_with_no_ascii_form_raises(self):
+        self.assert_no_ascii_error("日本")
