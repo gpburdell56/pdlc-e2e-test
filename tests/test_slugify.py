@@ -24,8 +24,10 @@ class SlugifyTest(unittest.TestCase):
     def test_ac1_apostrophe_separates_words(self):
         self.assertEqual(slugify("Don't Panic"), "don-t-panic")
 
-    def test_ac1_long_title_is_not_cut(self):
-        self.assertEqual(slugify("word " * 500), "-".join(["word"] * 500))
+    def test_ac6_none_means_no_limit(self):
+        self.assertEqual(
+            slugify("word " * 500, max_length=None), "-".join(["word"] * 500)
+        )
 
     def test_ac2_accented_letters_lose_accents(self):
         self.assertEqual(slugify("Café"), "cafe")
@@ -59,3 +61,46 @@ class SlugifyTest(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaisesRegex(TypeError, type_name):
                     slugify(value)
+
+    def test_ac5_long_slug_is_cut_to_leading_slug_parts(self):
+        self.assertEqual(slugify("word " * 20), "-".join(["word"] * 10))
+
+    def test_ac5_slug_of_exactly_the_limit_comes_back_whole(self):
+        slug = "a" * 48 + "-b"
+        self.assertEqual(len(slug), 50)
+        self.assertEqual(slugify("a" * 48 + " b"), slug)
+
+    def test_ac5_cut_where_a_slug_part_ends_at_the_limit(self):
+        self.assertEqual(slugify("a" * 50 + " b"), "a" * 50)
+
+    def test_ac5_slug_part_that_does_not_fit_is_dropped_whole(self):
+        self.assertEqual(slugify("Intro " + "x" * 60), "intro")
+
+    def test_ac5_slug_parts_after_one_that_does_not_fit_are_dropped(self):
+        self.assertEqual(slugify("Intro " + "x" * 60 + " end"), "intro")
+
+    def test_ac5_first_slug_part_longer_than_limit_is_cut_at_limit(self):
+        self.assertEqual(slugify("x" * 60), "x" * 50)
+
+    def test_ac5_limit_counts_the_slugs_characters(self):
+        self.assertEqual(slugify("é" * 60), "e" * 50)
+
+    def test_ac5_caller_sets_the_limit(self):
+        self.assertEqual(
+            slugify("The Quick Brown Fox Jumps", max_length=20), "the-quick-brown-fox"
+        )
+
+    def test_ac5_limit_of_one_keeps_one_character(self):
+        self.assertEqual(slugify("Hello World", max_length=1), "h")
+
+    def test_ac7_limit_below_one_is_rejected(self):
+        for value in [0, -1]:
+            with self.subTest(max_length=value):
+                with self.assertRaisesRegex(ValueError, "max_length must be at least 1"):
+                    slugify("hello", max_length=value)
+
+    def test_ac7_limit_that_is_not_an_int_is_rejected_naming_its_type(self):
+        for value, type_name in [("50", "str"), (50.0, "float"), (True, "bool")]:
+            with self.subTest(max_length=value):
+                with self.assertRaisesRegex(TypeError, f"max_length .* not {type_name}$"):
+                    slugify("hello", max_length=value)
