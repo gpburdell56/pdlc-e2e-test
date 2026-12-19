@@ -87,6 +87,20 @@ class SafeFileNameTest(unittest.TestCase):
         names = (name for name in ["Q3_Report", "Q3_Report_2"])
         self.assertEqual(safe_file_name("Q3 Report", names), "Q3_Report_3")
 
+    def test_ac5_name_of_exactly_50_characters_is_kept_whole(self):
+        title = "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota"
+        self.assertEqual(safe_file_name(title), "Alpha_Beta_Gamma_Delta_Epsilon_Zeta_Eta_Theta_Iota")
+
+    def test_ac5_suffix_makes_room_by_cutting_a_whole_word(self):
+        title = "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota"
+        taken = ["Alpha_Beta_Gamma_Delta_Epsilon_Zeta_Eta_Theta_Iota"]
+        self.assertEqual(
+            safe_file_name(title, taken), "Alpha_Beta_Gamma_Delta_Epsilon_Zeta_Eta_Theta_2"
+        )
+
+    def test_ac5_long_single_word_is_cut_to_fit_the_suffix(self):
+        self.assertEqual(safe_file_name("A" * 60, ["A" * 50]), "A" * 48 + "_2")
+
 
 if __name__ == "__main__":
     unittest.main()
