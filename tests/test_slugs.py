@@ -58,13 +58,23 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("e\u0301" * 50), "\u00e9" * 50)
 
     def test_ac4_rejects_empty_title(self):
-        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+        with self.assertRaisesRegex(ValueError, "no letters or digits") as cm:
             slugify("")
+        self.assertIn(repr(""), str(cm.exception))
 
     def test_ac4_rejects_whitespace_only_title(self):
-        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+        with self.assertRaisesRegex(ValueError, "no letters or digits") as cm:
             slugify("   ")
+        self.assertIn(repr("   "), str(cm.exception))
 
     def test_ac4_rejects_punctuation_only_title(self):
-        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+        with self.assertRaisesRegex(ValueError, "no letters or digits") as cm:
             slugify("!!!")
+        self.assertIn(repr("!!!"), str(cm.exception))
+
+    def test_ac4_message_shows_title_as_given_before_normalizing(self):
+        # NFC turns the Greek question mark U+037E into ";".
+        with self.assertRaisesRegex(ValueError, "no letters or digits") as cm:
+            slugify("\u037e")
+        self.assertIn(repr("\u037e"), str(cm.exception))
+        self.assertNotIn(repr(";"), str(cm.exception))
