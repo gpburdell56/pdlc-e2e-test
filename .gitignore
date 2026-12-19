@@ -4,3 +4,4 @@ __pycache__/
 
 # APM dependencies
 apm_modules/
+.ai-pdlc/
