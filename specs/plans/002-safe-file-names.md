@@ -58,7 +58,7 @@ Title folding (`specs/components/title-folding.md`):
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (G1, G2) Add `tests/test_title_folding.py` for `title_words`: accents folded and case kept (`"Café Menü!"` → `["Cafe", "Menu"]`), `日`, `ß`, `ﬁ`, `²` and apostrophes are separators, digits kept, and the `ValueError` message for `""`, `"   "`, `"!?"` and `"日本"` quotes the **Title** with `repr`. Then write `textkit/_title_folding.py` `title_words`.
+- [x] (G1, G2) Add `tests/test_title_folding.py` for `title_words`: accents folded and case kept (`"Café Menü!"` → `["Cafe", "Menu"]`), `日`, `ß`, `ﬁ`, `²` and apostrophes are separators, digits kept, and the `ValueError` message for `""`, `"   "`, `"!?"` and `"日本"` quotes the **Title** with `repr`. Then write `textkit/_title_folding.py` `title_words`.
 - [ ] (G3) Add tests for `join_within`: fits unchanged, cut after the last whole word, a word ending exactly at the limit is kept, a first word longer than the limit is cut to `limit` characters. Then write `join_within`.
 - [ ] (001 AC1–AC4) Rewrite `slugify` on top of `title_words` and `join_within`, as a refactor with the suite green; `tests/test_slugify.py` passes unchanged.
 - [ ] (AC1, AC6) Add `tests/test_safe_file_name.py`: `"Q3 Report"` → `"Q3_Report"`, `"Café Menü!"` → `"Cafe_Menu"`, a long **Title** is cut to at most 50 characters after a whole word, and a **Title** with nothing to keep raises the G2 `ValueError`. Then write `textkit/file_name.py` `safe_file_name`.
