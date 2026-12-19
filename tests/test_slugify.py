@@ -79,3 +79,8 @@ class SlugifyTest(unittest.TestCase):
         # 50 accented letters decompose to 100 code points, but fold to 50 characters.
         self.assertEqual(slugify("Ü" * 50 + " über"), "u" * 50)
         self.assertEqual(slugify("café " * 10), "-".join(["cafe"] * 10))
+
+    def test_ac4_title_of_thousands_of_characters_gives_at_most_50(self):
+        slug = slugify("The quick brown fox jumps over the lazy dog. " * 200)
+        self.assertLessEqual(len(slug), 50)
+        self.assertEqual(slug, "the-quick-brown-fox-jumps-over-the-lazy-dog-the")
