@@ -24,6 +24,15 @@ class SlugifyTest(unittest.TestCase):
     def test_ac1_existing_slug_unchanged(self):
         self.assertEqual(slugify("already-a-slug"), "already-a-slug")
 
+    def test_ac2_keeps_accented_letters(self):
+        self.assertEqual(slugify("Café"), "café")
+
+    def test_ac2_keeps_non_latin_letters(self):
+        self.assertEqual(slugify("日本"), "日本")
+
+    def test_ac2_decomposed_accent_gives_same_slug(self):
+        self.assertEqual(slugify("Cafe\u0301"), slugify("Caf\u00e9"))
+
     def test_ac4_rejects_empty_title(self):
         with self.assertRaisesRegex(ValueError, "no letters or digits"):
             slugify("")

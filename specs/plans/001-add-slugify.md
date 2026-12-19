@@ -51,7 +51,7 @@ Callers who build URLs from human-written Titles need one consistent way to turn
 ## Tasks
 - [x] (AC1) Write failing tests for AC1 in `tests/test_slugs.py`; create `textkit/slugs.py` with `slugify` and export it from `textkit/__init__.py`, until they pass.
 - [x] (AC4) Write failing tests for a Title with no letters or digits; raise `ValueError` as the spec's Implementation says (D4).
-- [ ] (AC2) Write tests for letters outside ASCII, including the decomposed `"Cafe\u0301"` case, which should fail; add NFC normalization (D5) until they pass.
+- [x] (AC2) Write tests for letters outside ASCII, including the decomposed `"Cafe\u0301"` case, which should fail; add NFC normalization (D5) until they pass.
 - [ ] (AC3) Write a test for a long Title; it should already pass. Confirm that no limit exists.
 - [ ] Check that `slugify` has a docstring and type hints and that `python3 -m unittest` passes in full.
 
