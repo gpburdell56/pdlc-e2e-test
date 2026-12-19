@@ -55,3 +55,8 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac3_title_with_no_ascii_form_raises(self):
         self.assert_no_ascii_error("日本")
+
+    def test_ac4_slug_of_exactly_50_characters_comes_back_whole(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+        self.assertEqual(len(slugify(title)), 50)

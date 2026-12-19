@@ -40,7 +40,7 @@
 - Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC4) Test: a **Slug** of exactly 50 characters comes back whole.
+- [x] (AC4) Test: a **Slug** of exactly 50 characters comes back whole.
 - [ ] (AC4) Test: a long **Title** whose cut would fall mid-word gives the leading whole **Slug words** that fit, with no hyphen at the end, at most 50 characters. Make it pass with the cut in `slugify`.
 - [ ] (AC4) Test: a cut that falls right on a hyphen (a **Slug word** ends at character 50, then a hyphen) keeps that word and drops the hyphen.
 - [ ] (AC4, D5) Test: a first **Slug word** longer than 50 characters (letters, and a long run of digits) gives its first 50 characters.
