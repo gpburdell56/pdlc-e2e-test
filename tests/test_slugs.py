@@ -32,6 +32,7 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac2_decomposed_accent_gives_same_slug(self):
         self.assertEqual(slugify("Cafe\u0301"), slugify("Caf\u00e9"))
+        self.assertEqual(slugify("Cafe\u0301"), "caf\u00e9")
 
     def test_ac3_long_title_is_not_cut(self):
         title = "ab3 " * 500
