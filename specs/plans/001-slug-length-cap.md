@@ -46,7 +46,7 @@
 - [x] (AC4, D5) Test: a first **Slug word** longer than 50 characters (letters, and a long run of digits) gives its first 50 characters.
 - [x] (AC4, AC2) Test: a long **Title** with accented letters is folded before the length is measured, e.g. accented words that make a 50-character **Slug** only once folded.
 - [x] (AC4) Test: a **Title** of thousands of characters gives a **Slug** of at most 50 characters.
-- [ ] (AC4) Update the `slugify` docstring and its line in `README.md` to mention the 50-character limit.
+- [x] (AC4) Update the `slugify` docstring and its line in `README.md` to mention the 50-character limit.
 
 ## Definition of done
 - [ ] Every task above is ticked

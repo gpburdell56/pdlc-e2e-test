@@ -8,6 +8,8 @@ def slugify(title: str) -> str:
     """Turn a title into a URL slug: lowercase ASCII letters and digits joined by single hyphens.
 
     Accents are removed from letters; every other character is a separator.
+    The slug is at most 50 characters (MAX_SLUG_LENGTH): a longer one is cut after
+    its last whole word that fits, or at 50 characters if its first word is longer.
     Raises ValueError if the title has no ASCII letters or digits.
     """
     decomposed = unicodedata.normalize("NFD", title)
