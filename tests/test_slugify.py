@@ -68,3 +68,9 @@ class SlugifyTest(unittest.TestCase):
     def test_ac4_slug_word_ending_at_character_50_is_kept_without_hyphen(self):
         title = "a" * 24 + " " + "b" * 25 + " c"
         self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_ac4_first_slug_word_of_letters_over_50_gives_its_first_50(self):
+        self.assertEqual(slugify("X" * 60 + " tail"), "x" * 50)
+
+    def test_ac4_first_slug_word_of_digits_over_50_gives_its_first_50(self):
+        self.assertEqual(slugify("1234567890" * 7), "1234567890" * 5)

@@ -17,5 +17,6 @@ def slugify(title: str) -> str:
         raise ValueError("title has no ASCII letters or digits")
     if len(slug) > MAX_SLUG_LENGTH:
         head = slug[: MAX_SLUG_LENGTH + 1]
-        slug = head[: head.rfind("-")]
+        cut = head.rfind("-")
+        slug = head[:cut] if cut != -1 else slug[:MAX_SLUG_LENGTH]
     return slug
