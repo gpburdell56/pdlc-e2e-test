@@ -28,40 +28,36 @@ textkit turns a **Title** into a **Slug** of at most 50 characters that a **Call
 ## Requirements & acceptance criteria
 
 ### AC1 — Slug rule
-- **Given** a **Title** that has at least one ASCII letter or digit once accents are removed (AC2)
+- **Given** a **Title** with at least one **Title word**
 - **When** the **Caller** calls `slugify` with it
-- **Then** the result is those ASCII letters, lowercased, and digits, in order; each run of other characters between two of them becomes one hyphen, and the result has no hyphen at the start or end; a result longer than 50 characters is cut as AC4 says
+- **Then** the result is its **Title words**, as [Title folding](../components/title-folding.md) G1 gives them, lowercased and joined by single hyphens, cut as AC4 says
 
 ### AC2 — Accents are folded
 - **Given** a **Title** with letters that carry accents, such as `é` or `Ü`, or other non-ASCII characters, such as `日`, `ß`, `ﬁ` or `²`
 - **When** the **Caller** calls `slugify` with it
-- **Then** each accented letter counts as its letter without the accent (`"Café"` gives `"cafe"`), and each other non-ASCII character counts as a separator, like punctuation
+- **Then** they count as [Title folding](../components/title-folding.md) G1 says, and the folded letters are lowercased (`"Café"` gives `"cafe"`)
 
 ### AC3 — Nothing to keep is an error
 - **Given** a **Title** with no ASCII letters or digits once accents are removed, such as an empty, whitespace-only or punctuation-only **Title**
 - **When** the **Caller** calls `slugify` with it
-- **Then** `slugify` raises `ValueError` with a message that says the **Title** has no ASCII letters or digits and shows the whole **Title** as given, in quotes, as Python's `repr` writes it
+- **Then** `slugify` raises the `ValueError` that [Title folding](../components/title-folding.md) G2 describes
 
 ### AC4 — A Slug is at most 50 characters
-- **Given** a **Title** for which the AC1 rule, before any cut, gives more than 50 characters
+- **Given** a **Title** whose lowercased **Title words**, joined by hyphens, give more than 50 characters
 - **When** the **Caller** calls `slugify` with it
-- **Then** the result is the longest run of its leading **Slug words**, joined by hyphens, that fits in 50 characters, with no hyphen at the end; if the first **Slug word** alone is longer than 50 characters, the result is its first 50 characters
+- **Then** the result is cut to 50 characters as [Title folding](../components/title-folding.md) G3 says, with a hyphen as the joiner
 
 ## Decisions
-- **D1 — Fold accents, treat other non-ASCII characters as separators.** Chosen over keeping all Unicode letters and digits, and over dropping all non-ASCII without folding, because URL slugs are conventionally ASCII and folding keeps common Latin titles readable. Only accents fold: compatibility forms such as `ﬁ`, `²` or fullwidth `Ａ` are separators, chosen over folding them too (Unicode NFKD) because the narrower rule is easier to predict.
-- **D2 — Every character that isn't an ASCII letter or digit is a separator, apostrophes included.** Chosen over dropping apostrophes (`"dont-stop"`) because one rule for all such characters is easier to predict.
-- **D3 — Raise `ValueError` when nothing is left.** Chosen over returning an empty string or a placeholder such as `"untitled"` because an empty **Slug** builds a broken URL silently, and the **Caller** knows best what fallback fits.
-- **D4 — A fixed limit of 50 characters, cut after the last whole Slug word.** Chosen over no limit, because **Callers** put **Slugs** in URL paths, file names and fixed-size columns; over an optional `max_length` parameter, because one fixed rule is easier to predict and a parameter can come as its own change; and over a hard cut at 50 characters, because a **Slug** that ends mid-word (`"how-to-configure-the-netw"`) reads badly. Length is counted in characters; a **Slug** is ASCII, so this equals bytes.
-- **D5 — A first Slug word longer than 50 characters is cut at 50 characters.** Chosen over returning the whole word and over raising `ValueError`, because **Callers** rely on the limit for column sizes and file names, and such a **Title** can still give a usable **Slug**.
+- The rules for accents, separators, the error and the cut are decisions of [Title folding](../components/title-folding.md) (D1–D4).
+- **D4 — A fixed limit of 50 characters.** Chosen over no limit, because **Callers** put **Slugs** in URL paths, file names and fixed-size columns, and over an optional `max_length` parameter, because one fixed rule is easier to predict and a parameter can come as its own change. Length is counted in characters; a **Slug** is ASCII, so this equals bytes.
 
 ## Implementation
 
-**Components used:** none
+**Components used:** [Title folding](../components/title-folding.md) (G1, G2, G3)
 
 - `slugify(title: str) -> str` lives in `textkit/slug.py` and is exported from `textkit/__init__.py`, with type hints and a docstring. `README.md` lists it with a one-line description.
-- Flow: decompose the **Title** with `unicodedata.normalize("NFD", title)` (not NFKD, see D1), drop combining marks (`unicodedata.combining(ch)` is non-zero), lowercase, replace each run of characters outside `[a-z0-9]` with one hyphen (`re.sub`), then strip hyphens at both ends. If the result is empty, raise `ValueError(f"title has no ASCII letters or digits: {title!r}")`, quoting the original `title`, not the decomposed or lowercased one (AC3). The quotes show an empty or whitespace-only **Title** plainly. If it is longer than 50 characters (a module constant such as `MAX_SLUG_LENGTH = 50`), take its first 51 characters and cut at the last hyphen in them (AC4); if there is none, take the first 50 characters (D5). Looking at 51 characters keeps a **Slug word** that ends exactly at character 50.
-- Risk: encoding to ASCII with `errors="ignore"` would drop letters with no ASCII form instead of treating them as separators, so `"a日b"` would give `"ab"` instead of `"a-b"` (AC2). The flow above avoids this because the `re.sub` step turns every remaining non-ASCII character into a separator.
-- Standard library only (`unicodedata`, `re`); no I/O and no global state.
+- Flow: get the **Title words** with `title_words` (AC1, AC2, AC3), lowercase each, then `join_within(words, "-", MAX_SLUG_LENGTH)` with the module constant `MAX_SLUG_LENGTH = 50` (AC4, D4).
+- Standard library only; no I/O and no global state.
 
 | AC | Test location | Code |
 | --- | --- | --- |
