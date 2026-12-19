@@ -24,7 +24,7 @@ A Caller turns a Title into a Slug with one call, `slugify`, and gets the same S
 - The Title has letters outside ASCII, such as `"Café"` or `"日本"`: the Slug keeps them. → AC2
 - The Title is long: the Slug keeps the leading Runs that fit in 50 characters and ends at the end of a Run. → AC3
 - The Title's first Run alone is longer than 50 characters: the Slug is its first 50 characters. → AC3
-- The Title has no letters or digits, such as `""` or `"!!!"`: `slugify` raises `ValueError`, and the Caller falls back to something else, such as an id. → AC4
+- The Title has no letters or digits, such as `""` or `"!!!"`: `slugify` raises `ValueError` whose message shows the Title, and the Caller falls back to something else, such as an id. → AC4
 
 ## Requirements & acceptance criteria
 
@@ -46,7 +46,7 @@ A Caller turns a Title into a Slug with one call, `slugify`, and gets the same S
 ### AC4 — A Title with no letters or digits is rejected
 - **Given** a Title with no letters or digits, including an empty Title or one made only of whitespace or punctuation
 - **When** the Caller calls `slugify` with it
-- **Then** it raises `ValueError` with a message saying the Title has no letters or digits
+- **Then** it raises `ValueError`. The message says the Title has no letters or digits and shows the Title exactly as the Caller passed it, in quotes, as Python's `repr` writes it, so an empty or whitespace-only Title is visible (`''`, `'   '`)
 
 ## Decisions
 - **D1 — Keep letters and digits from every script, lowercased.** Chosen over turning them into ASCII (`"Café"` → `"cafe"`) or dropping non-ASCII characters, because those make `"日本"` give an empty Slug; this way, "has letters or digits" always means "gives a Slug".
@@ -62,7 +62,7 @@ A Caller turns a Title into a Slug with one call, `slugify`, and gets the same S
 **Components used:** none
 
 - `textkit/slugs.py` holds `slugify(title: str) -> str`, with type hints and a docstring. `textkit/__init__.py` imports and exports it next to `word_count`.
-- Flow: normalize the Title with `unicodedata.normalize("NFC", title)` (D5), lowercase it with `str.lower()`, split it into Runs of characters for which `str.isalnum()` is true (D6). If there are no Runs, raise `ValueError("title has no letters or digits")` (D4). Otherwise add Runs from the first, with a `"-"` between them, while the result stays within 50 characters (D3, D7). If not even the first Run fits, return its first 50 characters.
+- Flow: normalize the Title with `unicodedata.normalize("NFC", title)` (D5), lowercase it with `str.lower()`, split it into Runs of characters for which `str.isalnum()` is true (D6). If there are no Runs, raise `ValueError(f"title has no letters or digits: {title!r}")` (D4), using the Title as passed in, before normalizing or lowercasing. Otherwise add Runs from the first, with a `"-"` between them, while the result stays within 50 characters (D3, D7). If not even the first Run fits, return its first 50 characters.
 - The limit is a private module constant, `_MAX_LENGTH = 50`. It is not exported: the constitution exports functions, and no Caller needs to read it.
 - Standard library only (`unicodedata`); no state, no I/O.
 - No check for non-`str` input: the type hint says what `slugify` takes, and the coding rules say not to re-check it.
