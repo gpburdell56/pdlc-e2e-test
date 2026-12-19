@@ -53,11 +53,11 @@ Examples for the tests: AC1: `"Hello, World!"` → `"hello-world"`, `"a  --  b"`
 - [x] (AC1–AC3) List `word_count` and `slugify` in `README.md`, one line each
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] The acceptance review is done and its BLOCKERs are fixed
-- [ ] Every public function is listed in `README.md` with a one-line description
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every public function is listed in `README.md` with a one-line description
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, workarounds, findings, and `Closes #N` for each finding above. The pull request `/spec` opened as a draft gets the record and is marked ready.
 
