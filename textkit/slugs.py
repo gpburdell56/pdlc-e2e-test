@@ -1,5 +1,7 @@
 import unicodedata
 
+_MAX_LENGTH = 50
+
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug.
@@ -16,4 +18,9 @@ def slugify(title: str) -> str:
     runs = "".join(c if c.isalnum() else " " for c in text).split()
     if not runs:
         raise ValueError("title has no letters or digits")
-    return "-".join(runs)
+    slug = runs[0]
+    for run in runs[1:]:
+        if len(slug) + 1 + len(run) > _MAX_LENGTH:
+            break
+        slug += "-" + run
+    return slug
