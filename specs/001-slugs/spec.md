@@ -22,7 +22,7 @@ textkit turns a **Title** into a **Slug** of at most 50 characters that a **Call
 4. The **Caller** passes a long **Title**, such as a full article heading, and gets a **Slug** of at most 50 characters that ends with a whole **Slug word**. → AC4
 
 **Alternatives and failures**
-- The **Title** has no ASCII letters or digits once accents are removed (`""`, `"   "`, `"!?"`, `"日本"`): the **Caller** gets a `ValueError` and can choose a fallback. → AC3
+- The **Title** has no ASCII letters or digits once accents are removed (`""`, `"   "`, `"!?"`, `"日本"`): the **Caller** gets a `ValueError` whose message shows the **Title**, and can choose a fallback. → AC3
 - The first **Slug word** alone is longer than 50 characters: the **Caller** gets its first 50 characters. → AC4
 
 ## Requirements & acceptance criteria
@@ -40,7 +40,7 @@ textkit turns a **Title** into a **Slug** of at most 50 characters that a **Call
 ### AC3 — Nothing to keep is an error
 - **Given** a **Title** with no ASCII letters or digits once accents are removed, such as an empty, whitespace-only or punctuation-only **Title**
 - **When** the **Caller** calls `slugify` with it
-- **Then** `slugify` raises `ValueError` with a message saying the **Title** has no ASCII letters or digits
+- **Then** `slugify` raises `ValueError` with a message that says the **Title** has no ASCII letters or digits and shows the whole **Title** as given, in quotes, as Python's `repr` writes it
 
 ### AC4 — A Slug is at most 50 characters
 - **Given** a **Title** for which the AC1 rule, before any cut, gives more than 50 characters
@@ -59,7 +59,7 @@ textkit turns a **Title** into a **Slug** of at most 50 characters that a **Call
 **Components used:** none
 
 - `slugify(title: str) -> str` lives in `textkit/slug.py` and is exported from `textkit/__init__.py`, with type hints and a docstring. `README.md` lists it with a one-line description.
-- Flow: decompose the **Title** with `unicodedata.normalize("NFD", title)` (not NFKD, see D1), drop combining marks (`unicodedata.combining(ch)` is non-zero), lowercase, replace each run of characters outside `[a-z0-9]` with one hyphen (`re.sub`), then strip hyphens at both ends. If the result is empty, raise `ValueError("title has no ASCII letters or digits")`. If it is longer than 50 characters (a module constant such as `MAX_SLUG_LENGTH = 50`), take its first 51 characters and cut at the last hyphen in them (AC4); if there is none, take the first 50 characters (D5). Looking at 51 characters keeps a **Slug word** that ends exactly at character 50.
+- Flow: decompose the **Title** with `unicodedata.normalize("NFD", title)` (not NFKD, see D1), drop combining marks (`unicodedata.combining(ch)` is non-zero), lowercase, replace each run of characters outside `[a-z0-9]` with one hyphen (`re.sub`), then strip hyphens at both ends. If the result is empty, raise `ValueError(f"title has no ASCII letters or digits: {title!r}")`, quoting the original `title`, not the decomposed or lowercased one (AC3). The quotes show an empty or whitespace-only **Title** plainly. If it is longer than 50 characters (a module constant such as `MAX_SLUG_LENGTH = 50`), take its first 51 characters and cut at the last hyphen in them (AC4); if there is none, take the first 50 characters (D5). Looking at 51 characters keeps a **Slug word** that ends exactly at character 50.
 - Risk: encoding to ASCII with `errors="ignore"` would drop letters with no ASCII form instead of treating them as separators, so `"a日b"` would give `"ab"` instead of `"a-b"` (AC2). The flow above avoids this because the `re.sub` step turns every remaining non-ASCII character into a separator.
 - Standard library only (`unicodedata`, `re`); no I/O and no global state.
 
