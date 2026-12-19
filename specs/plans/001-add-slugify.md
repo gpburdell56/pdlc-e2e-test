@@ -1,44 +1,68 @@
 # 001-add-slugify: Turn a title into a URL slug
 
-<!-- The start of this change's plan, on branch spec/001-add-slugify. /spec turns this file into the
-     plan once the idea is in the spec; /build deletes it when the work is built. -->
+<!-- specs/plans/001-add-slugify.md, on branch spec/001-add-slugify. This plan hands the work from /spec to
+     /build; the spec on the same branch says what the behaviour is. /build ticks the boxes as it goes and
+     deletes this file in its last commit. -->
 
-**Capability:** `specs/001-slugs/spec.md` (new)
-**Idea captured:** 2026-12-19
+## Goal
+Callers that build URLs, file names or anchors from titles get one dependable `slugify` function instead of writing their own regex. It gives a predictable **Slug**, and it raises `ValueError` instead of returning an empty string, which would build a broken URL.
 
-## Idea
+## Context
+- **Size:** full — this creates capability 001 (slugify) with new criteria, decisions and two glossary terms.
+- **Capability spec:** `specs/001-slugs/spec.md` on this branch (the spec wins if it and this plan ever disagree)
+- **Component specs:** none
+- **Glossary:** `specs/glossary.md`; use its names (**Caller**, **Title**, **Slug**, **Text**) in code and tests
+- **Stacks on:** none
+- **What changed:** the spec change is the commit that added this plan; `git log --diff-filter=A -1 --format=%h -- specs/001-slugs/spec.md` finds it, and `git show <hash> -- specs/` shows what changed
+- **Fixes findings:** none
 
-### Problem
-A **Caller** who wants a URL path segment from a human-readable title (a blog post, a page heading) has to write their own lowercase-and-replace regex. Each one differs on punctuation, repeated spaces, accents and leading/trailing dashes, and most quietly return an empty string for a title like `"!!!"`, which then produces a broken URL.
+## Acceptance criteria
+- **AC1 — Slug rule** (added)
+- **AC2 — Accents are folded** (added)
+- **AC3 — Nothing to keep is an error** (added)
 
-### Why now
-textkit has one function (`word_count`); slugging is the next most common small text chore, and a pure, dependency-free version fits the project's principles.
+## Decisions
+- **D1 — Fold accents, treat other non-ASCII characters as separators**
+- **D2 — Every character that isn't an ASCII letter or digit is a separator, apostrophes included**
+- **D3 — Raise `ValueError` when nothing is left**
+- **D4 — No length limit**
 
-### Who benefits
-Callers that build URLs, file names or anchors from titles.
+## Where to work
+- Create `textkit/slug.py` with `slugify(title: str) -> str`, with type hints and a docstring. Follow the flow in the spec's Implementation section (NFD, drop combining marks, lowercase, `re.sub(r"[^a-z0-9]+", "-", ...)`, strip hyphens, raise if empty). Don't use `encode("ascii", "ignore")`: it joins words around a non-ASCII letter (see the Risk line in the spec).
+- `textkit/__init__.py` holds `word_count` directly. Add `from textkit.slug import slugify` and `__all__ = ["word_count", "slugify"]`, and keep `word_count` where it is.
+- Create `tests/test_slugify.py` as a `unittest.TestCase`, importing `from textkit import slugify`, in the style of `tests/test_word_count.py`.
+- `README.md`: add a short list of public functions, with one line each for `word_count` and `slugify` (constitution: definition of done addition).
 
-### Signals of success
-- The same title always gives the same slug, containing only lowercase ASCII letters, digits and single hyphens.
-- A title that can't give a usable slug fails loudly with `ValueError` instead of returning an empty string.
+| AC | Test location | Code |
+| --- | --- | --- |
+| AC1 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
+| AC2 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
+| AC3 | `tests/test_slugify.py` | `textkit/slug.py` `slugify` |
 
-### Domain
-- **Actors:** **Caller** (Assumed (headless)).
-- **Inputs:** a title, a **Text** the Caller passes, e.g. `"Hello, World!"`.
-- **Outputs:** the slug, e.g. `"hello-world"`: lowercase ASCII letters and digits, with each run of other characters between them replaced by one hyphen; no leading or trailing hyphen (Assumed (headless)).
-- **Edge cases:** repeated spaces or punctuation (`"a  --  b"` → `"a-b"`); leading/trailing punctuation (`"--Hi--"` → `"hi"`); digits only (`"2026"` → `"2026"`); accented letters (`"Café"` → `"cafe"`, see Open questions); a title already a slug is returned unchanged (Assumed (headless)).
-- **Error states:** a title with no letters or digits — empty, whitespace only, or punctuation only (`""`, `"   "`, `"!?"`) — raises `ValueError` with a message saying the title has no letters or digits. The Caller can catch it and choose a fallback (Assumed (headless)).
+Examples for the tests: AC1: `"Hello, World!"` → `"hello-world"`, `"a  --  b"` → `"a-b"`, `"--Hi--"` → `"hi"`, `"2026"` → `"2026"`, `"Don't stop"` → `"don-t-stop"`, a **Slug** passed back in (`"hello-world"`) is returned unchanged. AC2: `"Café"` → `"cafe"`, `"ÜBER"` → `"uber"`, `"a日b"` → `"a-b"`, `"Ωmega"` → `"mega"`, `"x²"` → `"x"`, `"ﬁle"` → `"le"`. AC3: `""`, `"   "`, `"!?"`, `"日本"` each raise `ValueError` whose message contains `"no ASCII letters or digits"`.
 
-### Open questions
-- New glossary terms: **Title** (domain term: the **Text** a Caller wants a slug for) and **Slug** (domain term: the URL-safe form of a Title, lowercase ASCII letters and digits joined by single hyphens).
-  - Options: add both; add only Slug and call the input Text.
-  - Assumed for now: add both.
-- Letters outside ASCII: accented Latin letters (`é`), and letters with no ASCII form (`日本`, `Ωmega`).
-  - Options: (a) fold accents to ASCII via Unicode decomposition and treat other characters as separators, raising `ValueError` when no ASCII letter or digit remains, so `"日本"` raises even though it has letters; (b) keep all Unicode letters and digits, lowercased, so the rule is exactly "no letters or digits"; (c) drop all non-ASCII without folding.
-  - Assumed for now: (a), since URL slugs are conventionally ASCII; the error message and criterion then say "no ASCII letters or digits after folding accents".
-- Apostrophes inside words (`"Don't stop"`).
-  - Options: treat as separator (`"don-t-stop"`); drop them (`"dont-stop"`).
-  - Assumed for now: separator, so every non-letter, non-digit character is handled the same way.
-- A maximum slug length.
-  - Options: none; an optional `max_length` parameter cutting at a hyphen.
-  - Assumed for now: none; add it later as its own change if needed.
-- Build questions for `/spec`: function name (assume `slugify(title: str) -> str`), exported from `textkit` and listed in `README.md`; non-`str` input is not checked (trust the type hints).
+## How to work
+- **Run the tests:** `python3 -m unittest`
+- **Lint / typecheck:** none configured
+- Test first, as `/build` and `.claude/rules/coding.md` say. Don't change the specs or work outside this plan's scope: if the spec looks wrong or a decision gets in the way, stop and tell the user. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
+
+## Tasks
+- [ ] (AC1) Write failing tests for the slug rule, then add `textkit/slug.py` `slugify` and export it from `textkit`
+- [ ] (AC2) Write failing tests for accent folding and other non-ASCII characters as separators, then make them pass
+- [ ] (AC3) Write failing tests for a **Title** with no ASCII letters or digits, then raise `ValueError` with the message
+- [ ] (AC1–AC3) List `word_count` and `slugify` in `README.md`, one line each
+
+## Definition of done
+- [ ] Every task above is ticked
+- [ ] Each acceptance criterion above has a passing test
+- [ ] Full test suite passes; lint and typecheck pass, if configured
+- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [ ] Every public function is listed in `README.md` with a one-line description
+
+Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, workarounds, findings, and `Closes #N` for each finding above. The pull request `/spec` opened as a draft gets the record and is marked ready.
+
+## Out of scope
+- A `max_length` option (D4); it would be its own change.
+- Keeping non-ASCII letters in the **Slug** (D1).
+- Checking the type of the argument.
+- Any change to `word_count` beyond listing it in `README.md`.
