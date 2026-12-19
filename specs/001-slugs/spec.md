@@ -16,7 +16,7 @@ A Caller turns a Title into a Slug with one call, `slugify`, and gets the same S
 - Turning non-ASCII letters into ASCII, such as `"é"` into `"e"`.
 
 ## User journey
-1. **Caller** passes a Title to `slugify`. → AC1
+1. **Caller** calls `slugify` with one Title, as a string, and gets back one Slug, as a string. → AC1
 2. **Caller** gets back the Slug: the Title's Runs, lowercased, joined by single hyphens, and at most 50 characters long. → AC1, AC2, AC3
 3. **Caller** uses the Slug in a URL, file name or anchor. → AC1
 
