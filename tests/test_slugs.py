@@ -34,9 +34,28 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("Cafe\u0301"), slugify("Caf\u00e9"))
         self.assertEqual(slugify("Cafe\u0301"), "caf\u00e9")
 
-    def test_ac3_long_title_is_not_cut(self):
-        title = "ab3 " * 500
-        self.assertEqual(slugify(title), "-".join(["ab3"] * 500))
+    def test_ac3_slug_of_exactly_50_is_unchanged(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_ac3_slug_of_51_drops_last_run(self):
+        title = "a" * 25 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 25)
+
+    def test_ac3_cut_after_hyphen_leaves_no_trailing_hyphen(self):
+        title = "a" * 49 + " b"
+        self.assertEqual(slugify(title), "a" * 49)
+
+    def test_ac3_long_title_keeps_whole_runs(self):
+        slug = slugify("ab3 " * 500)
+        self.assertLessEqual(len(slug), 50)
+        self.assertEqual(slug, "-".join(["ab3"] * 12))
+
+    def test_ac3_first_run_over_50_is_cut_hard(self):
+        self.assertEqual(slugify("a" * 60 + " b"), "a" * 50)
+
+    def test_ac3_decomposed_accents_count_as_one_character(self):
+        self.assertEqual(slugify("e\u0301" * 50), "\u00e9" * 50)
 
     def test_ac4_rejects_empty_title(self):
         with self.assertRaisesRegex(ValueError, "no letters or digits"):
