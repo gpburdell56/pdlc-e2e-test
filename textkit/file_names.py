@@ -1,4 +1,6 @@
-from textkit._runs import split_runs
+from textkit._runs import fit_runs, split_runs
+
+_MAX_LENGTH = 50
 
 
 def file_name(title: str) -> str:
@@ -6,7 +8,8 @@ def file_name(title: str) -> str:
 
     The Title's Runs (as Run splitting reads them, after Unicode NFC
     normalization) keep their letter case and are joined by single
-    underscores.
+    underscores, keeping the leading Runs that fit in 50 characters (the
+    first Run alone is cut to 50 if it is longer).
 
     Raises:
         ValueError: if the Title has no letters or digits. The message
@@ -15,4 +18,4 @@ def file_name(title: str) -> str:
     runs = split_runs(title)
     if not runs:
         raise ValueError(f"title has no letters or digits: {title!r}")
-    return "_".join(runs)
+    return fit_runs(runs, "_", _MAX_LENGTH)

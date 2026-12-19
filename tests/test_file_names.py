@@ -39,3 +39,16 @@ class FileNameTest(unittest.TestCase):
                     str(caught.exception),
                     f"title has no letters or digits: {title!r}",
                 )
+
+    def test_ac2_long_title_cut_back_to_whole_runs(self):
+        title = "a" * 24 + " " + "b" * 25 + " c"
+        self.assertEqual(file_name(title), "a" * 24 + "_" + "b" * 25)
+
+    def test_ac2_over_long_first_run_cut_to_50(self):
+        self.assertEqual(file_name("X" * 60 + " tail"), "X" * 50)
+
+    def test_ac2_length_counted_after_nfc(self):
+        title = ("Cafe\u0301" + " ") * 12
+        result = file_name(title)
+        self.assertEqual(result, "_".join(["Caf\u00e9"] * 10))
+        self.assertLessEqual(len(result), 50)
