@@ -66,7 +66,7 @@ Callers that save documents under their Titles get one call, `file_name`, that m
 - [x] (AC1, AC6) `file_name` in `textkit/file_names.py`, exported from `textkit`: Runs in original case joined by `_`; `ValueError` with the Title's `repr` for no letters or digits
 - [x] (AC2) Long Titles cut back to 50 characters
 - [x] (AC3, AC4) The `extension` argument: added at the end, not counted toward 50; `ValueError` with the extension's `repr` for an invalid one (`"md"`, `"."`, `".tar.gz"`, `"./x"`)
-- [ ] (AC5) The `existing` argument: `_2`, `_3`, … before the extension; matching ignores case and accent form; the suffix shortens the Runs when needed so the part before the extension stays within 50
+- [x] (AC5) The `existing` argument: `_2`, `_3`, … before the extension; matching ignores case and accent form; the suffix shortens the Runs when needed so the part before the extension stays within 50
 
 ## Definition of done
 - [ ] Every task above is ticked

@@ -87,3 +87,52 @@ class FileNameTest(unittest.TestCase):
     def test_ac4_non_ascii_letters_and_digits_accepted(self):
         self.assertEqual(file_name("Report", extension=".mp3"), "Report.mp3")
         self.assertEqual(file_name("Report", extension=".\u00e9t\u00e9"), "Report.\u00e9t\u00e9")
+
+    def test_ac5_clash_gets_suffix_2(self):
+        self.assertEqual(
+            file_name("Report", ["Report.md"], extension=".md"), "Report_2.md"
+        )
+
+    def test_ac5_clash_ignores_letter_case(self):
+        self.assertEqual(
+            file_name("Report", ["REPORT.MD"], extension=".md"), "Report_2.md"
+        )
+
+    def test_ac5_clash_ignores_accent_form(self):
+        self.assertEqual(file_name("Caf\u00e9", ["Cafe\u0301"]), "Caf\u00e9_2")
+
+    def test_ac5_no_clash_returns_plain_name(self):
+        self.assertEqual(
+            file_name("Report", ["Report.txt", "Other.md"], extension=".md"),
+            "Report.md",
+        )
+
+    def test_ac5_smallest_free_number(self):
+        existing = ["Report.md", "Report_2.md", "Report_3.md", "Report_5.md"]
+        self.assertEqual(
+            file_name("Report", existing, extension=".md"), "Report_4.md"
+        )
+
+    def test_ac5_existing_names_can_be_any_iterable(self):
+        self.assertEqual(file_name("Report", iter(["Report"])), "Report_2")
+
+    def test_ac5_existing_names_are_not_read_as_titles(self):
+        self.assertEqual(file_name("Report", ["Report", "report 2"]), "Report_2")
+
+    def test_ac2_suffix_shortens_runs_to_stay_within_50(self):
+        title = "a" * 24 + " " + "b" * 25
+        plain = "a" * 24 + "_" + "b" * 25
+        self.assertEqual(
+            file_name(title, [plain + ".md"], extension=".md"), "a" * 24 + "_2.md"
+        )
+
+    def test_ac2_suffix_cuts_over_long_first_run(self):
+        self.assertEqual(file_name("X" * 60, ["X" * 50]), "X" * 48 + "_2")
+
+    def test_ac2_part_before_extension_never_over_50(self):
+        title = "X" * 60
+        existing = ["X" * 50] + ["X" * 48 + f"_{n}" for n in range(2, 10)]
+        existing += ["X" * 47 + f"_{n}" for n in range(10, 12)]
+        result = file_name(title, existing)
+        self.assertEqual(result, "X" * 47 + "_12")
+        self.assertLessEqual(len(result), 50)
