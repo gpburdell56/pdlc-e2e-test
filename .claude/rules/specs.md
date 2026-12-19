@@ -1,0 +1,36 @@
+---
+paths:
+  - "specs/**"
+---
+
+# Editing specs
+
+- A capability's `spec.md` describes its current state: summary, goals, user journey, acceptance criteria, decisions and implementation. Keep them consistent with each other when anything changes.
+- No tasks, changelog or open-problem lists in specs: those live in the issue tracker named in `specs/constitution.md`. History is in git and the tracker.
+- **Glossary:** use the terms in `specs/glossary.md` exactly as written. Never define a term inside a spec; add or change glossary entries only after the user confirms. Each entry has a type (domain term, actor, component) and a one-line definition.
+- **User journey:** numbered steps of the main successful path, each naming its actor and the AC ids it covers, then one line per important alternative or failure path. System internals belong in Implementation.
+- Acceptance criteria use Given / When / Then and have ids (AC1, AC2…) that are never reused. Each must be provable by an automated test.
+- Choices with more than one reasonable answer go under **Decisions** (D1, D2…) with alternatives and a one-line reason. When a decision changes, edit it in place; the commit message and the issue for the change say what it replaced.
+- **Shared components** live in `specs/components/<name>.md`, with guarantees G1, G2… and a **Used by** list. A capability spec names the components it uses and never restates or overrides their behaviour; to change one, revise the component spec first. Create a component when a second capability needs the same behaviour as part of an existing capability, however small: a rule both must follow, such as how a name is shortened, counts even if it is two lines of code. Calling the first capability's public function as a black box is reuse, not sharing; copying or re-implementing part of its behaviour is sharing. Until then the part lives in its capability's Implementation section; don't create components for reuse that may never happen.
+- Specs follow the order of authority in `.claude/rules/pdlc.md`: the constitution, then the glossary, then component specs, then capability specs. A spec never contradicts a layer above it; change the higher layer first.
+- Each spec's first heading says what it is: `# Capability NNN: <Name>` (the folder's number) or `# Component: <Name>`.
+- `specs/constitution.md` changes only when the user explicitly approves the change.
+
+## What a criterion covers
+
+A criterion records a behaviour someone had to decide. Tests record the examples that prove it.
+
+- **Rule of thumb:** if changing the behaviour needs a human decision, it belongs in the spec. If it follows from a decision the spec already makes, it lives only in tests.
+- **In the spec:** behaviour a user or caller can see. This includes error behaviour that is a product choice, such as rejecting an empty title with a message rather than using `untitled`. It also includes how input is checked at a system boundary.
+- **Only in tests:** the examples that pin a criterion down, such as boundary values, unusual characters and each kind of bad input. One criterion usually needs several tests.
+- **Nowhere:** internal errors that can't happen. The coding rule says not to handle them, so there is nothing to specify.
+- Criteria that differ only in an input value are test cases. Merge them into one criterion that states the rule.
+
+## Writing
+
+Applies to every file in `specs/`: specs, component specs, the glossary, ideas and retros.
+
+- **Plain language.** Short sentences in the active voice, one idea per sentence, everyday words. Say who does what: "the **Editor** saves the draft", not "the draft is persisted".
+- **No churn narrative.** Say what is, not how it got that way or what changed. Watch for: "previously", "now", "no longer", "we decided", "updated to", "changed from", "originally", "as discussed", "new" (as in "AC3 is new"). History belongs in git and the issue tracker. Treat these words as a prompt to look closer, not a ban: "creates a new account" is fine.
+- **No jargon.** No buzzwords, internal slang or unexplained abbreviations. If a technical or domain term is truly needed, it must be in `specs/glossary.md`; otherwise use plain words.
+- **Exceptions.** Code names (functions, files, fields), written as `code`, are fine in Implementation and test tables. Decisions may name the rejected options and why; that is reasoning, not history. Retros describe what happened, so they may tell the story of the work.
