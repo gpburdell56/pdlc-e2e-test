@@ -1,4 +1,4 @@
-import unicodedata
+from textkit._runs import fit_runs, split_runs
 
 _MAX_LENGTH = 50
 
@@ -20,13 +20,7 @@ def slugify(title: str) -> str:
             shows the Title as given, before normalizing, as ``repr``
             writes it.
     """
-    text = unicodedata.normalize("NFC", title).lower()
-    runs = "".join(c if c.isalnum() else " " for c in text).split()
+    runs = split_runs(title, lower=True)
     if not runs:
         raise ValueError(f"title has no letters or digits: {title!r}")
-    slug = runs[0][:_MAX_LENGTH]
-    for run in runs[1:]:
-        if len(slug) + 1 + len(run) > _MAX_LENGTH:
-            break
-        slug += "-" + run
-    return slug
+    return fit_runs(runs, "-", _MAX_LENGTH)

@@ -1,3 +1,4 @@
+from textkit.file_names import file_name
 from textkit.slugs import slugify
 
 
