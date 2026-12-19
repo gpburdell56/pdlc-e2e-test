@@ -33,7 +33,7 @@ dependencies:
   - .claude/skills/spec/assets/spec-template.md
   - .claude/skills/spec/scripts/check_specs.py
   deployed_file_hashes:
-    .claude/agents/acceptance-reviewer.md: sha256:a43aae8bdf4963ee098471cca70a915f0e669e74e7970e08055af31d3a03107e
+    .claude/agents/acceptance-reviewer.md: sha256:9da5d7451761a8ff64534914886bc4067039ff0d3b7d914e98b1375ece5ff079
     .claude/agents/spec-reviewer.md: sha256:609f7feb5d61445f3e2001d4ec6f02a2bfe45de313c0086fbe856301c4ef5e4e
     .claude/rules/coding.md: sha256:cd9b9f980ba11112a926f73b4abcce19446b9939b67a0210b304ca556b6d4f8f
     .claude/rules/grill.md: sha256:fcdda059ac3cd0b05ac7bcfb8cd167dcf0e1b6b86b2d7f910303097095d3a95d
@@ -43,7 +43,7 @@ dependencies:
     .claude/skills/bootstrap/assets/constitution.md: sha256:6e6db3690409a257baf7d0fe988d32a6692316a7d97f1fdb4775859978413ebe
     .claude/skills/bootstrap/assets/glossary.md: sha256:51bffb83a77d728f6c8bb73507a6f94374f8383485f9cb5fed16122e33219173
     .claude/skills/bootstrap/assets/specs-readme.md: sha256:41102539653a489ee924004454e53c1c4b710bfff86903e3173b720dd751dbb1
-    .claude/skills/build/SKILL.md: sha256:c00a3da695c7a01dc2c99c0d7ab3142d67641a528a9c0ab926439e456f78d000
+    .claude/skills/build/SKILL.md: sha256:d1ba8636ce48e872ea7030d15d05e0169d86da4201d41da9f943cef74f9fd414
     .claude/skills/idea/SKILL.md: sha256:cccceb3fdfd10508d1c4bee6b71024873fc489af48ac0685fdbe05d836310267
     .claude/skills/idea/assets/idea-template.md: sha256:d138e0cae0c135e7b9e6cd2778d017b664d91c6d636aa24f784d9b46e9e1f2fa
     .claude/skills/retro/SKILL.md: sha256:5792685bb5adebd926f3f033390ee38af9325fae0cf0b2dae0b978fdf8496017
@@ -55,7 +55,7 @@ dependencies:
     .claude/skills/spec/scripts/check_specs.py: sha256:800ccaacf457305c8b04043076fd37bddf2409fa6071450e7eb22787f289e9aa
   source: local
   local_path: /Users/simon/repos/ai-pdlc/bootstrap
-  content_hash: sha256:867374215651be19de344cf9e8b06807f43b65c940088c72ffeb6980f01e0516
+  content_hash: sha256:f2ffb787970d17eb355fa3425d802977acf62f6c59dc601e0b02ef412e7f1620
   declared_license: MIT
 deployments:
 - kind: project-relative
@@ -66,7 +66,7 @@ deployments:
   owners:
   - /Users/simon/repos/ai-pdlc/bootstrap
   active_owner: /Users/simon/repos/ai-pdlc/bootstrap
-  content_hash: sha256:a43aae8bdf4963ee098471cca70a915f0e669e74e7970e08055af31d3a03107e
+  content_hash: sha256:9da5d7451761a8ff64534914886bc4067039ff0d3b7d914e98b1375ece5ff079
 - kind: project-relative
   target: claude
   value: .claude/agents/spec-reviewer.md
@@ -174,7 +174,7 @@ deployments:
   owners:
   - /Users/simon/repos/ai-pdlc/bootstrap
   active_owner: /Users/simon/repos/ai-pdlc/bootstrap
-  content_hash: sha256:c00a3da695c7a01dc2c99c0d7ab3142d67641a528a9c0ab926439e456f78d000
+  content_hash: sha256:d1ba8636ce48e872ea7030d15d05e0169d86da4201d41da9f943cef74f9fd414
 - kind: project-relative
   target: claude
   value: .claude/skills/idea
