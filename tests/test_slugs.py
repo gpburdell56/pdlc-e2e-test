@@ -23,3 +23,15 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac1_existing_slug_unchanged(self):
         self.assertEqual(slugify("already-a-slug"), "already-a-slug")
+
+    def test_ac4_rejects_empty_title(self):
+        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+            slugify("")
+
+    def test_ac4_rejects_whitespace_only_title(self):
+        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+            slugify("   ")
+
+    def test_ac4_rejects_punctuation_only_title(self):
+        with self.assertRaisesRegex(ValueError, "no letters or digits"):
+            slugify("!!!")
