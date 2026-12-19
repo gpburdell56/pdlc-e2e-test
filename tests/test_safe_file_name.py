@@ -101,6 +101,12 @@ class SafeFileNameTest(unittest.TestCase):
     def test_ac5_long_single_word_is_cut_to_fit_the_suffix(self):
         self.assertEqual(safe_file_name("A" * 60, ["A" * 50]), "A" * 48 + "_2")
 
+    def test_safe_file_name_is_exported_from_textkit(self):
+        import textkit
+
+        self.assertIn("safe_file_name", textkit.__all__)
+        self.assertIs(textkit.safe_file_name, safe_file_name)
+
 
 if __name__ == "__main__":
     unittest.main()
