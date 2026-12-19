@@ -20,3 +20,21 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac1_slug_is_returned_unchanged(self):
         self.assertEqual(slugify("hello-world"), "hello-world")
+
+    def test_ac2_accented_letter_is_folded(self):
+        self.assertEqual(slugify("Café"), "cafe")
+
+    def test_ac2_accented_capital_is_folded_and_lowercased(self):
+        self.assertEqual(slugify("ÜBER"), "uber")
+
+    def test_ac2_letter_with_no_ascii_form_is_a_separator(self):
+        self.assertEqual(slugify("a日b"), "a-b")
+
+    def test_ac2_greek_letter_is_a_separator(self):
+        self.assertEqual(slugify("Ωmega"), "mega")
+
+    def test_ac2_superscript_digit_is_a_separator(self):
+        self.assertEqual(slugify("x²"), "x")
+
+    def test_ac2_ligature_is_a_separator(self):
+        self.assertEqual(slugify("ﬁle"), "le")
