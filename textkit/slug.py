@@ -1,6 +1,8 @@
 import re
 import unicodedata
 
+MAX_SLUG_LENGTH = 50
+
 
 def slugify(title: str) -> str:
     """Turn a title into a URL slug: lowercase ASCII letters and digits joined by single hyphens.
@@ -13,4 +15,7 @@ def slugify(title: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", unaccented.lower()).strip("-")
     if not slug:
         raise ValueError("title has no ASCII letters or digits")
+    if len(slug) > MAX_SLUG_LENGTH:
+        head = slug[: MAX_SLUG_LENGTH + 1]
+        slug = head[: head.rfind("-")]
     return slug
