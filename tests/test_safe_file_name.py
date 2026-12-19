@@ -18,6 +18,44 @@ class SafeFileNameTest(unittest.TestCase):
             safe_file_name("日本")
         self.assertEqual(str(caught.exception), "title has no ASCII letters or digits: '日本'")
 
+    def test_ac2_extension_without_dot(self):
+        self.assertEqual(safe_file_name("Q3 Report", extension="pdf"), "Q3_Report.pdf")
+
+    def test_ac2_extension_with_leading_dot(self):
+        self.assertEqual(safe_file_name("Q3 Report", extension=".pdf"), "Q3_Report.pdf")
+
+    def test_ac2_extension_case_is_kept(self):
+        self.assertEqual(safe_file_name("Q3 Report", extension="PDF"), "Q3_Report.PDF")
+
+    def test_ac2_extension_does_not_count_toward_the_limit(self):
+        title = "Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota"
+        self.assertEqual(
+            safe_file_name(title, extension="pdf"),
+            "Alpha_Beta_Gamma_Delta_Epsilon_Zeta_Eta_Theta_Iota.pdf",
+        )
+
+    def assert_bad_extension(self, extension):
+        with self.assertRaises(ValueError) as caught:
+            safe_file_name("Q3 Report", extension=extension)
+        self.assertEqual(
+            str(caught.exception), f"extension must be ASCII letters and digits: {extension!r}"
+        )
+
+    def test_ac3_multi_part_extension_is_an_error(self):
+        self.assert_bad_extension("tar.gz")
+
+    def test_ac3_dot_alone_is_an_error(self):
+        self.assert_bad_extension(".")
+
+    def test_ac3_extension_with_space_is_an_error(self):
+        self.assert_bad_extension("p df")
+
+    def test_ac3_two_leading_dots_is_an_error(self):
+        self.assert_bad_extension("..pdf")
+
+    def test_ac3_non_ascii_extension_is_an_error(self):
+        self.assert_bad_extension("é")
+
 
 if __name__ == "__main__":
     unittest.main()
