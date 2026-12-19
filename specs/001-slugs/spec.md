@@ -16,8 +16,8 @@ A *Library user* turns a *Title* into a *Slug* with one call to `slugify`. The s
 - Spelling out letters from other scripts in ASCII (for example `Ж` → `zh`).
 
 ## User journey
-1. **Library user** calls `slugify` with a *Title*, such as `"Café: Hello, World!"`. → AC1, AC2
-2. **Library user** gets back the *Slug* `cafe-hello-world` and uses it in a URL. → AC1
+1. **Library user** passes a *Title* as a string to `slugify`, such as `"Café: Hello, World!"`, and gets back its *Slug* as a string, here `"cafe-hello-world"`. → AC1, AC2
+2. **Library user** uses the *Slug* in a URL. → AC1
 
 **Alternatives and failures**
 - The *Title* has letters with no ASCII form, such as `"Tokyo 日本 2026"`: the **Library user** gets `tokyo-2026`. → AC3
