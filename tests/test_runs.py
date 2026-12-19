@@ -1,6 +1,6 @@
 import unittest
 
-from textkit._runs import split_runs
+from textkit._runs import fit_runs, split_runs
 
 
 class SplitRunsTest(unittest.TestCase):
@@ -34,3 +34,26 @@ class SplitRunsTest(unittest.TestCase):
         for text in ["", "   ", "!!! ---", "_"]:
             with self.subTest(text=text):
                 self.assertEqual(split_runs(text), [])
+
+
+class FitRunsTest(unittest.TestCase):
+    def test_g2_all_runs_fit(self):
+        self.assertEqual(fit_runs(["ab", "cd"], "-", 10), "ab-cd")
+
+    def test_g2_drops_whole_runs_that_do_not_fit(self):
+        self.assertEqual(fit_runs(["ab", "cd", "ef"], "-", 6), "ab-cd")
+
+    def test_g2_over_long_first_run_cut_hard(self):
+        self.assertEqual(fit_runs(["abcdefgh", "ij"], "-", 5), "abcde")
+
+    def test_g2_exact_limit_fits(self):
+        self.assertEqual(fit_runs(["ab", "cd"], "-", 5), "ab-cd")
+
+    def test_g2_one_under_the_limit_drops_the_run(self):
+        self.assertEqual(fit_runs(["ab", "cd"], "-", 4), "ab")
+
+    def test_g2_any_joiner(self):
+        self.assertEqual(fit_runs(["ab", "cd", "ef"], "__", 6), "ab__cd")
+
+    def test_g2_stops_at_first_run_that_does_not_fit(self):
+        self.assertEqual(fit_runs(["ab", "cdefgh", "i"], "-", 6), "ab")
