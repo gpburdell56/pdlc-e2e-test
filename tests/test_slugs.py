@@ -54,6 +54,9 @@ class SlugifyTest(unittest.TestCase):
     def test_ac3_first_run_over_50_is_cut_hard(self):
         self.assertEqual(slugify("a" * 60 + " b"), "a" * 50)
 
+    def test_ac3_decomposed_accents_count_as_one_character(self):
+        self.assertEqual(slugify("e\u0301" * 50), "\u00e9" * 50)
+
     def test_ac4_rejects_empty_title(self):
         with self.assertRaisesRegex(ValueError, "no letters or digits"):
             slugify("")
