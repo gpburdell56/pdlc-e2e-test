@@ -33,6 +33,10 @@ class SlugifyTest(unittest.TestCase):
     def test_ac2_decomposed_accent_gives_same_slug(self):
         self.assertEqual(slugify("Cafe\u0301"), slugify("Caf\u00e9"))
 
+    def test_ac3_long_title_is_not_cut(self):
+        title = "ab3 " * 500
+        self.assertEqual(slugify(title), "-".join(["ab3"] * 500))
+
     def test_ac4_rejects_empty_title(self):
         with self.assertRaisesRegex(ValueError, "no letters or digits"):
             slugify("")
