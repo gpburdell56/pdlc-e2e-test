@@ -44,7 +44,7 @@
 - [x] (AC4) Test: a long **Title** whose cut would fall mid-word gives the leading whole **Slug words** that fit, with no hyphen at the end, at most 50 characters. Make it pass with the cut in `slugify`.
 - [x] (AC4) Test: a cut that falls right on a hyphen (a **Slug word** ends at character 50, then a hyphen) keeps that word and drops the hyphen.
 - [x] (AC4, D5) Test: a first **Slug word** longer than 50 characters (letters, and a long run of digits) gives its first 50 characters.
-- [ ] (AC4, AC2) Test: a long **Title** with accented letters is folded before the length is measured, e.g. accented words that make a 50-character **Slug** only once folded.
+- [x] (AC4, AC2) Test: a long **Title** with accented letters is folded before the length is measured, e.g. accented words that make a 50-character **Slug** only once folded.
 - [ ] (AC4) Test: a **Title** of thousands of characters gives a **Slug** of at most 50 characters.
 - [ ] (AC4) Update the `slugify` docstring and its line in `README.md` to mention the 50-character limit.
 

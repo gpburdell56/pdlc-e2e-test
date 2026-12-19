@@ -74,3 +74,8 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac4_first_slug_word_of_digits_over_50_gives_its_first_50(self):
         self.assertEqual(slugify("1234567890" * 7), "1234567890" * 5)
+
+    def test_ac4_accents_are_folded_before_length_is_measured(self):
+        # 50 accented letters decompose to 100 code points, but fold to 50 characters.
+        self.assertEqual(slugify("Ü" * 50 + " über"), "u" * 50)
+        self.assertEqual(slugify("café " * 10), "-".join(["cafe"] * 10))
