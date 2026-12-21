@@ -32,6 +32,11 @@ def slugify(title: str) -> str:
     if not runs:
         raise ValueError("Title has no letters or digits to make a Slug from")
     slug = runs[0]
+    if len(slug) > MAX_SLUG_LENGTH:
+        end = MAX_SLUG_LENGTH
+        while unicodedata.category(slug[end]).startswith("M"):
+            end -= 1
+        return slug[:end]
     for group in runs[1:]:
         if len(slug) + 1 + len(group) > MAX_SLUG_LENGTH:
             break

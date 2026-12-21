@@ -61,6 +61,21 @@ class SlugifyTest(unittest.TestCase):
         self.assertLessEqual(len(slug), 50)
         self.assertFalse(slug.endswith("-"))
 
+    def test_ac3_over_long_first_group_is_cut_to_50_characters(self):
+        self.assertEqual(slugify("a" * 60), "a" * 50)
+        self.assertEqual(slugify("a" * 60 + " more words"), "a" * 50)
+
+    def test_ac3_cut_does_not_separate_letter_from_its_mark(self):
+        # "q" with an acute accent has no composed form, so NFC keeps the
+        # mark as its own character: the 51st character is the mark.
+        self.assertEqual(slugify("a" * 49 + "q\u0301" + "zzz"), "a" * 49)
+
+    def test_ac3_cut_does_not_separate_letter_from_several_marks(self):
+        self.assertEqual(slugify("a" * 48 + "q\u0301\u0302" + "zzz"), "a" * 48)
+
+    def test_ac3_cut_keeps_letter_whose_marks_fit(self):
+        self.assertEqual(slugify("a" * 48 + "q\u0301" + "zzz"), "a" * 48 + "q\u0301")
+
 
 if __name__ == "__main__":
     unittest.main()

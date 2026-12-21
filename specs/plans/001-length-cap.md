@@ -41,7 +41,11 @@ Callers put Slugs in URLs, and a very long Title currently gives a very long Slu
   - Red: (AC3) test_ac3_slug_of_51_characters_drops_last_group and test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen fail: the whole joined Slug comes back, longer than 50 characters
   - Red: (AC3) test_ac3_slug_of_exactly_50_characters_is_kept_whole passed at once — no limit existed yet; fails with the join cut to 49 characters
   - Green: (AC3) test_ac3_slug_of_51_characters_drops_last_group, test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen, test_ac3_slug_of_exactly_50_characters_is_kept_whole
-- [ ] (AC3) Over-long first group: a first group longer than 50 characters is cut to its first 50 characters; when the 51st character is a combining mark, the cut moves back so that no letter or digit loses its marks (e.g. decomposed accented letters at the boundary).
+- [x] (AC3) Over-long first group: a first group longer than 50 characters is cut to its first 50 characters; when the 51st character is a combining mark, the cut moves back so that no letter or digit loses its marks (e.g. decomposed accented letters at the boundary).
+  - Red: (AC3) 4 test_ac3_over_long_first_group_* and test_ac3_cut_* tests fail: the first group longer than 50 characters comes back whole
+  - Green: (AC3) test_ac3_over_long_first_group_is_cut_to_50_characters, test_ac3_cut_keeps_letter_whose_marks_fit
+  - Red: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark and test_ac3_cut_does_not_separate_letter_from_several_marks still fail with a plain cut at 50: the last letter loses its marks
+  - Green: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark, test_ac3_cut_does_not_separate_letter_from_several_marks
 - [ ] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
 
 ## Definition of done
