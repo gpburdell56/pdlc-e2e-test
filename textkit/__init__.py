@@ -11,8 +11,7 @@ def slugify(title: str) -> str:
 
     Raises ValueError if the Title has no letters or digits.
     """
-    text = unicodedata.normalize("NFC", title)
-    text = unicodedata.normalize("NFC", text.lower())
+    text = unicodedata.normalize("NFC", title.lower())
     groups: list[str] = []
     group = ""
     for char in text:

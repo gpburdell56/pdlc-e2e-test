@@ -57,7 +57,7 @@ A **Caller** gives `textkit` a **Title** and gets back its **Slug**, ready to us
 
 `slugify(title: str) -> str` lives in `textkit/__init__.py`, next to `word_count`, with a docstring that says it returns the **Slug** and raises `ValueError`. It is pure and uses only the standard library (`unicodedata`).
 
-- Normalise `title` to NFC with `unicodedata.normalize`, lower-case it with `str.lower()`, then normalise to NFC again, because lower case can produce a base letter and a combining mark (`"İ".lower()` is `i` plus U+0307).
+- Lower-case `title` with `str.lower()`, then normalise it to NFC with `unicodedata.normalize`. One pass after lower case is enough: it also covers the base letter and combining mark that lower case can produce (`"İ".lower()` is `i` plus U+0307), and no character gives a different result with a second pass before lower case.
 - Walk the characters. A character for which `str.isalnum()` is true starts or extends a group. A combining mark (`unicodedata.category(c)` starts with `M`) extends the group it follows, and is treated like any other character when no group is open. Every other character closes the open group.
 - Join the groups with `-`. If there are none, raise `ValueError` with a message saying the **Title** has no letters or digits.
 - Risk: `str.isalnum()` counts some characters as digits that a reader may not expect, such as `²`; they stay in the **Slug** (D5).

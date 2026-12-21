@@ -48,6 +48,7 @@ Add `slugify` to `textkit/__init__.py`, next to `word_count`, following the spec
 - [x] (AC3) Tests that `slugify` raises `ValueError` for an empty **Title**, one of only spaces, one of only punctuation, and one of only combining marks.
   - Red: (AC3) 4 test_ac3_* tests fail: no ValueError raised
   - Green: (AC3) 4 test_ac3_* tests
+- [x] (AC2) (added) Remove the NFC pass before lower case, which no test needs (acceptance review round 1), and update the Implementation section to match.
 
 ## Definition of done
 - [ ] Every task above is ticked
