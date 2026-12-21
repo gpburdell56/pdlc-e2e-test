@@ -69,7 +69,7 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
 - [x] (G2, G3) Add `_join_within` with tests: exactly 50, 51 dropping the last group, no separator at the end, a group with marks kept or dropped whole, first group longer than 50 cut without parting marks, a letter with more than 49 marks
   - Red: (G2, G3) 9 test_g2_*/test_g3_* tests fail: stub `_join_within` returns ""
   - Green: (G2, G3) 9 test_g2_*/test_g3_* tests
-- [ ] (G1, G2, G3, 001 AC1, AC2, AC4, AC5) Make `slugify` use `_title_groups` and `_join_within`; `tests/test_slugify.py` stays green, unchanged
+- [x] (G1, G2, G3, 001 AC1, AC2, AC4, AC5) Make `slugify` use `_title_groups` and `_join_within`; `tests/test_slugify.py` stays green, unchanged
 - [ ] (AC1) Add `file_name` with tests in `tests/test_file_name.py`: case kept, runs of other characters become one underscore, none at the ends, accents kept
 - [ ] (AC2) Test the cut at 50 characters with underscores
 - [ ] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks

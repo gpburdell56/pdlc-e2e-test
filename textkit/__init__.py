@@ -49,29 +49,7 @@ def slugify(title: str) -> str:
 
     Raises ValueError if the Title has no letters or digits.
     """
-    text = unicodedata.normalize("NFC", title.lower())
-    groups: list[str] = []
-    group = ""
-    for char in text:
-        if char.isalnum() or (group and unicodedata.category(char).startswith("M")):
-            group += char
-        elif group:
-            groups.append(group)
-            group = ""
-    if group:
-        groups.append(group)
+    groups = _title_groups(title.lower())
     if not groups:
         raise ValueError("No Slug for this Title: it has no letters or digits")
-    slug = groups[0]
-    if len(slug) > _MAX_LENGTH:
-        cut = _MAX_LENGTH
-        while cut > 0 and unicodedata.category(slug[cut]).startswith("M"):
-            cut -= 1
-        if cut == 0:
-            cut = _MAX_LENGTH
-        return slug[:cut]
-    for group in groups[1:]:
-        if len(slug) + 1 + len(group) > _MAX_LENGTH:
-            break
-        slug += "-" + group
-    return slug
+    return _join_within(groups, "-")
