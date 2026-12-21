@@ -38,6 +38,10 @@ class TitleGroupsTest(unittest.TestCase):
         self.assertEqual(_title_groups("!?-- ..."), [])
         self.assertEqual(_title_groups("\u0301\u0308"), [])
 
+    def test_g2_decomposed_accent_gives_same_groups_in_composed_form(self):
+        self.assertEqual(_title_groups("Cafe\u0301 Bar"), _title_groups("Café Bar"))
+        self.assertEqual(_title_groups("Cafe\u0301 Bar"), ["Caf\u00e9", "Bar"])
+
 
 if __name__ == "__main__":
     unittest.main()
