@@ -20,7 +20,7 @@ A **Caller** gives `textkit` a **Title** and gets back its **Slug**, ready to us
 - Choosing a separator other than a hyphen.
 
 ## User journey
-1. **Caller** passes a **Title** that has at least one letter or digit to `slugify`. → AC1
+1. **Caller** calls `slugify` with one string, a **Title** that has at least one letter or digit, and gets back one string, the **Slug** of that **Title**. → AC1
 2. **Caller** gets back the **Slug**: the letters and digits, in lower case where the script has cases, with one hyphen between each group of them. → AC1
 3. **Caller** passes a **Title** with letters outside ASCII and gets them back in the **Slug**, with the marks written on them. → AC2
 4. **Caller** passes a long **Title** and gets back a **Slug** of at most 50 characters that ends with a whole group. → AC4
