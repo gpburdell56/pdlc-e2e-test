@@ -1,5 +1,7 @@
 import unicodedata
 
+MAX_SLUG_LENGTH = 50
+
 
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
@@ -13,6 +15,11 @@ def slugify(title: str) -> str:
     lowercase, with any accent marks kept on the letter or digit before
     them. Each run of other characters becomes one hyphen, and there is no
     hyphen at the start or end.
+
+    The Slug is at most 50 characters long, counted as len() counts them.
+    A longer one keeps only its leading whole groups. If the first group
+    alone is longer than 50 characters, the Slug is its longest start
+    within 50 characters that keeps each letter or digit with its marks.
 
     Raises ValueError if the Title has no letters or digits.
     """
@@ -29,4 +36,14 @@ def slugify(title: str) -> str:
         runs.append(run)
     if not runs:
         raise ValueError("Title has no letters or digits to make a Slug from")
-    return "-".join(runs)
+    slug = runs[0]
+    if len(slug) > MAX_SLUG_LENGTH:
+        end = MAX_SLUG_LENGTH
+        while unicodedata.category(slug[end]).startswith("M"):
+            end -= 1
+        return slug[:end]
+    for group in runs[1:]:
+        if len(slug) + 1 + len(group) > MAX_SLUG_LENGTH:
+            break
+        slug += "-" + group
+    return slug

@@ -47,6 +47,43 @@ class SlugifyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             slugify("\u0301\u0308")
 
+    def test_ac3_slug_of_exactly_50_characters_is_kept_whole(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_ac3_slug_of_51_characters_drops_last_group(self):
+        title = "a" * 24 + " " + "b" * 26
+        self.assertEqual(slugify(title), "a" * 24)
+
+    def test_ac3_shorter_group_after_dropped_group_is_not_kept(self):
+        title = "a" * 24 + " " + "b" * 26 + " c"
+        self.assertEqual(slugify(title), "a" * 24)
+
+    def test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen(self):
+        slug = slugify("word " * 20)
+        self.assertEqual(slug, "-".join(["word"] * 10))
+        self.assertLessEqual(len(slug), 50)
+        self.assertFalse(slug.endswith("-"))
+
+    def test_ac3_first_group_of_exactly_50_characters_is_kept_whole(self):
+        self.assertEqual(slugify("a" * 50), "a" * 50)
+        self.assertEqual(slugify("a" * 50 + " more"), "a" * 50)
+
+    def test_ac3_over_long_first_group_is_cut_to_50_characters(self):
+        self.assertEqual(slugify("a" * 60), "a" * 50)
+        self.assertEqual(slugify("a" * 60 + " more words"), "a" * 50)
+
+    def test_ac3_cut_does_not_separate_letter_from_its_mark(self):
+        # "q" with an acute accent has no composed form, so NFC keeps the
+        # mark as its own character: the 51st character is the mark.
+        self.assertEqual(slugify("a" * 49 + "q\u0301" + "zzz"), "a" * 49)
+
+    def test_ac3_cut_does_not_separate_letter_from_several_marks(self):
+        self.assertEqual(slugify("a" * 48 + "q\u0301\u0302" + "zzz"), "a" * 48)
+
+    def test_ac3_cut_keeps_letter_whose_marks_fit(self):
+        self.assertEqual(slugify("a" * 48 + "q\u0301" + "zzz"), "a" * 48 + "q\u0301")
+
 
 if __name__ == "__main__":
     unittest.main()
