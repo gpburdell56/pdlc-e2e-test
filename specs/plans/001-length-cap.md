@@ -38,7 +38,11 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC4) Cut a long **Slug** after the last whole group that fits in 50 characters. Tests: a **Slug** of exactly 50 characters is kept whole; one of 51 drops its last group; no hyphen at the end; a group of letters with combining marks is kept whole or dropped whole.
+- [x] (AC4) Cut a long **Slug** after the last whole group that fits in 50 characters. Tests: a **Slug** of exactly 50 characters is kept whole; one of 51 drops its last group; no hyphen at the end; a group of letters with combining marks is kept whole or dropped whole.
+  - Red: (AC4) 3 test_ac4_* tests (51 characters, hyphen at the cut, group with marks dropped) fail: the whole Slug is returned uncut
+  - Green: (AC4) 3 test_ac4_* tests
+  - Red: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole and test_ac4_group_with_combining_marks_is_kept_whole passed at once — the cut's limit check covers them; fail with `>` changed to `>=`
+  - Green: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole, test_ac4_group_with_combining_marks_is_kept_whole
 - [ ] (AC5) Cut a first group longer than 50 characters inside it. Tests: 60 ASCII letters give the first 50; a Devanagari group whose 51st character is a vowel sign ends before the letter the sign belongs to; one letter followed by more than 49 combining marks gives the first 50 characters.
 - [ ] (AC1, AC4, AC5) Update the docstring of `slugify` to say the **Slug** is at most 50 characters.
 - [ ] (#100) Make the docstring of `word_count` say what it returns (the number of whitespace-separated **Word**s). Docstring only; no behaviour changes and no test is needed.

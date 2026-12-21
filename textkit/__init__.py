@@ -1,5 +1,7 @@
 import unicodedata
 
+_MAX_SLUG_LENGTH = 50
+
 
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
@@ -24,4 +26,9 @@ def slugify(title: str) -> str:
         groups.append(group)
     if not groups:
         raise ValueError("the Title has no letters or digits")
-    return "-".join(groups)
+    slug = groups[0]
+    for group in groups[1:]:
+        if len(slug) + 1 + len(group) > _MAX_SLUG_LENGTH:
+            break
+        slug += "-" + group
+    return slug
