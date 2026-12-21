@@ -16,6 +16,11 @@ def slugify(title: str) -> str:
     them. Each run of other characters becomes one hyphen, and there is no
     hyphen at the start or end.
 
+    The Slug is at most 50 characters long, counted as len() counts them.
+    A longer one keeps only its leading whole groups. If the first group
+    alone is longer than 50 characters, the Slug is its longest start
+    within 50 characters that keeps each letter or digit with its marks.
+
     Raises ValueError if the Title has no letters or digits.
     """
     text = unicodedata.normalize("NFC", title).lower()

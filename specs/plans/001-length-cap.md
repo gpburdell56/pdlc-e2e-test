@@ -46,7 +46,7 @@ Callers put Slugs in URLs, and a very long Title currently gives a very long Slu
   - Green: (AC3) test_ac3_over_long_first_group_is_cut_to_50_characters, test_ac3_cut_keeps_letter_whose_marks_fit
   - Red: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark and test_ac3_cut_does_not_separate_letter_from_several_marks still fail with a plain cut at 50: the last letter loses its marks
   - Green: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark, test_ac3_cut_does_not_separate_letter_from_several_marks
-- [ ] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
+- [x] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
 
 ## Definition of done
 - [ ] Every task above is ticked
