@@ -41,7 +41,7 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
 - [x] (AC4) Cut a long **Slug** after the last whole group that fits in 50 characters. Tests: a **Slug** of exactly 50 characters is kept whole; one of 51 drops its last group; no hyphen at the end; a group of letters with combining marks is kept whole or dropped whole.
   - Red: (AC4) 3 test_ac4_* tests fail: the whole Slug is returned uncut
   - Green: (AC4) 3 test_ac4_* tests
-  - Red: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole and test_ac4_group_with_combining_marks_is_kept_whole passed at once — the cut's limit check covers them; fail with `>` changed to `>=`
+  - Red: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole and test_ac4_group_with_combining_marks_is_kept_whole passed at once — the cut's limit check covers them; fail with `len(slug) + 1 + len(group) > _MAX_SLUG_LENGTH` changed to `>=`
   - Green: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole, test_ac4_group_with_combining_marks_is_kept_whole
 - [x] (AC5) Cut a first group longer than 50 characters inside it. Tests: 60 ASCII letters give the first 50; a Devanagari group whose 51st character is a vowel sign ends before the letter the sign belongs to; one letter followed by more than 49 combining marks gives the first 50 characters.
   - Red: (AC5) 3 test_ac5_* tests fail: the first group is returned whole, longer than 50 characters
@@ -50,11 +50,11 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
 - [x] (#100) Make the docstring of `word_count` say what it returns (the number of whitespace-separated **Word**s). Docstring only; no behaviour changes and no test is needed.
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] The acceptance review is done and its BLOCKERs are fixed
-- [ ] Every public function has a docstring that says what it returns
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every public function has a docstring that says what it returns
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, findings, and a `Closes` line for each finding above. `/build` then opens the pull request with the record; without pull requests, the user is told which branch to merge.
 
