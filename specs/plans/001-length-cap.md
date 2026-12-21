@@ -47,7 +47,7 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
   - Red: (AC5) 3 test_ac5_* tests fail: the first group is returned whole, longer than 50 characters
   - Green: (AC5) 3 test_ac5_* tests
 - [x] (AC1, AC4, AC5) Update the docstring of `slugify` to say the **Slug** is at most 50 characters.
-- [ ] (#100) Make the docstring of `word_count` say what it returns (the number of whitespace-separated **Word**s). Docstring only; no behaviour changes and no test is needed.
+- [x] (#100) Make the docstring of `word_count` say what it returns (the number of whitespace-separated **Word**s). Docstring only; no behaviour changes and no test is needed.
 
 ## Definition of done
 - [ ] Every task above is ticked

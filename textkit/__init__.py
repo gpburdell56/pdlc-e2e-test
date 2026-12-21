@@ -4,7 +4,7 @@ _MAX_SLUG_LENGTH = 50
 
 
 def word_count(text: str) -> int:
-    """Count whitespace-separated words."""
+    """Return the number of Words in the Text: runs of characters separated by whitespace."""
     return len(text.split())
 
 
