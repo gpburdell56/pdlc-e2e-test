@@ -7,5 +7,7 @@ Types: **domain term** (a concept in the problem space), **actor** (a person, ro
 | Term | Type | Definition | Owning spec |
 | --- | --- | --- | --- |
 | Caller | actor | Code written by a developer that calls a `textkit` function. | |
+| Slug | domain term | The form of a Title used in a URL: its letters and digits in lowercase, in groups joined by single hyphens. | [001-slugs](001-slugs/spec.md) |
 | Text | domain term | The string a Caller passes to a `textkit` function. | |
+| Title | domain term | A Text that a Caller wants to turn into a Slug. | [001-slugs](001-slugs/spec.md) |
 | Word | domain term | A run of one or more characters in a Text that are not whitespace. | |
