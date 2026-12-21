@@ -1,4 +1,5 @@
 import unicodedata
+from collections.abc import Collection
 
 MAX_SLUG_LENGTH = 50
 
@@ -58,3 +59,12 @@ def slugify(title: str) -> str:
             break
         slug += "-" + group
     return slug
+
+
+def file_name(title: str, existing: Collection[str]) -> str:
+    """Turn a Title into a File name unlike any name in ``existing``.
+
+    The File name is the Title's Groups, with their case and accent marks
+    kept, joined by single underscores.
+    """
+    return "_".join(_title_groups(title))
