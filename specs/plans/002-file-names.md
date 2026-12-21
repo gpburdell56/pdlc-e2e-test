@@ -70,7 +70,10 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
   - Red: (G2, G3) 9 test_g2_*/test_g3_* tests fail: stub `_join_within` returns ""
   - Green: (G2, G3) 9 test_g2_*/test_g3_* tests
 - [x] (G1, G2, G3, 001 AC1, AC2, AC4, AC5) Make `slugify` use `_title_groups` and `_join_within`; `tests/test_slugify.py` stays green, unchanged
-- [ ] (AC1) Add `file_name` with tests in `tests/test_file_name.py`: case kept, runs of other characters become one underscore, none at the ends, accents kept
+- [x] (AC1) Add `file_name` with tests in `tests/test_file_name.py`: case kept, runs of other characters become one underscore, none at the ends, accents kept
+  - Red: (AC1) 5 test_ac1_* tests fail: stub `file_name` returns the Title unchanged
+  - Green: (AC1) 5 test_ac1_* tests
+  - Red: (AC1) test_ac1_letter_case_is_kept passed at once — the stub returned the Title unchanged and the AC1 code keeps case; fails with `title` lower-cased before `_title_groups`
 - [ ] (AC2) Test the cut at 50 characters with underscores
 - [ ] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks
 - [ ] (AC4) Test that the extension is added as given

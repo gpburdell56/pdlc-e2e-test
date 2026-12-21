@@ -1,4 +1,5 @@
 import unicodedata
+from collections.abc import Iterable
 
 _MAX_LENGTH = 50
 
@@ -53,3 +54,8 @@ def slugify(title: str) -> str:
     if not groups:
         raise ValueError("No Slug for this Title: it has no letters or digits")
     return _join_within(groups, "-")
+
+
+def file_name(title: str, existing: Iterable[str] = (), extension: str = "") -> str:
+    """Return the File name of a Title."""
+    return _join_within(_title_groups(title), "_")
