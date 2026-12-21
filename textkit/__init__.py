@@ -35,7 +35,7 @@ def slugify(title: str) -> str:
     if run:
         runs.append(run)
     if not runs:
-        raise ValueError("Title has no letters or digits to make a Slug from")
+        raise ValueError("No Slug for this Title: it has no letters or digits")
     slug = runs[0]
     if len(slug) > MAX_SLUG_LENGTH:
         end = MAX_SLUG_LENGTH

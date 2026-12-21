@@ -31,21 +31,25 @@ class SlugifyTest(unittest.TestCase):
         self.assertNotIn("-", slug)
         self.assertEqual(slug, "i\u0307stanbul")
 
+    def assert_rejected(self, title):
+        with self.assertRaises(ValueError) as cm:
+            slugify(title)
+        self.assertTrue(
+            str(cm.exception).startswith("No Slug for this Title:"),
+            str(cm.exception),
+        )
+
     def test_ac2_rejects_empty_title(self):
-        with self.assertRaises(ValueError):
-            slugify("")
+        self.assert_rejected("")
 
     def test_ac2_rejects_title_of_only_spaces(self):
-        with self.assertRaises(ValueError):
-            slugify("   \t ")
+        self.assert_rejected("   \t ")
 
     def test_ac2_rejects_title_of_only_punctuation(self):
-        with self.assertRaises(ValueError):
-            slugify("!?-- ...")
+        self.assert_rejected("!?-- ...")
 
     def test_ac2_rejects_title_of_only_combining_marks(self):
-        with self.assertRaises(ValueError):
-            slugify("\u0301\u0308")
+        self.assert_rejected("\u0301\u0308")
 
     def test_ac3_slug_of_exactly_50_characters_is_kept_whole(self):
         title = "a" * 24 + " " + "b" * 25
