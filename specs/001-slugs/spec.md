@@ -17,7 +17,7 @@ A Caller passes a Title to `textkit` and gets back its Slug, to use in a URL. A 
 - Making Slugs unique across many Titles.
 
 ## User journey
-1. **Caller** passes a Title that has at least one letter or digit to `slugify` and gets back its Slug. → AC1
+1. **Caller** passes in a Title, a string with at least one letter or digit, by calling `slugify`, and gets back that Title's Slug, also a string. → AC1
 
 **Alternatives and failures**
 - When the Title would give a Slug longer than 50 characters, the **Caller** gets a Slug of at most 50 characters that keeps only its leading whole groups, or, if its first group alone is longer than 50 characters, the start of that group. → AC3
