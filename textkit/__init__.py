@@ -29,7 +29,7 @@ def slugify(title: str) -> str:
     if group:
         groups.append(group)
     if not groups:
-        raise ValueError("the Title has no letters or digits")
+        raise ValueError("No Slug for this Title: it has no letters or digits")
     slug = groups[0]
     if len(slug) > _MAX_SLUG_LENGTH:
         cut = _MAX_SLUG_LENGTH

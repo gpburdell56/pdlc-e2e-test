@@ -31,7 +31,9 @@ When `slugify` rejects a **Title** with no letters or digits, its `ValueError` m
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC3) Make the AC3 tests check that the `ValueError` message starts with `No Slug for this Title:` (they fail against the current message), then change the message in `slugify` so they pass.
+- [x] (AC3) Make the AC3 tests check that the `ValueError` message starts with `No Slug for this Title:` (they fail against the current message), then change the message in `slugify` so they pass.
+  - Red: (AC3) 4 test_ac3_* tests fail: "^No Slug for this Title:" does not match "the Title has no letters or digits"
+  - Green: (AC3) 4 test_ac3_* tests
 
 ## Definition of done
 - [ ] Every task above is ticked

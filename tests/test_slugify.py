@@ -34,19 +34,19 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("\u65e5\u672c \u6587\u5316"), "\u65e5\u672c-\u6587\u5316")
 
     def test_ac3_rejects_empty_title(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^No Slug for this Title:"):
             slugify("")
 
     def test_ac3_rejects_title_of_only_spaces(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^No Slug for this Title:"):
             slugify("   \t ")
 
     def test_ac3_rejects_title_of_only_punctuation(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^No Slug for this Title:"):
             slugify("?!-- ...")
 
     def test_ac3_rejects_title_of_only_combining_marks(self):
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, r"^No Slug for this Title:"):
             slugify("\u0301\u0308 \u093f")
 
     def test_ac4_slug_of_exactly_50_characters_is_kept_whole(self):
