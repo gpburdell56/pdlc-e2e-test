@@ -46,6 +46,9 @@ Callers put Slugs in URLs, and a very long Title currently gives a very long Slu
   - Green: (AC3) test_ac3_over_long_first_group_is_cut_to_50_characters, test_ac3_cut_keeps_letter_whose_marks_fit
   - Red: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark and test_ac3_cut_does_not_separate_letter_from_several_marks still fail with a plain cut at 50: the last letter loses its marks
   - Green: (AC3) test_ac3_cut_does_not_separate_letter_from_its_mark, test_ac3_cut_does_not_separate_letter_from_several_marks
+- [x] (AC3) (added) A first group of exactly 50 characters is kept whole (from the acceptance review).
+  - Red: (AC3) test_ac3_first_group_of_exactly_50_characters_is_kept_whole passed at once — the over-long check from task 2 covers it; fails with that check changed from > to >=
+  - Green: (AC3) test_ac3_first_group_of_exactly_50_characters_is_kept_whole
 - [x] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
 
 ## Definition of done

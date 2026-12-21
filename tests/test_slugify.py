@@ -61,6 +61,10 @@ class SlugifyTest(unittest.TestCase):
         self.assertLessEqual(len(slug), 50)
         self.assertFalse(slug.endswith("-"))
 
+    def test_ac3_first_group_of_exactly_50_characters_is_kept_whole(self):
+        self.assertEqual(slugify("a" * 50), "a" * 50)
+        self.assertEqual(slugify("a" * 50 + " more"), "a" * 50)
+
     def test_ac3_over_long_first_group_is_cut_to_50_characters(self):
         self.assertEqual(slugify("a" * 60), "a" * 50)
         self.assertEqual(slugify("a" * 60 + " more words"), "a" * 50)
