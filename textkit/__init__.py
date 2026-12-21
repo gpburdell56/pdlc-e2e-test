@@ -61,4 +61,16 @@ def file_name(title: str, existing: Iterable[str] = (), extension: str = "") -> 
     groups = _title_groups(title)
     if not groups:
         raise ValueError("No File name for this Title: it has no letters or digits")
-    return _join_within(groups, "_") + extension
+    base = _join_within(groups, "_")
+    taken = {_match_key(name) for name in existing}
+    candidate = base + extension
+    number = 2
+    while _match_key(candidate) in taken:
+        candidate = f"{base}_{number}{extension}"
+        number += 1
+    return candidate
+
+
+def _match_key(name: str) -> str:
+    """Return the form of a name that matches another ignoring letter case and how accents are written."""
+    return unicodedata.normalize("NFD", unicodedata.normalize("NFD", name).casefold())

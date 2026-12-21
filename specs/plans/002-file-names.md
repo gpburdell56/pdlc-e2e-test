@@ -83,7 +83,10 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
 - [x] (AC4) Test that the extension is added as given
   - Red: (AC4) 3 test_ac4_* tests fail: no extension at the end
   - Green: (AC4) 3 test_ac4_* tests
-- [ ] (AC5) Test `_2`, then `_3` when `_2` is taken too, a match that differs only in letter case, one where accents are written as a base letter plus a mark, the number placed before the extension, and a 50-character base keeping its full length with the number after it
+- [x] (AC5) Test `_2`, then `_3` when `_2` is taken too, a match that differs only in letter case, one where accents are written as a base letter plus a mark, the number placed before the extension, and a 50-character base keeping its full length with the number after it
+  - Red: (AC5) 6 test_ac5_* tests fail: Existing names ignored, no `_2`/`_3` added
+  - Green: (AC5) 6 test_ac5_* tests
+  - Red: (AC5) test_ac5_existing_name_with_other_extension_does_not_match passed at once — Existing names were ignored before AC5's code; fails with each Existing name's extension replaced by the Caller's before matching
 - [ ] Export `file_name` from `textkit` and give it a docstring that says what it returns
 
 ## Definition of done
