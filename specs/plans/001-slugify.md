@@ -35,7 +35,9 @@ Add `slugify` to `textkit/__init__.py`, next to `word_count`, following its styl
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC1) Tests that a Title gives its Slug: a plain Title (`"Hello World"` → `"hello-world"`), runs of punctuation and spaces collapse to one hyphen, leading and trailing punctuation or spaces leave no hyphen, digits are kept, uppercase is lowered, letters from other scripts are kept (D1, e.g. `"Café Ünïcode"` → `"café-ünïcode"`), and accent marks stay with their letter (D4: `"Cafe\u0301"` gives the same Slug as `"Café"`, and `"İstanbul"` gives no hyphen). Then add `slugify` to make them pass.
+- [x] (AC1) Tests that a Title gives its Slug: a plain Title (`"Hello World"` → `"hello-world"`), runs of punctuation and spaces collapse to one hyphen, leading and trailing punctuation or spaces leave no hyphen, digits are kept, uppercase is lowered, letters from other scripts are kept (D1, e.g. `"Café Ünïcode"` → `"café-ünïcode"`), and accent marks stay with their letter (D4: `"Cafe\u0301"` gives the same Slug as `"Café"`, and `"İstanbul"` gives no hyphen). Then add `slugify` to make them pass.
+  - Red: (AC1) 8 test_ac1_* tests fail: stub returns an empty string
+  - Green: (AC1) 8 test_ac1_* tests
 - [ ] (AC2) Tests that `slugify` raises `ValueError` for an empty Title, a Title of only spaces, a Title of only punctuation, and a Title of only combining marks. Then make them pass.
 
 ## Definition of done

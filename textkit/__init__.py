@@ -1,3 +1,28 @@
+import unicodedata
+
+
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
     return len(text.split())
+
+
+def slugify(title: str) -> str:
+    """Turn a Title into its Slug.
+
+    The Slug is the Title's letters and digits, from any script, in
+    lowercase, with any accent marks kept on the letter or digit before
+    them. Each run of other characters becomes one hyphen, and there is no
+    hyphen at the start or end.
+    """
+    text = unicodedata.normalize("NFC", title).lower()
+    runs = []
+    run = ""
+    for char in text:
+        if char.isalnum() or (run and unicodedata.category(char).startswith("M")):
+            run += char
+        elif run:
+            runs.append(run)
+            run = ""
+    if run:
+        runs.append(run)
+    return "-".join(runs)
