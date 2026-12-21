@@ -3,6 +3,21 @@ import unicodedata
 _MAX_SLUG_LENGTH = 50
 
 
+def _title_groups(text: str) -> list[str]:
+    """Return the groups of letters and digits in the Text, each with its marks, in NFC."""
+    groups: list[str] = []
+    group = ""
+    for char in unicodedata.normalize("NFC", text):
+        if char.isalnum() or (group and unicodedata.category(char).startswith("M")):
+            group += char
+        elif group:
+            groups.append(group)
+            group = ""
+    if group:
+        groups.append(group)
+    return groups
+
+
 def word_count(text: str) -> int:
     """Return the number of Words in the Text: runs of characters separated by whitespace."""
     return len(text.split())
