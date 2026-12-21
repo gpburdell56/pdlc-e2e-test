@@ -74,7 +74,9 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
   - Red: (AC1) 5 test_ac1_* tests fail: stub `file_name` returns the Title unchanged
   - Green: (AC1) 5 test_ac1_* tests
   - Red: (AC1) test_ac1_letter_case_is_kept passed at once — the stub returned the Title unchanged and the AC1 code keeps case; fails with `title` lower-cased before `_title_groups`
-- [ ] (AC2) Test the cut at 50 characters with underscores
+- [x] (AC2) Test the cut at 50 characters with underscores
+  - Red: (AC2) test_ac2_51_characters_drops_the_last_group and test_ac2_first_group_longer_than_50_is_cut_inside_it passed at once — AC1's call to `_join_within` cuts; fail with it replaced by `"_".join(...)`
+  - Red: (AC2) test_ac2_exactly_50_characters_with_underscores_is_kept passed at once — `_join_within` keeps exactly 50; fails with its `> _MAX_LENGTH` changed to `>= _MAX_LENGTH`
 - [ ] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks
 - [ ] (AC4) Test that the extension is added as given
 - [ ] (AC5) Test `_2`, then `_3` when `_2` is taken too, a match that differs only in letter case, one where accents are written as a base letter plus a mark, the number placed before the extension, and a 50-character base keeping its full length with the number after it
