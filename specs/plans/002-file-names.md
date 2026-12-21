@@ -43,7 +43,10 @@ Follow `tests/test_slugify.py` for test style (`unittest`, test names start `tes
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (G1) Tests for `_title_groups`: plain words, runs of punctuation and spaces, digits, case kept, letters from other scripts, an accent mark not after a letter separates, no letters or digits gives `[]`; then write `_title_groups`
+- [x] (G1) Tests for `_title_groups`: plain words, runs of punctuation and spaces, digits, case kept, letters from other scripts, an accent mark not after a letter separates, no letters or digits gives `[]`; then write `_title_groups`
+  - Red: (G1) 7 test_g1_* tests fail against a stub returning `[title]`: lists differ (Title not split)
+  - Red: (G1) test_g1_accent_mark_stays_with_letter_without_composed_form passed at once — the stub returns the Title whole; fails with the accent-mark joining removed from `_title_groups`
+  - Green: (G1) 8 test_g1_* tests
 - [ ] (G2) Test that a decomposed accent gives the same Groups as the composed one, in composed form
 - [ ] (001 AC1) Refactor `slugify` to use `_title_groups` and lowercase each Group; `tests/test_slugify.py` stays green unchanged (including the "İstanbul" test)
 - [ ] (002 AC1) Tests for `file_name` with no taken names: Groups joined by `_`, case and accents kept, no `_` at start or end; then write `file_name`

@@ -8,6 +8,27 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def _title_groups(title: str) -> list[str]:
+    """Split a Title into its Groups (component Title groups).
+
+    The Title is put in NFC form. A Group is a longest run of letters and
+    digits, from any script, with its case kept and with the accent marks
+    that follow a letter or digit in it. Every other character separates
+    Groups. A Title with no letters or digits gives an empty list.
+    """
+    groups = []
+    group = ""
+    for char in unicodedata.normalize("NFC", title):
+        if char.isalnum() or (group and unicodedata.category(char).startswith("M")):
+            group += char
+        elif group:
+            groups.append(group)
+            group = ""
+    if group:
+        groups.append(group)
+    return groups
+
+
 def slugify(title: str) -> str:
     """Turn a Title into its Slug.
 
