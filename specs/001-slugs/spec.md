@@ -26,7 +26,7 @@ A **Caller** gives `textkit` a **Title** and gets back its **Slug**, ready to us
 4. **Caller** passes a long **Title** and gets back a **Slug** of at most 50 characters that ends with a whole group. → AC4
 
 **Alternatives and failures**
-- When the **Title** has no letters or digits, including an empty **Title**, `slugify` raises `ValueError`. → AC3
+- When the **Title** has no letters or digits, including an empty **Title**, `slugify` raises `ValueError` with a message that starts with `No Slug for this Title:`. → AC3
 - When the first group of letters and digits alone is longer than 50 characters, the **Slug** is the start of that group. → AC5
 
 ## Requirements & acceptance criteria
@@ -47,6 +47,7 @@ A **Caller** gives `textkit` a **Title** and gets back its **Slug**, ready to us
 - **Given** a **Title** with no letters or digits, such as an empty **Title** or one of only spaces, punctuation or combining marks
 - **When** the **Caller** calls `slugify` with it
 - **Then** it raises `ValueError`
+- **And** the error message starts with `No Slug for this Title:`
 
 ### AC4 — A long Slug is cut at a hyphen
 - **Given** a **Title** whose groups of letters and digits, joined by hyphens as in AC1, are longer than 50 characters, and whose first group is at most 50 characters
@@ -77,7 +78,7 @@ A **Caller** gives `textkit` a **Title** and gets back its **Slug**, ready to us
 
 - Lower-case `title` with `str.lower()`, then normalise it to NFC with `unicodedata.normalize`. One pass after lower case is enough: it also covers the base letter and combining mark that lower case can produce (`"İ".lower()` is `i` plus U+0307), and no character gives a different result with a second pass before lower case.
 - Walk the characters. A character for which `str.isalnum()` is true starts or extends a group. A combining mark (`unicodedata.category(c)` starts with `M`) extends the group it follows, and is treated like any other character when no group is open. Every other character closes the open group.
-- If there are no groups, raise `ValueError` with a message saying the **Title** has no letters or digits.
+- If there are no groups, raise `ValueError` with a message that starts with `No Slug for this Title:` and goes on to say the **Title** has no letters or digits.
 - Keep the limit in a module constant, `_MAX_SLUG_LENGTH = 50`. Add groups from the start while the groups joined by `-` stay within it (AC4).
 - If the first group alone is longer than the limit (AC5), set `cut` to 50. While the character at `cut` is a combining mark, step `cut` back by one; this drops the letter whose marks would be split. If `cut` reaches 0, set it back to 50. Return the group up to `cut`.
 - Risk: `str.isalnum()` counts some characters as digits that a reader may not expect, such as `²`; they stay in the **Slug** (D5).
