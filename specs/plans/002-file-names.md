@@ -77,7 +77,9 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
 - [x] (AC2) Test the cut at 50 characters with underscores
   - Red: (AC2) test_ac2_51_characters_drops_the_last_group and test_ac2_first_group_longer_than_50_is_cut_inside_it passed at once — AC1's call to `_join_within` cuts; fail with it replaced by `"_".join(...)`
   - Red: (AC2) test_ac2_exactly_50_characters_with_underscores_is_kept passed at once — `_join_within` keeps exactly 50; fails with its `> _MAX_LENGTH` changed to `>= _MAX_LENGTH`
-- [ ] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks
+- [x] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks
+  - Red: (AC3) test_ac3_rejects_title_with_no_letters_or_digits fails: IndexError raised, no ValueError, for all 4 Titles
+  - Green: (AC3) test_ac3_rejects_title_with_no_letters_or_digits
 - [ ] (AC4) Test that the extension is added as given
 - [ ] (AC5) Test `_2`, then `_3` when `_2` is taken too, a match that differs only in letter case, one where accents are written as a base letter plus a mark, the number placed before the extension, and a 50-character base keeping its full length with the number after it
 - [ ] Export `file_name` from `textkit` and give it a docstring that says what it returns

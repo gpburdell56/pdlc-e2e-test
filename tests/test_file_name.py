@@ -32,6 +32,12 @@ class FileNameTest(unittest.TestCase):
     def test_ac2_first_group_longer_than_50_is_cut_inside_it(self):
         self.assertEqual(file_name("A" * 60 + " B"), "A" * 50)
 
+    def test_ac3_rejects_title_with_no_letters_or_digits(self):
+        for title in ["", "   ", "?!-- ...", "\u0301\u0308"]:
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(ValueError, r"^No File name for this Title:"):
+                    file_name(title)
+
 
 if __name__ == "__main__":
     unittest.main()

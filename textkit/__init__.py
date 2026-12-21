@@ -58,4 +58,7 @@ def slugify(title: str) -> str:
 
 def file_name(title: str, existing: Iterable[str] = (), extension: str = "") -> str:
     """Return the File name of a Title."""
-    return _join_within(_title_groups(title), "_")
+    groups = _title_groups(title)
+    if not groups:
+        raise ValueError("No File name for this Title: it has no letters or digits")
+    return _join_within(groups, "_")
