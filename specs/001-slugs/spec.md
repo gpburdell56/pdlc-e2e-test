@@ -21,7 +21,7 @@ A Caller passes a Title to `textkit` and gets back its Slug, to use in a URL. A 
 
 **Alternatives and failures**
 - When the Title would give a Slug longer than 50 characters, the **Caller** gets a Slug of at most 50 characters that keeps only its leading whole groups, or, if its first group alone is longer than 50 characters, the start of that group. → AC3
-- When the Title has no letters or digits (it is empty, or only spaces and punctuation), the **Caller** gets a `ValueError`. → AC2
+- When the Title has no letters or digits (it is empty, or only spaces and punctuation), the **Caller** gets a `ValueError` whose message starts with "No Slug for this Title:". → AC2
 
 ## Requirements & acceptance criteria
 
@@ -33,7 +33,7 @@ A Caller passes a Title to `textkit` and gets back its Slug, to use in a URL. A 
 ### AC2 — Title with no letters or digits is rejected
 - **Given** a Title that has no letters or digits
 - **When** the Caller calls `slugify` with it
-- **Then** `slugify` raises `ValueError`
+- **Then** `slugify` raises `ValueError` with a message that starts with "No Slug for this Title:"
 
 ### AC3 — Long Slug is shortened at a group boundary
 - **Given** a Title whose groups, joined by hyphens as AC1 describes, are longer than 50 characters
@@ -53,7 +53,7 @@ A Caller passes a Title to `textkit` and gets back its Slug, to use in a URL. A 
 
 `slugify(title: str) -> str` lives in `textkit/__init__.py`, next to `word_count`, with type hints and a docstring. It is pure: no I/O, and it does not change its argument.
 
-A letter or digit is a character for which `str.isalnum()` is true; a combining mark is one whose `unicodedata.category` starts with `M`. `slugify` puts the Title in NFC form with `unicodedata.normalize`, lowercases it with `str.lower()`, then splits it into runs of letters and digits. A combining mark belongs to a run when the character before it is a letter, digit or mark already in that run; any other combining mark separates runs, like any other character. Lowercasing comes after NFC, so a letter that lowercases to a letter and a combining mark, such as `İ` to `i` and U+0307, keeps the mark in its run. If there are no runs, it raises `ValueError` with a message saying the Title has no letters or digits. Otherwise it joins the runs with `-`, adding runs from the start while the result stays within 50 characters, the module constant `MAX_SLUG_LENGTH`. If even the first run is longer than that, it keeps the first 50 characters of that run, then drops characters from the end while the next character of the run is a combining mark, so no letter or digit loses its marks. It does not check that the argument is a `str`; the type hint says so.
+A letter or digit is a character for which `str.isalnum()` is true; a combining mark is one whose `unicodedata.category` starts with `M`. `slugify` puts the Title in NFC form with `unicodedata.normalize`, lowercases it with `str.lower()`, then splits it into runs of letters and digits. A combining mark belongs to a run when the character before it is a letter, digit or mark already in that run; any other combining mark separates runs, like any other character. Lowercasing comes after NFC, so a letter that lowercases to a letter and a combining mark, such as `İ` to `i` and U+0307, keeps the mark in its run. If there are no runs, it raises `ValueError` with the message `No Slug for this Title: it has no letters or digits`. Otherwise it joins the runs with `-`, adding runs from the start while the result stays within 50 characters, the module constant `MAX_SLUG_LENGTH`. If even the first run is longer than that, it keeps the first 50 characters of that run, then drops characters from the end while the next character of the run is a combining mark, so no letter or digit loses its marks. It does not check that the argument is a `str`; the type hint says so.
 
 Risk: `str.isalnum()` is true for some characters that are not plain letters or digits, such as `²`. They are kept, as D1 allows.
 
