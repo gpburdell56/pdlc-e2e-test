@@ -63,10 +63,10 @@ Follow `tests/test_slugify.py` for test style (`unittest`, test names start `tes
   - Green: (002 AC3) 8 test_ac3_* tests
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] The acceptance review is done and its BLOCKERs are fixed
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, findings, and a `Closes` line for each finding above. `/build` then opens the pull request with the record; without pull requests, the user is told which branch to merge.
 
