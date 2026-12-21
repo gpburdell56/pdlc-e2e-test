@@ -11,6 +11,10 @@ def word_count(text: str) -> int:
 def slugify(title: str) -> str:
     """Return the Slug of a Title: its groups of letters and digits in lower case, joined by hyphens.
 
+    The Slug is at most 50 characters. A longer one is cut after the last
+    whole group that fits; a first group longer than 50 characters is cut
+    inside it, keeping each letter or digit with its combining marks.
+
     Raises ValueError if the Title has no letters or digits.
     """
     text = unicodedata.normalize("NFC", title.lower())

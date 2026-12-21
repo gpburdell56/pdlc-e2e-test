@@ -46,7 +46,7 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
 - [x] (AC5) Cut a first group longer than 50 characters inside it. Tests: 60 ASCII letters give the first 50; a Devanagari group whose 51st character is a vowel sign ends before the letter the sign belongs to; one letter followed by more than 49 combining marks gives the first 50 characters.
   - Red: (AC5) 3 test_ac5_* tests fail: the first group is returned whole, longer than 50 characters
   - Green: (AC5) 3 test_ac5_* tests
-- [ ] (AC1, AC4, AC5) Update the docstring of `slugify` to say the **Slug** is at most 50 characters.
+- [x] (AC1, AC4, AC5) Update the docstring of `slugify` to say the **Slug** is at most 50 characters.
 - [ ] (#100) Make the docstring of `word_count` say what it returns (the number of whitespace-separated **Word**s). Docstring only; no behaviour changes and no test is needed.
 
 ## Definition of done
