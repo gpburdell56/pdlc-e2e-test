@@ -25,6 +25,26 @@ class FileNameTest(unittest.TestCase):
             file_name("Hello World", ["Notes", "Hello_World_Old"]), "Hello_World"
         )
 
+    def assert_rejected(self, title):
+        with self.assertRaises(ValueError) as cm:
+            file_name(title, [])
+        self.assertTrue(
+            str(cm.exception).startswith("No File name for this Title:"),
+            str(cm.exception),
+        )
+
+    def test_ac2_rejects_empty_title(self):
+        self.assert_rejected("")
+
+    def test_ac2_rejects_title_of_only_spaces(self):
+        self.assert_rejected("   \t ")
+
+    def test_ac2_rejects_title_of_only_punctuation(self):
+        self.assert_rejected("!?-- ...")
+
+    def test_ac2_rejects_title_of_only_accent_marks(self):
+        self.assert_rejected("\u0301\u0308")
+
 
 if __name__ == "__main__":
     unittest.main()

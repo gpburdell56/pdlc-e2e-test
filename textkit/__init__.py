@@ -66,5 +66,10 @@ def file_name(title: str, existing: Collection[str]) -> str:
 
     The File name is the Title's Groups, with their case and accent marks
     kept, joined by single underscores.
+
+    Raises ValueError if the Title has no letters or digits.
     """
-    return "_".join(_title_groups(title))
+    groups = _title_groups(title)
+    if not groups:
+        raise ValueError("No File name for this Title: it has no letters or digits")
+    return "_".join(groups)

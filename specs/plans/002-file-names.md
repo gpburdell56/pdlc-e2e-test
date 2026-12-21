@@ -54,7 +54,9 @@ Follow `tests/test_slugify.py` for test style (`unittest`, test names start `tes
 - [x] (002 AC1) Tests for `file_name` with no taken names: Groups joined by `_`, case and accents kept, no `_` at start or end; then write `file_name`
   - Red: (002 AC1) 6 test_ac1_* tests in tests/test_file_name.py fail: stub returns ""
   - Green: (002 AC1) 6 test_ac1_* tests
-- [ ] (002 AC2) Tests that empty, spaces-only, punctuation-only and accent-marks-only Titles raise `ValueError` whose message starts "No File name for this Title:"
+- [x] (002 AC2) Tests that empty, spaces-only, punctuation-only and accent-marks-only Titles raise `ValueError` whose message starts "No File name for this Title:"
+  - Red: (002 AC2) 4 test_ac2_* tests fail: no ValueError raised
+  - Green: (002 AC2) 4 test_ac2_* tests
 - [ ] (002 AC3) Tests: a taken name gets `_2`; with `_2` taken too it gets `_3`; a gap gives the smallest free number; matching ignores case and composed/decomposed form; `existing` given as a list or a set; `file_name` does not change a list it is given
 
 ## Definition of done
