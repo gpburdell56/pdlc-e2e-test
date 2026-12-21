@@ -61,4 +61,4 @@ def file_name(title: str, existing: Iterable[str] = (), extension: str = "") -> 
     groups = _title_groups(title)
     if not groups:
         raise ValueError("No File name for this Title: it has no letters or digits")
-    return _join_within(groups, "_")
+    return _join_within(groups, "_") + extension

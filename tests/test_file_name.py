@@ -38,6 +38,15 @@ class FileNameTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, r"^No File name for this Title:"):
                     file_name(title)
 
+    def test_ac4_extension_is_added_at_the_end(self):
+        self.assertEqual(file_name("Hello World", extension=".md"), "Hello_World.md")
+
+    def test_ac4_extension_is_kept_exactly_as_given(self):
+        self.assertEqual(file_name("Notes", extension=".Tar.GZ"), "Notes.Tar.GZ")
+
+    def test_ac4_extension_does_not_count_towards_the_cut(self):
+        self.assertEqual(file_name("A" * 50, extension=".txt"), "A" * 50 + ".txt")
+
 
 if __name__ == "__main__":
     unittest.main()

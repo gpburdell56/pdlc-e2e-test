@@ -80,7 +80,9 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
 - [x] (AC3) Test `ValueError` whose message starts with `No File name for this Title:`, for an empty **Title** and ones of only spaces, punctuation or combining marks
   - Red: (AC3) test_ac3_rejects_title_with_no_letters_or_digits fails: IndexError raised, no ValueError, for all 4 Titles
   - Green: (AC3) test_ac3_rejects_title_with_no_letters_or_digits
-- [ ] (AC4) Test that the extension is added as given
+- [x] (AC4) Test that the extension is added as given
+  - Red: (AC4) 3 test_ac4_* tests fail: no extension at the end
+  - Green: (AC4) 3 test_ac4_* tests
 - [ ] (AC5) Test `_2`, then `_3` when `_2` is taken too, a match that differs only in letter case, one where accents are written as a base letter plus a mark, the number placed before the extension, and a 50-character base keeping its full length with the number after it
 - [ ] Export `file_name` from `textkit` and give it a docstring that says what it returns
 
