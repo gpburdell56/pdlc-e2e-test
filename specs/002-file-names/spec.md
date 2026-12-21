@@ -75,7 +75,7 @@ A **Caller** gives `textkit` a **Title**, the **Existing name**s in a folder and
 
 - Call `_title_groups(title)` without changing case. If it returns no groups, raise `ValueError` with a message that starts with `No File name for this Title:` and goes on to say the **Title** has no letters or digits.
 - Call `_join_within(groups, "_")` to get the base.
-- Build a set of keys from `existing`, with the key of a name being `unicodedata.normalize("NFD", unicodedata.normalize("NFD", name).casefold())`, the usual way to compare two strings ignoring case and how accents are written.
+- Build a set of keys from `existing`, with the key of a name, from the private helper `_match_key`, being `unicodedata.normalize("NFD", unicodedata.normalize("NFD", name).casefold())`, the usual way to compare two strings ignoring case and how accents are written.
 - Try `base + extension`, then `base + "_2" + extension`, `base + "_3" + extension` and so on, and return the first whose key is not in the set.
 - Risk: an extension that holds a path separator or other unsafe characters is passed through (Non-goals).
 

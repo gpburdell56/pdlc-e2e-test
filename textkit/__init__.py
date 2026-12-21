@@ -57,7 +57,15 @@ def slugify(title: str) -> str:
 
 
 def file_name(title: str, existing: Iterable[str] = (), extension: str = "") -> str:
-    """Return the File name of a Title."""
+    """Return the File name of a Title: its groups of letters and digits in its own letter case, joined by underscores.
+
+    The part made from the Title is at most 50 characters, cut as a Slug is.
+    If that part plus the extension matches a name in existing, ignoring
+    letter case and how accents are written, _2, _3 and so on go before the
+    extension, so the File name returned differs from every name in existing.
+
+    Raises ValueError if the Title has no letters or digits.
+    """
     groups = _title_groups(title)
     if not groups:
         raise ValueError("No File name for this Title: it has no letters or digits")

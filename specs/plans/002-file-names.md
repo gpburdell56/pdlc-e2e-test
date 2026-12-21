@@ -87,7 +87,7 @@ A **Caller** can turn a **Title** into a **File name** that treats accents and s
   - Red: (AC5) 6 test_ac5_* tests fail: Existing names ignored, no `_2`/`_3` added
   - Green: (AC5) 6 test_ac5_* tests
   - Red: (AC5) test_ac5_existing_name_with_other_extension_does_not_match passed at once — Existing names were ignored before AC5's code; fails with each Existing name's extension replaced by the Caller's before matching
-- [ ] Export `file_name` from `textkit` and give it a docstring that says what it returns
+- [x] Export `file_name` from `textkit` and give it a docstring that says what it returns
 
 ## Definition of done
 - [ ] Every task above is ticked
