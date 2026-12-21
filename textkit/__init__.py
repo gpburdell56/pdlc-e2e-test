@@ -13,6 +13,8 @@ def slugify(title: str) -> str:
     lowercase, with any accent marks kept on the letter or digit before
     them. Each run of other characters becomes one hyphen, and there is no
     hyphen at the start or end.
+
+    Raises ValueError if the Title has no letters or digits.
     """
     text = unicodedata.normalize("NFC", title).lower()
     runs = []
@@ -25,4 +27,6 @@ def slugify(title: str) -> str:
             run = ""
     if run:
         runs.append(run)
+    if not runs:
+        raise ValueError("Title has no letters or digits to make a Slug from")
     return "-".join(runs)

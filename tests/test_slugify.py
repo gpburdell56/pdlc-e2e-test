@@ -31,6 +31,22 @@ class SlugifyTest(unittest.TestCase):
         self.assertNotIn("-", slug)
         self.assertEqual(slug, "i\u0307stanbul")
 
+    def test_ac2_rejects_empty_title(self):
+        with self.assertRaises(ValueError):
+            slugify("")
+
+    def test_ac2_rejects_title_of_only_spaces(self):
+        with self.assertRaises(ValueError):
+            slugify("   \t ")
+
+    def test_ac2_rejects_title_of_only_punctuation(self):
+        with self.assertRaises(ValueError):
+            slugify("!?-- ...")
+
+    def test_ac2_rejects_title_of_only_combining_marks(self):
+        with self.assertRaises(ValueError):
+            slugify("\u0301\u0308")
+
 
 if __name__ == "__main__":
     unittest.main()
