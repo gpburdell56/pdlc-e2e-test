@@ -50,7 +50,7 @@ Follow `tests/test_slugify.py` for test style (`unittest`, test names start `tes
 - [x] (G2) Test that a decomposed accent gives the same Groups as the composed one, in composed form
   - Red: (G2) test_g2_decomposed_accent_gives_same_groups_in_composed_form passed at once — G1's `_title_groups` already applies NFC; fails with the NFC step removed from `_title_groups`
   - Green: (G2) test_g2_decomposed_accent_gives_same_groups_in_composed_form
-- [ ] (001 AC1) Refactor `slugify` to use `_title_groups` and lowercase each Group; `tests/test_slugify.py` stays green unchanged (including the "İstanbul" test)
+- [x] (001 AC1) Refactor `slugify` to use `_title_groups` and lowercase each Group; `tests/test_slugify.py` stays green unchanged (including the "İstanbul" test)
 - [ ] (002 AC1) Tests for `file_name` with no taken names: Groups joined by `_`, case and accents kept, no `_` at start or end; then write `file_name`
 - [ ] (002 AC2) Tests that empty, spaces-only, punctuation-only and accent-marks-only Titles raise `ValueError` whose message starts "No File name for this Title:"
 - [ ] (002 AC3) Tests: a taken name gets `_2`; with `_2` taken too it gets `_3`; a gap gives the smallest free number; matching ignores case and composed/decomposed form; `existing` given as a list or a set; `file_name` does not change a list it is given
