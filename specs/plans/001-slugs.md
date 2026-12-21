@@ -45,7 +45,9 @@ Add `slugify` to `textkit/__init__.py`, next to `word_count`, following the spec
   - Red: (AC2) 3 tests fail: test_ac2_base_letter_plus_combining_accent_gives_same_slug, test_ac2_devanagari_vowel_signs_stay_in_one_group, test_ac2_mark_from_lower_case_stays_with_its_letter — combining marks split groups or are dropped, no NFC
   - Red: (AC2) test_ac2_accented_letter_as_one_character_is_kept and test_ac2_script_without_case_is_kept passed at once — AC1's isalnum grouping covers them; fail with the check limited to ASCII
   - Green: (AC2) 5 test_ac2_* tests
-- [ ] (AC3) Tests that `slugify` raises `ValueError` for an empty **Title**, one of only spaces, one of only punctuation, and one of only combining marks.
+- [x] (AC3) Tests that `slugify` raises `ValueError` for an empty **Title**, one of only spaces, one of only punctuation, and one of only combining marks.
+  - Red: (AC3) 4 test_ac3_* tests fail: no ValueError raised
+  - Green: (AC3) 4 test_ac3_* tests
 
 ## Definition of done
 - [ ] Every task above is ticked

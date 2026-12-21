@@ -32,3 +32,19 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac2_script_without_case_is_kept(self):
         self.assertEqual(slugify("\u65e5\u672c \u6587\u5316"), "\u65e5\u672c-\u6587\u5316")
+
+    def test_ac3_rejects_empty_title(self):
+        with self.assertRaises(ValueError):
+            slugify("")
+
+    def test_ac3_rejects_title_of_only_spaces(self):
+        with self.assertRaises(ValueError):
+            slugify("   \t ")
+
+    def test_ac3_rejects_title_of_only_punctuation(self):
+        with self.assertRaises(ValueError):
+            slugify("?!-- ...")
+
+    def test_ac3_rejects_title_of_only_combining_marks(self):
+        with self.assertRaises(ValueError):
+            slugify("\u0301\u0308 \u093f")
