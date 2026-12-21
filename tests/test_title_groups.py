@@ -1,5 +1,5 @@
 import unittest
-from textkit import _title_groups
+from textkit import _join_within, _title_groups
 
 
 class TitleGroupsTest(unittest.TestCase):
@@ -25,6 +25,42 @@ class TitleGroupsTest(unittest.TestCase):
         for text in ["", "   ", "?!-- ...", "\u0301\u0308"]:
             with self.subTest(text=text):
                 self.assertEqual(_title_groups(text), [])
+
+
+class JoinWithinTest(unittest.TestCase):
+    def test_g2_joins_groups_with_the_separator(self):
+        self.assertEqual(_join_within(["Hello", "World"], "_"), "Hello_World")
+
+    def test_g2_exactly_50_characters_keeps_every_group(self):
+        groups = ["a" * 24, "b" * 25]
+        self.assertEqual(_join_within(groups, "-"), "a" * 24 + "-" + "b" * 25)
+
+    def test_g2_51_characters_drops_the_last_group(self):
+        groups = ["a" * 24, "b" * 26]
+        self.assertEqual(_join_within(groups, "-"), "a" * 24)
+
+    def test_g2_no_separator_at_the_end(self):
+        groups = ["a" * 49, "b"]
+        self.assertEqual(_join_within(groups, "_"), "a" * 49)
+
+    def test_g2_group_with_marks_kept_whole(self):
+        groups = ["a" * 45, "e\u0301\u0301\u0301"]
+        self.assertEqual(_join_within(groups, "-"), "a" * 45 + "-e\u0301\u0301\u0301")
+
+    def test_g2_group_with_marks_dropped_whole(self):
+        groups = ["a" * 45, "e\u0301\u0301\u0301\u0301"]
+        self.assertEqual(_join_within(groups, "-"), "a" * 45)
+
+    def test_g3_first_group_longer_than_50_is_cut_at_50(self):
+        self.assertEqual(_join_within(["a" * 60, "b"], "-"), "a" * 50)
+
+    def test_g3_cut_does_not_part_a_letter_from_its_marks(self):
+        group = "a" * 49 + "e\u0301\u0301" + "a" * 5
+        self.assertEqual(_join_within([group], "-"), "a" * 49)
+
+    def test_g3_letter_with_more_than_49_marks_gives_first_50_characters(self):
+        group = "e" + "\u0301" * 60
+        self.assertEqual(_join_within([group], "-"), group[:50])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import unicodedata
 
-_MAX_SLUG_LENGTH = 50
+_MAX_LENGTH = 50
 
 
 def _title_groups(text: str) -> list[str]:
@@ -16,6 +16,23 @@ def _title_groups(text: str) -> list[str]:
     if group:
         groups.append(group)
     return groups
+
+
+def _join_within(groups: list[str], separator: str) -> str:
+    """Return the groups joined by the separator, cut to at most 50 characters."""
+    joined = groups[0]
+    if len(joined) > _MAX_LENGTH:
+        cut = _MAX_LENGTH
+        while cut > 0 and unicodedata.category(joined[cut]).startswith("M"):
+            cut -= 1
+        if cut == 0:
+            cut = _MAX_LENGTH
+        return joined[:cut]
+    for group in groups[1:]:
+        if len(joined) + len(separator) + len(group) > _MAX_LENGTH:
+            break
+        joined += separator + group
+    return joined
 
 
 def word_count(text: str) -> int:
@@ -46,15 +63,15 @@ def slugify(title: str) -> str:
     if not groups:
         raise ValueError("No Slug for this Title: it has no letters or digits")
     slug = groups[0]
-    if len(slug) > _MAX_SLUG_LENGTH:
-        cut = _MAX_SLUG_LENGTH
+    if len(slug) > _MAX_LENGTH:
+        cut = _MAX_LENGTH
         while cut > 0 and unicodedata.category(slug[cut]).startswith("M"):
             cut -= 1
         if cut == 0:
-            cut = _MAX_SLUG_LENGTH
+            cut = _MAX_LENGTH
         return slug[:cut]
     for group in groups[1:]:
-        if len(slug) + 1 + len(group) > _MAX_SLUG_LENGTH:
+        if len(slug) + 1 + len(group) > _MAX_LENGTH:
             break
         slug += "-" + group
     return slug
