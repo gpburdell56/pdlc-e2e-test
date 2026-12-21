@@ -38,7 +38,9 @@ Add `slugify` to `textkit/__init__.py`, next to `word_count`, following the spec
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC1) Add `slugify(title: str) -> str` with type hints and a docstring that says what it returns; tests cover lower case, runs of spaces and punctuation collapsing to one hyphen, no hyphen at the start or end, and digits kept.
+- [x] (AC1) Add `slugify(title: str) -> str` with type hints and a docstring that says what it returns; tests cover lower case, runs of spaces and punctuation collapsing to one hyphen, no hyphen at the start or end, and digits kept.
+  - Red: (AC1) 5 test_ac1_* tests fail: stub returns the Title unchanged
+  - Green: (AC1) 5 test_ac1_* tests
 - [ ] (AC2) Tests for letters outside ASCII: an accented Latin letter written as one character and as base letter plus combining accent (same **Slug**), a Devanagari **Title** such as `हिंदी` whose vowel signs stay in one group, `İstanbul` (the mark from lower case stays with its letter), and a script without case such as `日本`.
 - [ ] (AC3) Tests that `slugify` raises `ValueError` for an empty **Title**, one of only spaces, one of only punctuation, and one of only combining marks.
 
