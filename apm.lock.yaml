@@ -1,0 +1,319 @@
+lockfile_version: '4'
+apm_version: 0.42.0
+manifest_targets: []
+dependencies:
+- repo_url: _local/bootstrap
+  name: bootstrap
+  version: 0.2.0
+  package_type: apm_package
+  deployed_files:
+  - .claude/agents/acceptance-reviewer.md
+  - .claude/agents/retro-reviewer.md
+  - .claude/agents/spec-reviewer.md
+  - .claude/rules/coding.md
+  - .claude/rules/grill.md
+  - .claude/rules/pdlc.md
+  - .claude/rules/specs.md
+  - .claude/skills/bootstrap
+  - .claude/skills/bootstrap/SKILL.md
+  - .claude/skills/bootstrap/assets/constitution.md
+  - .claude/skills/bootstrap/assets/glossary.md
+  - .claude/skills/bootstrap/assets/specs-readme.md
+  - .claude/skills/bootstrap/scripts/permissions.py
+  - .claude/skills/build
+  - .claude/skills/build/SKILL.md
+  - .claude/skills/build/scripts/break_run.py
+  - .claude/skills/retro
+  - .claude/skills/retro/SKILL.md
+  - .claude/skills/retro/assets/package-issue.md
+  - .claude/skills/retro/assets/retro-template.md
+  - .claude/skills/retro/scripts/session_stats.py
+  - .claude/skills/spec
+  - .claude/skills/spec/SKILL.md
+  - .claude/skills/spec/assets/component-template.md
+  - .claude/skills/spec/assets/plan-template.md
+  - .claude/skills/spec/assets/spec-template.md
+  - .claude/skills/spec/scripts/check_specs.py
+  - .claude/skills/spec/scripts/open_items.py
+  deployed_file_hashes:
+    .claude/agents/acceptance-reviewer.md: sha256:61c210765ee8a0d941e8789e2872784216f3d747548711570d48df326e4a56a4
+    .claude/agents/retro-reviewer.md: sha256:68e525b180f08d623f805801a0e11a9df2cf26fbda0a54113a18e1d9701f08af
+    .claude/agents/spec-reviewer.md: sha256:97b5a1c49bbcb7bc08db28a1cdc24b441a96ded45c4710e12367b90f5647c65e
+    .claude/rules/coding.md: sha256:cd9b9f980ba11112a926f73b4abcce19446b9939b67a0210b304ca556b6d4f8f
+    .claude/rules/grill.md: sha256:a7b4198f0f697f578d4484f85fa24a359f7ab28c8b724e04c2461f6700ff2434
+    .claude/rules/pdlc.md: sha256:f716d5be3a9a8fb6b9b068d1f4aadd1d321d081e1d55b0305c10f7cf34b13ba3
+    .claude/rules/specs.md: sha256:5140ae918ea642c05b0e6d2f20858e673dc369d2961b20ab9a7742e121f7664b
+    .claude/skills/bootstrap/SKILL.md: sha256:88d7f48671a82f26be9dd89517173674a9546abd7340670f58913b62af657f57
+    .claude/skills/bootstrap/assets/constitution.md: sha256:564504d66f926269acc2c2bdeeecc52042634fe81eb283201c1c07fcce063080
+    .claude/skills/bootstrap/assets/glossary.md: sha256:51bffb83a77d728f6c8bb73507a6f94374f8383485f9cb5fed16122e33219173
+    .claude/skills/bootstrap/assets/specs-readme.md: sha256:aa6717610460365f841845d361bc966c45d20de6b1fa233f2bb0a456255216d6
+    .claude/skills/bootstrap/scripts/permissions.py: sha256:16f93278bf7510aafb4df0781c7a6dbd16c0ad7f8cc132e9a9dbe37699ecfd56
+    .claude/skills/build/SKILL.md: sha256:16423e263f7abcdb82429fe888e4faf1dd18b28664d1c15d40a92db63c9bd6f5
+    .claude/skills/build/scripts/break_run.py: sha256:5bfa27fedecab19d1961d209b2fe459beabd896d056411d7371af0ff22b5d209
+    .claude/skills/retro/SKILL.md: sha256:28ae00fb382bf5794f7a6fe61bd9f8e78b3730ef7bfe0a5bb21997a6f888ee34
+    .claude/skills/retro/assets/package-issue.md: sha256:ec09dff553c177c86fcd44403a3a06e02e5b2265af5b8476a91913dbaee9fd70
+    .claude/skills/retro/assets/retro-template.md: sha256:a370730339184871262079884beee86bc066da1e9fea14002b48ceb04bfa04c4
+    .claude/skills/retro/scripts/session_stats.py: sha256:a70e874bc41a67b124df39f4ef48005e4e0b6e2a59f7728d76f7787e04f93428
+    .claude/skills/spec/SKILL.md: sha256:f7b7aafb2318aacaffb7d3fc8dec1ca7271b717ddbaac82836a30d31f185e355
+    .claude/skills/spec/assets/component-template.md: sha256:1696cd9b12a808f5a000c6e15c7c38554d4e7faf5941ae7307bce13ec2b9d5af
+    .claude/skills/spec/assets/plan-template.md: sha256:e7ed535c1f008ae62a9c3492f166db361dacd6337ee35e612ba4da3e069dd83e
+    .claude/skills/spec/assets/spec-template.md: sha256:1eef104111da76993cb93f49f7dd81e5a1c331d362931dc737ae1c428f0ec218
+    .claude/skills/spec/scripts/check_specs.py: sha256:66e2e5532a3019bada599665fc9da578ecdf65a4a2951dce500d7ac78de012c2
+    .claude/skills/spec/scripts/open_items.py: sha256:706781d6c3f578da7df14270def6c7b32a25bb19bab5961acb608a3184abfbb1
+  source: local
+  local_path: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:68e90dbcd7fb34f64cb7e69bd1d98043e1c60d9d8bce99a36605f0a921a159d8
+  declared_license: MIT
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/agents/acceptance-reviewer.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:61c210765ee8a0d941e8789e2872784216f3d747548711570d48df326e4a56a4
+- kind: project-relative
+  target: claude
+  value: .claude/agents/retro-reviewer.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:68e525b180f08d623f805801a0e11a9df2cf26fbda0a54113a18e1d9701f08af
+- kind: project-relative
+  target: claude
+  value: .claude/agents/spec-reviewer.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:97b5a1c49bbcb7bc08db28a1cdc24b441a96ded45c4710e12367b90f5647c65e
+- kind: project-relative
+  target: claude
+  value: .claude/rules/coding.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:cd9b9f980ba11112a926f73b4abcce19446b9939b67a0210b304ca556b6d4f8f
+- kind: project-relative
+  target: claude
+  value: .claude/rules/grill.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:a7b4198f0f697f578d4484f85fa24a359f7ab28c8b724e04c2461f6700ff2434
+- kind: project-relative
+  target: claude
+  value: .claude/rules/pdlc.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:f716d5be3a9a8fb6b9b068d1f4aadd1d321d081e1d55b0305c10f7cf34b13ba3
+- kind: project-relative
+  target: claude
+  value: .claude/rules/specs.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:5140ae918ea642c05b0e6d2f20858e673dc369d2961b20ab9a7742e121f7664b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:88d7f48671a82f26be9dd89517173674a9546abd7340670f58913b62af657f57
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap/assets/constitution.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:564504d66f926269acc2c2bdeeecc52042634fe81eb283201c1c07fcce063080
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap/assets/glossary.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:51bffb83a77d728f6c8bb73507a6f94374f8383485f9cb5fed16122e33219173
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap/assets/specs-readme.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:aa6717610460365f841845d361bc966c45d20de6b1fa233f2bb0a456255216d6
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bootstrap/scripts/permissions.py
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:16f93278bf7510aafb4df0781c7a6dbd16c0ad7f8cc132e9a9dbe37699ecfd56
+- kind: project-relative
+  target: claude
+  value: .claude/skills/build
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/build/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:16423e263f7abcdb82429fe888e4faf1dd18b28664d1c15d40a92db63c9bd6f5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/build/scripts/break_run.py
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:5bfa27fedecab19d1961d209b2fe459beabd896d056411d7371af0ff22b5d209
+- kind: project-relative
+  target: claude
+  value: .claude/skills/retro
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/retro/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:28ae00fb382bf5794f7a6fe61bd9f8e78b3730ef7bfe0a5bb21997a6f888ee34
+- kind: project-relative
+  target: claude
+  value: .claude/skills/retro/assets/package-issue.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:ec09dff553c177c86fcd44403a3a06e02e5b2265af5b8476a91913dbaee9fd70
+- kind: project-relative
+  target: claude
+  value: .claude/skills/retro/assets/retro-template.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:a370730339184871262079884beee86bc066da1e9fea14002b48ceb04bfa04c4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/retro/scripts/session_stats.py
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:a70e874bc41a67b124df39f4ef48005e4e0b6e2a59f7728d76f7787e04f93428
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:f7b7aafb2318aacaffb7d3fc8dec1ca7271b717ddbaac82836a30d31f185e355
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/assets/component-template.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:1696cd9b12a808f5a000c6e15c7c38554d4e7faf5941ae7307bce13ec2b9d5af
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/assets/plan-template.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:e7ed535c1f008ae62a9c3492f166db361dacd6337ee35e612ba4da3e069dd83e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/assets/spec-template.md
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:1eef104111da76993cb93f49f7dd81e5a1c331d362931dc737ae1c428f0ec218
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/scripts/check_specs.py
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:66e2e5532a3019bada599665fc9da578ecdf65a4a2951dce500d7ac78de012c2
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec/scripts/open_items.py
+  runtime: null
+  scope: project
+  owners:
+  - /Users/simon/repos/ai-pdlc/bootstrap
+  active_owner: /Users/simon/repos/ai-pdlc/bootstrap
+  content_hash: sha256:706781d6c3f578da7df14270def6c7b32a25bb19bab5961acb608a3184abfbb1
