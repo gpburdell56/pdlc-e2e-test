@@ -47,6 +47,20 @@ class SlugifyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             slugify("\u0301\u0308")
 
+    def test_ac3_slug_of_exactly_50_characters_is_kept_whole(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_ac3_slug_of_51_characters_drops_last_group(self):
+        title = "a" * 24 + " " + "b" * 26
+        self.assertEqual(slugify(title), "a" * 24)
+
+    def test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen(self):
+        slug = slugify("word " * 20)
+        self.assertEqual(slug, "-".join(["word"] * 10))
+        self.assertLessEqual(len(slug), 50)
+        self.assertFalse(slug.endswith("-"))
+
 
 if __name__ == "__main__":
     unittest.main()

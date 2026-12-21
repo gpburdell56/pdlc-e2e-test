@@ -37,7 +37,10 @@ Callers put Slugs in URLs, and a very long Title currently gives a very long Slu
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a `Finding:` line for the record, not a fix in this change.
 
 ## Tasks
-- [ ] (AC3) Keep leading whole groups: a Title whose joined groups exceed 50 characters gives the longest leading run of whole groups within 50, with no trailing hyphen. Test the boundaries: exactly 50 characters is kept whole; 51 drops the last group.
+- [x] (AC3) Keep leading whole groups: a Title whose joined groups exceed 50 characters gives the longest leading run of whole groups within 50, with no trailing hyphen. Test the boundaries: exactly 50 characters is kept whole; 51 drops the last group.
+  - Red: (AC3) test_ac3_slug_of_51_characters_drops_last_group and test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen fail: the whole joined Slug comes back, longer than 50 characters
+  - Red: (AC3) test_ac3_slug_of_exactly_50_characters_is_kept_whole passed at once — no limit existed yet; fails with the join cut to 49 characters
+  - Green: (AC3) test_ac3_slug_of_51_characters_drops_last_group, test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen, test_ac3_slug_of_exactly_50_characters_is_kept_whole
 - [ ] (AC3) Over-long first group: a first group longer than 50 characters is cut to its first 50 characters; when the 51st character is a combining mark, the cut moves back so that no letter or digit loses its marks (e.g. decomposed accented letters at the boundary).
 - [ ] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
 
