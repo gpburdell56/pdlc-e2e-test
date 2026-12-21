@@ -57,7 +57,10 @@ Follow `tests/test_slugify.py` for test style (`unittest`, test names start `tes
 - [x] (002 AC2) Tests that empty, spaces-only, punctuation-only and accent-marks-only Titles raise `ValueError` whose message starts "No File name for this Title:"
   - Red: (002 AC2) 4 test_ac2_* tests fail: no ValueError raised
   - Green: (002 AC2) 4 test_ac2_* tests
-- [ ] (002 AC3) Tests: a taken name gets `_2`; with `_2` taken too it gets `_3`; a gap gives the smallest free number; matching ignores case and composed/decomposed form; `existing` given as a list or a set; `file_name` does not change a list it is given
+- [x] (002 AC3) Tests: a taken name gets `_2`; with `_2` taken too it gets `_3`; a gap gives the smallest free number; matching ignores case and composed/decomposed form; `existing` given as a list or a set; `file_name` does not change a list it is given
+  - Red: (002 AC3) 7 test_ac3_* tests fail: no suffix added (e.g. 'Hello_World' != 'Hello_World_2')
+  - Red: (002 AC3) test_ac3_does_not_change_the_list_it_is_given passed at once — `file_name` never wrote to `existing`; fails with `file_name` breaking it by clearing `existing` before it returns
+  - Green: (002 AC3) 8 test_ac3_* tests
 
 ## Definition of done
 - [ ] Every task above is ticked

@@ -65,11 +65,26 @@ def file_name(title: str, existing: Collection[str]) -> str:
     """Turn a Title into a File name unlike any name in ``existing``.
 
     The File name is the Title's Groups, with their case and accent marks
-    kept, joined by single underscores.
+    kept, joined by single underscores. If that name matches one in
+    ``existing``, it gets ``_2``, ``_3`` or the smallest number from 2 up
+    that matches none. Two names match when they are equal after NFC
+    normalisation with their case ignored. ``existing`` is not changed.
 
     Raises ValueError if the Title has no letters or digits.
     """
     groups = _title_groups(title)
     if not groups:
         raise ValueError("No File name for this Title: it has no letters or digits")
-    return "_".join(groups)
+    name = "_".join(groups)
+    taken = {_match_key(other) for other in existing}
+    candidate = name
+    number = 2
+    while _match_key(candidate) in taken:
+        candidate = f"{name}_{number}"
+        number += 1
+    return candidate
+
+
+def _match_key(name: str) -> str:
+    """Return the form in which two names are compared for a File name."""
+    return unicodedata.normalize("NFC", name).casefold()

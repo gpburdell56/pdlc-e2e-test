@@ -56,7 +56,7 @@ A Caller passes a document's Title and the names of the files already in a folde
 
 `file_name(title: str, existing: Collection[str]) -> str` lives in `textkit/__init__.py`, next to `slugify`, with type hints and a docstring. It is pure: no I/O, and it does not change its arguments.
 
-It takes the Groups from `_title_groups(title)`. If there are none, it raises `ValueError` with the message `No File name for this Title: it has no letters or digits`. Otherwise it joins them with `_`. It builds a set of the existing names, each put through `unicodedata.normalize("NFC", ...)` and `str.casefold()`, and compares candidates the same way: first the joined name, then the name with `_2`, `_3`, … added, returning the first that is not in the set. It does not check argument types; the type hints say so.
+It takes the Groups from `_title_groups(title)`. If there are none, it raises `ValueError` with the message `No File name for this Title: it has no letters or digits`. Otherwise it joins them with `_`. It builds a set of the existing names, each put through the private helper `_match_key`, which applies `unicodedata.normalize("NFC", ...)` and then `str.casefold()`, and compares candidates the same way: first the joined name, then the name with `_2`, `_3`, … added, returning the first that is not in the set. It does not check argument types; the type hints say so.
 
 | AC | Test location | Code |
 | --- | --- | --- |
