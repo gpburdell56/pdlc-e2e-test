@@ -65,3 +65,13 @@ class SlugifyTest(unittest.TestCase):
     def test_ac4_group_with_combining_marks_is_dropped_whole(self):
         hindi = "\u0939\u093f\u0902\u0926\u0940"
         self.assertEqual(slugify("a" * 45 + " " + hindi), "a" * 45)
+
+    def test_ac5_first_group_of_60_ascii_letters_gives_the_first_50(self):
+        self.assertEqual(slugify("a" * 60 + " more"), "a" * 50)
+
+    def test_ac5_cut_does_not_part_a_letter_from_its_vowel_sign(self):
+        ka, sign_i = "\u0915", "\u093f"
+        self.assertEqual(slugify(ka * 50 + sign_i + ka * 5), ka * 49)
+
+    def test_ac5_letter_with_more_than_49_marks_gives_the_first_50_characters(self):
+        self.assertEqual(slugify("x" + "\u0301" * 60), "x" + "\u0301" * 49)
