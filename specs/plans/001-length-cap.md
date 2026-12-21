@@ -39,7 +39,7 @@ A **Caller** who turns a long **Title** into a **Slug** gets one of at most 50 c
 
 ## Tasks
 - [x] (AC4) Cut a long **Slug** after the last whole group that fits in 50 characters. Tests: a **Slug** of exactly 50 characters is kept whole; one of 51 drops its last group; no hyphen at the end; a group of letters with combining marks is kept whole or dropped whole.
-  - Red: (AC4) 3 test_ac4_* tests (51 characters, hyphen at the cut, group with marks dropped) fail: the whole Slug is returned uncut
+  - Red: (AC4) 3 test_ac4_* tests fail: the whole Slug is returned uncut
   - Green: (AC4) 3 test_ac4_* tests
   - Red: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole and test_ac4_group_with_combining_marks_is_kept_whole passed at once — the cut's limit check covers them; fail with `>` changed to `>=`
   - Green: (AC4) test_ac4_slug_of_exactly_50_characters_is_kept_whole, test_ac4_group_with_combining_marks_is_kept_whole
