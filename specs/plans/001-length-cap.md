@@ -49,6 +49,9 @@ Callers put Slugs in URLs, and a very long Title currently gives a very long Slu
 - [x] (AC3) (added) A first group of exactly 50 characters is kept whole (from the acceptance review).
   - Red: (AC3) test_ac3_first_group_of_exactly_50_characters_is_kept_whole passed at once — the over-long check from task 2 covers it; fails with that check changed from > to >=
   - Green: (AC3) test_ac3_first_group_of_exactly_50_characters_is_kept_whole
+- [x] (AC3) (added) A shorter group after a dropped group is not kept: only leading groups, in order (acceptance review round 2 BLOCKER).
+  - Red: (AC3) test_ac3_shorter_group_after_dropped_group_is_not_kept passed at once — task 1's break out of the loop covers it; fails with break changed to continue
+  - Green: (AC3) test_ac3_shorter_group_after_dropped_group_is_not_kept
 - [x] (AC1) Check that the existing AC1 and AC2 tests still pass unchanged, and update the `slugify` docstring to mention the 50-character limit.
 
 ## Definition of done

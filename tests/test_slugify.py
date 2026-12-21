@@ -55,6 +55,10 @@ class SlugifyTest(unittest.TestCase):
         title = "a" * 24 + " " + "b" * 26
         self.assertEqual(slugify(title), "a" * 24)
 
+    def test_ac3_shorter_group_after_dropped_group_is_not_kept(self):
+        title = "a" * 24 + " " + "b" * 26 + " c"
+        self.assertEqual(slugify(title), "a" * 24)
+
     def test_ac3_keeps_most_leading_whole_groups_without_trailing_hyphen(self):
         slug = slugify("word " * 20)
         self.assertEqual(slug, "-".join(["word"] * 10))
