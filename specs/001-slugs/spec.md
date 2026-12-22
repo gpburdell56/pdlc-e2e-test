@@ -68,7 +68,7 @@ Summary: Turns a Title into a Slug, so that a Caller can use it in a web address
 - **D11 — The number counts every character of the Title as the Caller passed it, as Python's `len` does.** Chosen over leaving out spaces, because a Title of only spaces would then look empty. Chosen over counting after the Title is put in lower case or its accents are stored in one form, because the Caller can check the number against their own Title. **Assumed (headless)**
 - **D12 — The message gives the number as `(number of characters: 3)`.** Chosen over `it has 3 characters`, because one form reads correctly for 0, 1 and more. **Assumed (headless)**
 - **D13 — A Title that would give the Slug `new` gives `new-page`.** In the web app, the address `/pages/new` opens the form for creating a page, so nobody could open a page with the Slug `new`. The Titles `New` and `New page` then give the same Slug, which the Non-goals allow.
-- **D14 — The rule looks at the finished Slug, after it is shortened.** Chosen over looking at the Title, because a long Title such as `New` followed by an unbroken run of 50 letters is also shortened to `new`. **Assumed (headless)**
+- **D14 — The rule looks at the finished Slug, after it is shortened.** Chosen over looking at the Title, because a long Title such as `New`, a space and an unbroken run of 50 letters is also shortened to `new`. **Assumed (headless)**
 
 ## Implementation
 
