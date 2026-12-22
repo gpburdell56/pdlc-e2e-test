@@ -19,4 +19,6 @@ def slugify(title: str) -> str:
                 slug += "-"
             slug += char
         after_kept = keep
+    if not slug:
+        raise ValueError("title has no letters or digits")
     return slug

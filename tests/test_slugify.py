@@ -46,3 +46,9 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac3_keeps_other_unicode_numbers(self):
         self.assertEqual(slugify("10 m² ½"), "10-m²-½")
+
+    def test_ac4_refuses_title_with_no_letters_or_digits(self):
+        for title in ("", "   ", "?!_-", "\u0301"):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(ValueError, "no letters or digits"):
+                    slugify(title)
