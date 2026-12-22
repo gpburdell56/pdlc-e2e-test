@@ -9,6 +9,9 @@ class SlugifyTest(unittest.TestCase):
     def test_ac1_keeps_letters_and_digits_in_order(self):
         self.assertEqual(slugify("7Up2Date"), "7up2date")
 
+    def test_ac1_keeps_title_of_only_digits(self):
+        self.assertEqual(slugify("2026"), "2026")
+
     def test_ac2_space_becomes_hyphen(self):
         self.assertEqual(slugify("hello big world"), "hello-big-world")
 
