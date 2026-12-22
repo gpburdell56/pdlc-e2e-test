@@ -26,3 +26,23 @@ class SlugifyTest(unittest.TestCase):
 
     def test_ac2_no_hyphen_at_start_or_end(self):
         self.assertEqual(slugify("  -- (hello)!\n"), "hello")
+
+    def test_ac3_same_slug_however_accent_is_stored(self):
+        self.assertEqual(slugify("Caf\u00e9 noir"), "caf\u00e9-noir")
+        self.assertEqual(slugify("Cafe\u0301 noir"), "caf\u00e9-noir")
+
+    def test_ac3_accented_capital_is_put_in_lower_case(self):
+        self.assertEqual(slugify("\u00c9t\u00e9"), "\u00e9t\u00e9")
+        self.assertEqual(slugify("E\u0301te\u0301"), "\u00e9t\u00e9")
+
+    def test_ac3_keeps_letters_without_case(self):
+        self.assertEqual(slugify("日本語"), "日本語")
+
+    def test_ac3_keeps_vowel_signs(self):
+        self.assertEqual(slugify("हिन्दी भाषा"), "हिन्दी-भाषा")
+
+    def test_ac3_drops_mark_that_follows_no_letter(self):
+        self.assertEqual(slugify("a \u0301b"), "a-b")
+
+    def test_ac3_keeps_other_unicode_numbers(self):
+        self.assertEqual(slugify("10 m² ½"), "10-m²-½")

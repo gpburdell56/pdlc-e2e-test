@@ -1,3 +1,6 @@
+import unicodedata
+
+
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
     return len(text.split())
@@ -5,5 +8,15 @@ def word_count(text: str) -> int:
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug for a web address."""
-    kept = "".join(char if char.isalnum() else " " for char in title.lower())
-    return "-".join(kept.split())
+    slug = ""
+    after_kept = False
+    for char in unicodedata.normalize("NFC", title.lower()):
+        # isalnum() rejects combining marks, such as Hindi vowel signs.
+        is_mark = unicodedata.category(char).startswith("M")
+        keep = char.isalnum() or (is_mark and after_kept)
+        if keep:
+            if slug and not after_kept:
+                slug += "-"
+            slug += char
+        after_kept = keep
+    return slug

@@ -41,7 +41,7 @@ Add `slugify` to `textkit/__init__.py`, following `word_count` there: type hints
 ## Tasks
 - [x] (AC1) Add a stub `slugify` that returns a wrong value, then test and build keeping letters and digits in lower case.
 - [x] (AC2) Test and build the hyphens: spaces, punctuation, an apostrophe, underscores, a run of mixed characters, and such characters at the start and end.
-- [ ] (AC3) Test and build other languages: an accented letter stored both ways (`"\u00e9"` and `"e\u0301"`), `日本語`, `हिन्दी`, and a character such as `²`.
+- [x] (AC3) Test and build other languages: an accented letter stored both ways (`"\u00e9"` and `"e\u0301"`), `日本語`, `हिन्दी`, and a character such as `²`.
 - [ ] (AC4) Test and build the `ValueError` and its message: an empty Title, only spaces, only punctuation, and a combining mark with no letter before it (`"\u0301"`).
 
 ## Definition of done
