@@ -36,11 +36,11 @@ In `slugify`, the `title` parameter is never reassigned, so its length is still 
 - [x] (AC4) Make the test for refused Titles expect the number of characters at the end of the message, then add it to the error in `slugify`. Cover an empty Title, one character, only spaces, a long Title of symbols, and a Title with symbols between spaces. Keep the Titles the test already has.
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] Each line of `specs/findings.md` under **Fixes findings** is deleted from it
-- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] Each line of `specs/findings.md` under **Fixes findings** is deleted from it
+- [x] The acceptance review is done and its BLOCKERs are fixed
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, and a `Closes` line for the issue above, if any. `/build` then opens the pull request with the record; without pull requests, the user is told which branch to merge.
 
