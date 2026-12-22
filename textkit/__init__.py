@@ -6,6 +6,10 @@ from textkit.title_joiner import join_title
 
 MAX_SLUG_LENGTH = 50
 MAX_FILE_NAME_LENGTH = 50
+# The names Windows keeps for devices, in the form _comparable gives.
+RESERVED_NAMES = {"con", "prn", "aux", "nul"} | {
+    port + digit for port in ("com", "lpt") for digit in "123456789¹²³"
+}
 
 
 def word_count(text: str) -> int:
@@ -27,7 +31,8 @@ def file_name(title: str, folder: Path) -> str:
     name = join_title(title, "_", MAX_FILE_NAME_LENGTH)
     if not name:
         raise ValueError("No File Name for this Title: it has no letters or digits")
-    taken = {_comparable(entry.split(".")[0]) for entry in os.listdir(folder)}
+    in_folder = {_comparable(entry.split(".")[0]) for entry in os.listdir(folder)}
+    taken = in_folder | RESERVED_NAMES
     candidate = name
     number = 2
     while _comparable(candidate) in taken:

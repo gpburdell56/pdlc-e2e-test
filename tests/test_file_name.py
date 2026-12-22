@@ -87,6 +87,23 @@ class FileNameTest(unittest.TestCase):
         self.add_files("caf\u00e9.pdf", "CAFE\u0301_2.pdf")
         self.assertEqual(file_name("Caf\u00e9", self.folder), "Caf\u00e9_3")
 
+    def test_ac6_reserved_name_gets_a_number(self):
+        reserved = ("CON", "PRN", "AUX", "NUL", "COM1", "COM9", "LPT1", "LPT9")
+        superscripts = ("COM\u00b9", "COM\u00b2", "COM\u00b3", "LPT\u00b9", "LPT\u00b3")
+        for name in reserved + superscripts:
+            for title in (name, name.lower(), name.capitalize()):
+                with self.subTest(title=title):
+                    self.assertEqual(file_name(title, self.folder), f"{title}_2")
+
+    def test_ac6_reserved_name_skips_taken_numbers(self):
+        self.add_files("con_2.txt")
+        self.assertEqual(file_name("CON", self.folder), "CON_3")
+
+    def test_ac6_names_like_reserved_ones_stay_free(self):
+        for title in ("COM", "COM0", "COM10", "Console"):
+            with self.subTest(title=title):
+                self.assertEqual(file_name(title, self.folder), title)
+
     def test_ac7_missing_folder_gives_an_error(self):
         with self.assertRaises(FileNotFoundError):
             file_name("Report", self.folder / "missing")

@@ -86,7 +86,7 @@ Capability 001-slugs, unchanged:
 - [x] (001-slugs AC1, AC2, AC3, AC4, AC5) Make `slugify` use `join_title` and remove its own loop and cut, with `tests/test_slugify.py` unchanged and passing
 - [x] (002-file-names AC1, AC2, AC3) Add `file_name` with its tests for an empty folder: letter case, underscores, the length limit, the refused Title
 - [x] (002-file-names AC4, AC5, AC7) Read the folder and add the number, with tests for files with and without an extension, a subfolder, several taken numbers, a long Title with a number, letter case, stored accents, and a folder that is missing or is a file
-- [ ] (002-file-names AC6) Count the names that Windows reserves as taken, with tests for each kind of name, in capitals and lower case, and for `COM²`
+- [x] (002-file-names AC6) Count the names that Windows reserves as taken, with tests for each kind of name, in capitals and lower case, and for `COM²`
 - [ ] (Title Joiner G2, G3) In `specs/findings.md`, change the start of two lines from `001-slugs:` to `component title-joiner:`, because the rules they are about move there: the line about an invisible character and the line about combining marks. The problems stay open
 
 ## Definition of done
