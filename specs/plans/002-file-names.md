@@ -81,7 +81,7 @@ Capability 001-slugs, unchanged:
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (Title Joiner G1, G2, G3, G4) Add `join_title` with its tests: letters and digits in their own letter case, a separator for each run of other characters, letters of every language, an empty result
+- [x] (Title Joiner G1, G2, G3, G4) Add `join_title` with its tests: letters and digits in their own letter case, a separator for each run of other characters, letters of every language, an empty result
 - [ ] (Title Joiner G5) Add the length limit to `join_title`, with tests for a cut at a separator, a separator just past the limit, and no separator to cut at
 - [ ] (001-slugs AC1, AC2, AC3, AC4, AC5) Make `slugify` use `join_title` and remove its own loop and cut, with `tests/test_slugify.py` unchanged and passing
 - [ ] (002-file-names AC1, AC2, AC3) Add `file_name` with its tests for an empty folder: letter case, underscores, the length limit, the refused Title
