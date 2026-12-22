@@ -1,3 +1,5 @@
 # Findings
 
 - no spec (`apm.yml`): the `bootstrap` dependency is an absolute path on one person's computer, so nobody else can install it — read `dependencies.apm` in `apm.yml`, or run `apm install` on a computer without that folder
+- 001-slugs: an invisible character inside a word, such as a soft hyphen or the joiner that Persian spelling uses, splits the word with a hyphen, and no decision says whether it should — `slugify("co\u00adoperate")` gives `co-operate`, and `slugify("می\u200cخواهم")` gives `می-خواهم`
+- 001-slugs: every combining mark after a letter or digit is kept, also the marks that make a digit a keycap emoji, and no decision says which marks count — `slugify("Top 5\ufe0f\u20e3 tips")` gives `top-5\ufe0f\u20e3-tips`

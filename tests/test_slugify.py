@@ -1,0 +1,54 @@
+import unittest
+from textkit import slugify
+
+
+class SlugifyTest(unittest.TestCase):
+    def test_ac1_puts_letters_in_lower_case(self):
+        self.assertEqual(slugify("Hello"), "hello")
+
+    def test_ac1_keeps_letters_and_digits_in_order(self):
+        self.assertEqual(slugify("7Up2Date"), "7up2date")
+
+    def test_ac2_space_becomes_hyphen(self):
+        self.assertEqual(slugify("hello big world"), "hello-big-world")
+
+    def test_ac2_punctuation_becomes_hyphen(self):
+        self.assertEqual(slugify("either/or"), "either-or")
+
+    def test_ac2_apostrophe_becomes_hyphen(self):
+        self.assertEqual(slugify("Don't panic"), "don-t-panic")
+
+    def test_ac2_underscore_becomes_hyphen(self):
+        self.assertEqual(slugify("snake_case"), "snake-case")
+
+    def test_ac2_run_of_mixed_characters_becomes_one_hyphen(self):
+        self.assertEqual(slugify("this -_& that"), "this-that")
+
+    def test_ac2_no_hyphen_at_start_or_end(self):
+        self.assertEqual(slugify("  -- (hello)!\n"), "hello")
+
+    def test_ac3_same_slug_however_accent_is_stored(self):
+        self.assertEqual(slugify("Caf\u00e9 noir"), "caf\u00e9-noir")
+        self.assertEqual(slugify("Cafe\u0301 noir"), "caf\u00e9-noir")
+
+    def test_ac3_accented_capital_is_put_in_lower_case(self):
+        self.assertEqual(slugify("\u00c9t\u00e9"), "\u00e9t\u00e9")
+        self.assertEqual(slugify("E\u0301te\u0301"), "\u00e9t\u00e9")
+
+    def test_ac3_keeps_letters_without_case(self):
+        self.assertEqual(slugify("日本語"), "日本語")
+
+    def test_ac3_keeps_vowel_signs(self):
+        self.assertEqual(slugify("हिन्दी भाषा"), "हिन्दी-भाषा")
+
+    def test_ac3_drops_mark_that_follows_no_letter(self):
+        self.assertEqual(slugify("a \u0301b"), "a-b")
+
+    def test_ac3_keeps_other_unicode_numbers(self):
+        self.assertEqual(slugify("10 m² ½"), "10-m²-½")
+
+    def test_ac4_refuses_title_with_no_letters_or_digits(self):
+        for title in ("", "   ", "?!_-", "\u0301"):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(ValueError, "no letters or digits"):
+                    slugify(title)
