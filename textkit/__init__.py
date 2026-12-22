@@ -22,7 +22,10 @@ def slugify(title: str) -> str:
     # Lower case can change the length, so it comes before the limit.
     slug = join_title(title.lower(), "-", MAX_SLUG_LENGTH)
     if not slug:
-        raise ValueError("No Slug for this Title: it has no letters or digits")
+        raise ValueError(
+            "No Slug for this Title: it has no letters or digits"
+            f" (number of characters: {len(title)})"
+        )
     return slug
 
 
