@@ -5,4 +5,5 @@ def word_count(text: str) -> int:
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug for a web address."""
-    return title.lower()
+    kept = "".join(char if char.isalnum() else " " for char in title.lower())
+    return "-".join(kept.split())
