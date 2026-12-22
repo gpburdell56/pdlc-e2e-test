@@ -13,8 +13,10 @@ RESERVED_NAMES = {"con", "prn", "aux", "nul"} | {
 
 
 def word_count(text: str) -> int:
-    """Count whitespace-separated words."""
-    return len(text.split())
+    """Count the Words in a Text, leaving out Dashes that stand on their own."""
+    return sum(
+        any(unicodedata.category(char) != "Pd" for char in run) for run in text.split()
+    )
 
 
 def slugify(title: str) -> str:
