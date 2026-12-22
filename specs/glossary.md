@@ -7,9 +7,11 @@ Types: **domain term** (a concept in the problem space), **actor** (a person, ro
 | Term | Type | Definition | Owning spec |
 | --- | --- | --- | --- |
 | Caller | actor | A developer whose Python code calls a `textkit` function. **Assumed (headless)** | — |
+| File Name | domain term | The name for a document's file in a folder, without an extension such as `.pdf`, made from the document's Title. **Assumed (headless)** | [002-file-names](002-file-names/spec.md) |
 | Slug | domain term | The part of a web address that names one page in a readable way, made from the page's Title. **Assumed (headless)** | [001-slugs](001-slugs/spec.md) |
 | Text | domain term | The string a Caller passes to a `textkit` function. **Assumed (headless)** | — |
-| Title | domain term | A Text that names a page, such as an article's headline. **Assumed (headless)** | — |
+| Title | domain term | A Text that names a page or a document, such as an article's headline. **Assumed (headless)** | — |
+| Title Joiner | component | Joins the letters and digits of a Title into one name, with a separator in place of everything else and a length limit. **Assumed (headless)** | [title-joiner](components/title-joiner.md) |
 | Word | domain term | An unbroken run of characters in a Text with no whitespace in it. **Assumed (headless)** | — |
 
 <!-- Synonyms: add a row such as | Customer | — | See *Account holder*. | | -->

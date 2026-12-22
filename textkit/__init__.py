@@ -1,6 +1,15 @@
+import os
 import unicodedata
+from pathlib import Path
+
+from textkit.title_joiner import join_title
 
 MAX_SLUG_LENGTH = 50
+MAX_FILE_NAME_LENGTH = 50
+# The names Windows keeps for devices, in the form _comparable gives.
+RESERVED_NAMES = {"con", "prn", "aux", "nul"} | {
+    port + digit for port in ("com", "lpt") for digit in "123456789¹²³"
+}
 
 
 def word_count(text: str) -> int:
@@ -10,21 +19,29 @@ def word_count(text: str) -> int:
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug for a web address."""
-    slug = ""
-    after_kept = False
-    for char in unicodedata.normalize("NFC", title.lower()):
-        # isalnum() rejects combining marks, such as Hindi vowel signs.
-        is_mark = unicodedata.category(char).startswith("M")
-        keep = char.isalnum() or (is_mark and after_kept)
-        if keep:
-            if slug and not after_kept:
-                slug += "-"
-            slug += char
-        after_kept = keep
+    # Lower case can change the length, so it comes before the limit.
+    slug = join_title(title.lower(), "-", MAX_SLUG_LENGTH)
     if not slug:
         raise ValueError("No Slug for this Title: it has no letters or digits")
-    if len(slug) > MAX_SLUG_LENGTH:
-        # One place past the limit: a hyphen there leaves a full-length Slug.
-        cut = slug.rfind("-", 0, MAX_SLUG_LENGTH + 1)
-        slug = slug[:cut] if cut != -1 else slug[:MAX_SLUG_LENGTH]
     return slug
+
+
+def file_name(title: str, folder: Path) -> str:
+    """Turn a Title into a File Name that is not taken in the folder."""
+    name = join_title(title, "_", MAX_FILE_NAME_LENGTH)
+    if not name:
+        raise ValueError("No File Name for this Title: it has no letters or digits")
+    in_folder = {_comparable(entry.split(".")[0]) for entry in os.listdir(folder)}
+    taken = in_folder | RESERVED_NAMES
+    candidate = name
+    number = 2
+    while _comparable(candidate) in taken:
+        candidate = f"{name}_{number}"
+        number += 1
+    return candidate
+
+
+def _comparable(name: str) -> str:
+    """Give names that count as the same one form."""
+    # casefold() can turn a mark into a letter, so the marks are put in order first.
+    return unicodedata.normalize("NFD", name).casefold()
