@@ -26,6 +26,9 @@ def slugify(title: str) -> str:
             "No Slug for this Title: it has no letters or digits"
             f" (number of characters: {len(title)})"
         )
+    # In the web app, /pages/new opens the form for creating a page.
+    if slug == "new":
+        return "new-page"
     return slug
 
 
