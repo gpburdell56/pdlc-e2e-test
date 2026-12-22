@@ -52,3 +52,37 @@ class SlugifyTest(unittest.TestCase):
             with self.subTest(title=title):
                 with self.assertRaisesRegex(ValueError, "no letters or digits"):
                     slugify(title)
+
+    def test_ac5_cuts_at_last_hyphen_when_limit_falls_inside_letters(self):
+        title = "a" * 20 + " " + "b" * 20 + " " + "c" * 20
+        self.assertEqual(slugify(title), "a" * 20 + "-" + "b" * 20)
+
+    def test_ac5_cuts_at_hyphen_in_place_50(self):
+        title = "a" * 20 + " " + "b" * 28 + " " + "c" * 5
+        self.assertEqual(slugify(title), "a" * 20 + "-" + "b" * 28)
+
+    def test_ac5_keeps_first_50_when_hyphen_is_in_place_51(self):
+        title = "a" * 20 + " " + "b" * 29 + " " + "c" * 5
+        self.assertEqual(slugify(title), "a" * 20 + "-" + "b" * 29)
+
+    def test_ac5_keeps_slug_of_exactly_50(self):
+        title = "a" * 20 + " " + "b" * 29
+        self.assertEqual(slugify(title), "a" * 20 + "-" + "b" * 29)
+
+    def test_ac5_cuts_at_hyphen_from_apostrophe(self):
+        title = "a" * 46 + " don't panic"
+        self.assertEqual(slugify(title), "a" * 46 + "-don")
+
+    def test_ac5_cuts_unbroken_run_at_50(self):
+        self.assertEqual(slugify("a" * 51), "a" * 50)
+
+    def test_ac5_cuts_at_50_when_first_hyphen_is_past_limit(self):
+        self.assertEqual(slugify("a" * 55 + " bbb"), "a" * 50)
+
+    def test_ac5_cuts_long_japanese_title_at_50(self):
+        self.assertEqual(slugify("日本語" * 20), "日本語" * 16 + "日本")
+
+    def test_ac5_counts_characters_of_slug_not_title(self):
+        # Each stored as two characters in the Title and one in the Slug.
+        self.assertEqual(slugify("e\u0301" * 50), "\u00e9" * 50)
+        self.assertEqual(slugify("e\u0301" * 51), "\u00e9" * 50)
