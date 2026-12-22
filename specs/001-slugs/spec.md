@@ -13,7 +13,7 @@ Summary: Turns a Title into a Slug, so that a Caller can use it in a web address
 - Replacing letters with ones from the English alphabet, or with the `%` codes that some web addresses use for them (such as `%C3%A9` for `é`).
 
 ## User journey
-1. **Caller** passes a Title to the function → AC1
+1. **Caller** passes one Title to the function and gets back one Slug, both as strings → AC1
 2. **Caller** gets back a Slug in lower case, with single hyphens between its parts → AC1, AC2
 3. **Caller** puts the Slug in a web address.
 
