@@ -44,7 +44,8 @@ Summary: Turns a Title into a Slug, so that a Caller can use it in a web address
 ### AC4 — A Title with no letters or digits is refused
 - **Given** a Title with no letters or digits, such as an empty one or one with only punctuation
 - **When** the Caller asks for its Slug
-- **Then** the Caller gets a `ValueError` whose message says that the Title has no letters or digits
+- **Then** the Caller gets a `ValueError` whose message starts with `No Slug for this Title:`
+- **And** the rest of the message says that the Title has no letters or digits
 
 ### AC5 — A Slug has at most 50 characters
 - **Given** a Title whose Slug, made by AC1 to AC3 with no length limit, would have more than 50 characters
@@ -62,6 +63,7 @@ Summary: Turns a Title into a Slug, so that a Caller can use it in a web address
 - **D7 — When the first 50 characters have no hyphen to cut at, the Slug is cut at exactly 50.** Chosen over returning a longer Slug, because the limit must always hold. Chosen over a `ValueError`, because a long Title in a language written without spaces, such as Japanese, must not be refused. The cut can separate the last letter from a vowel sign or accent stored as its own character. This is accepted because the cut already falls inside a longer run of letters, and one plain rule never gives an empty Slug. **Assumed (headless)**
 - **D8 — The limit counts the characters of the Slug as Python's `len` does.** Chosen over counting bytes or `%` codes, because it is what a Caller sees and can check, and it treats every language alike. **Assumed (headless)**
 - **D9 — The limit is always 50.** Chosen over a parameter that sets it, because no Caller needs another limit. **Assumed (headless)**
+- **D10 — After `No Slug for this Title:`, the error message gives the reason, not the Title.** Chosen over repeating the Title there, because a refused Title is often empty or only spaces, and the reason tells the Caller what to fix. **Assumed (headless)**
 
 ## Implementation
 
@@ -72,7 +74,7 @@ Summary: Turns a Title into a Slug, so that a Caller can use it in a web address
 1. It puts the Title in lower case, then in Unicode's composed form (NFC), so that the same accented letter is always stored the same way.
 2. It goes through the characters in order. It keeps each one that `str.isalnum()` accepts. It also keeps a combining mark (a Unicode category that starts with `M`) that directly follows a kept character, because `str.isalnum()` rejects the vowel signs of scripts such as Hindi.
 3. It writes one hyphen in place of each run of other characters between two kept ones.
-4. If it kept nothing, it raises `ValueError("title has no letters or digits")`.
+4. If it kept nothing, it raises `ValueError("No Slug for this Title: it has no letters or digits")`.
 5. If the result has more than 50 characters, it cuts it before the last hyphen among the first 51 characters, or at 50 characters if there is none there.
 
 **Risks**
