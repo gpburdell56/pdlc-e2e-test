@@ -45,11 +45,11 @@ Change `slugify` in `textkit/__init__.py`, after the check that raises the `Valu
 - [x] (AC5) Cut a Slug at 50 characters when no hyphen leaves 50 or fewer in front of it. Test one unbroken run of more than 50 letters, a run of more than 50 letters followed by a space and more letters, and a long Japanese Title. Test a Title whose length differs from its Slug's, such as one with accents stored as separate characters, to show that the Slug is what is counted (D8).
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] Each line of `specs/findings.md` under **Fixes findings** is deleted from it
-- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] Each line of `specs/findings.md` under **Fixes findings** is deleted from it
+- [x] The acceptance review is done and its BLOCKERs are fixed
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, and a `Closes` line for the issue above, if any. `/build` then opens the pull request with the record; without pull requests, the user is told which branch to merge.
 
