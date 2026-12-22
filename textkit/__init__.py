@@ -1,5 +1,7 @@
 import unicodedata
 
+MAX_SLUG_LENGTH = 50
+
 
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
@@ -21,4 +23,9 @@ def slugify(title: str) -> str:
         after_kept = keep
     if not slug:
         raise ValueError("title has no letters or digits")
+    if len(slug) > MAX_SLUG_LENGTH:
+        # One place past the limit: a hyphen there leaves a full-length Slug.
+        cut = slug.rfind("-", 0, MAX_SLUG_LENGTH + 1)
+        if cut != -1:
+            slug = slug[:cut]
     return slug

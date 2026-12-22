@@ -41,7 +41,7 @@ Change `slugify` in `textkit/__init__.py`, after the check that raises the `Valu
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC5) Cut a Slug of more than 50 characters at a hyphen. Test a Slug whose 50th character falls inside a run of letters, one with a hyphen in place 50, one with a hyphen in place 51 (the first 50 characters are all kept), one of exactly 50 characters with hyphens in it (unchanged), and one where the cut falls at the hyphen that an apostrophe gave (D6).
+- [x] (AC5) Cut a Slug of more than 50 characters at a hyphen. Test a Slug whose 50th character falls inside a run of letters, one with a hyphen in place 50, one with a hyphen in place 51 (the first 50 characters are all kept), one of exactly 50 characters with hyphens in it (unchanged), and one where the cut falls at the hyphen that an apostrophe gave (D6).
 - [ ] (AC5) Cut a Slug at 50 characters when no hyphen leaves 50 or fewer in front of it. Test one unbroken run of more than 50 letters, a run of more than 50 letters followed by a space and more letters, and a long Japanese Title. Test a Title whose length differs from its Slug's, such as one with accents stored as separate characters, to show that the Slug is what is counted (D8).
 
 ## Definition of done
