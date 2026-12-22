@@ -26,6 +26,5 @@ def slugify(title: str) -> str:
     if len(slug) > MAX_SLUG_LENGTH:
         # One place past the limit: a hyphen there leaves a full-length Slug.
         cut = slug.rfind("-", 0, MAX_SLUG_LENGTH + 1)
-        if cut != -1:
-            slug = slug[:cut]
+        slug = slug[:cut] if cut != -1 else slug[:MAX_SLUG_LENGTH]
     return slug
