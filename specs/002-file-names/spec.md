@@ -85,14 +85,14 @@ Summary: Turns a document's Title into a File Name that is safe on common comput
 
 1. It calls `join_title(title, "_", 50)`. If the result is empty, it raises `ValueError("No File Name for this Title: it has no letters or digits")`.
 2. It lists the folder with `os.listdir` and takes the part of each name before its first dot.
-3. It puts each of those parts in a form for comparing: Unicode's decomposed form (NFD), then `str.casefold()`, then Unicode's composed form (NFC). The set of these, together with the reserved names in the same form, is the set of taken names.
+3. It puts each of those parts in a form for comparing: Unicode's decomposed form (NFD), then `str.casefold()`. The set of these, together with the reserved names in the same form, is the set of taken names.
 4. It returns the result of step 1 if its form for comparing is not in the set. Otherwise it tries the result with `_2`, `_3` and so on, and returns the first one that is not.
 
 The reserved names are `CON`, `PRN`, `AUX`, `NUL`, and `COM` and `LPT` each followed by one of `1` to `9`, `¹`, `²` or `³`.
 
 **Risks**
 - `¹`, `²` and `³` count as digits for the Title Joiner, so a Title such as `COM²` does reach the reserved names.
-- The form for comparing needs a Unicode form on both sides of `casefold()`. NFD comes before it, because `casefold()` can turn an accent into a letter (the Greek `U+0345`), and the accents must be in a fixed order by then. NFC comes after it, because `casefold()` can split a letter from its accent.
+- NFD comes before `casefold()`, not after: `casefold()` can turn an accent into a letter (the Greek `U+0345`), and the accents must be in a fixed order by then. NFC there would not do, because `casefold()` can split a letter from its accent.
 - A test on macOS or Windows can't put both `Report` and `report` in one folder. Each test for AC5 needs only one of them.
 
 | AC | Test location | Code |

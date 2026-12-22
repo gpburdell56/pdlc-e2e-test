@@ -44,5 +44,4 @@ def file_name(title: str, folder: Path) -> str:
 def _comparable(name: str) -> str:
     """Give names that count as the same one form."""
     # casefold() can turn a mark into a letter, so the marks are put in order first.
-    folded = unicodedata.normalize("NFD", name).casefold()
-    return unicodedata.normalize("NFC", folded)
+    return unicodedata.normalize("NFD", name).casefold()
