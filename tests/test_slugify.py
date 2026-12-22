@@ -104,3 +104,16 @@ class SlugifyTest(unittest.TestCase):
         # Each stored as two characters in the Title and one in the Slug.
         self.assertEqual(slugify("e\u0301" * 50), "\u00e9" * 50)
         self.assertEqual(slugify("e\u0301" * 51), "\u00e9" * 50)
+
+    def test_ac6_new_becomes_new_page(self):
+        for title in ("new", "New", " NEW! "):
+            with self.subTest(title=title):
+                self.assertEqual(slugify(title), "new-page")
+
+    def test_ac6_title_shortened_to_new_becomes_new_page(self):
+        self.assertEqual(slugify("New " + "a" * 50), "new-page")
+
+    def test_ac6_keeps_slugs_that_only_contain_new(self):
+        self.assertEqual(slugify("News"), "news")
+        self.assertEqual(slugify("New ideas"), "new-ideas")
+        self.assertEqual(slugify("What is new"), "what-is-new")
