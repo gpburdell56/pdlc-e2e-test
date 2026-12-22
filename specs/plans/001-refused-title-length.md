@@ -33,7 +33,7 @@ In `slugify`, the `title` parameter is never reassigned, so its length is still 
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC4) Make the test for refused Titles expect the number of characters at the end of the message, then add it to the error in `slugify`. Cover an empty Title, one character, only spaces, a long Title of symbols, and a Title with symbols between spaces. Keep the Titles the test already has.
+- [x] (AC4) Make the test for refused Titles expect the number of characters at the end of the message, then add it to the error in `slugify`. Cover an empty Title, one character, only spaces, a long Title of symbols, and a Title with symbols between spaces. Keep the Titles the test already has.
 
 ## Definition of done
 - [ ] Every task above is ticked

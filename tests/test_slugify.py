@@ -51,8 +51,22 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("10 m² ½"), "10-m²-½")
 
     def test_ac4_refuses_title_with_no_letters_or_digits(self):
-        message = "^No Slug for this Title:.*no letters or digits"
-        for title in ("", "   ", "?!_-", "\u0301"):
+        refused = (
+            ("", 0),
+            ("?", 1),
+            ("\u0301", 1),
+            ("   ", 3),
+            ("?!_-", 4),
+            (" ?! * ", 6),
+            ("?" * 80, 80),
+            # Stored as two characters, which Unicode can also store as one.
+            ("=\u0338", 2),
+        )
+        for title, number in refused:
+            message = (
+                r"^No Slug for this Title:.*no letters or digits"
+                rf".*\(number of characters: {number}\)\Z"
+            )
             with self.subTest(title=title):
                 with self.assertRaisesRegex(ValueError, message):
                     slugify(title)
