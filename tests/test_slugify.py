@@ -48,9 +48,10 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("10 m² ½"), "10-m²-½")
 
     def test_ac4_refuses_title_with_no_letters_or_digits(self):
+        message = "^No Slug for this Title:.*no letters or digits"
         for title in ("", "   ", "?!_-", "\u0301"):
             with self.subTest(title=title):
-                with self.assertRaisesRegex(ValueError, "no letters or digits"):
+                with self.assertRaisesRegex(ValueError, message):
                     slugify(title)
 
     def test_ac5_cuts_at_last_hyphen_when_limit_falls_inside_letters(self):

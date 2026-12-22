@@ -22,7 +22,7 @@ def slugify(title: str) -> str:
             slug += char
         after_kept = keep
     if not slug:
-        raise ValueError("title has no letters or digits")
+        raise ValueError("No Slug for this Title: it has no letters or digits")
     if len(slug) > MAX_SLUG_LENGTH:
         # One place past the limit: a hyphen there leaves a full-length Slug.
         cut = slug.rfind("-", 0, MAX_SLUG_LENGTH + 1)
