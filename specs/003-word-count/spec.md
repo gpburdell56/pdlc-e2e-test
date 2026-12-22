@@ -25,10 +25,10 @@ Summary: Counts the Words in a Text, so that a Caller knows how long the Text is
 - **Then** the Caller gets the number of Words in the Text, which is 0 when it has none
 
 ### AC2 — A Dash on its own is not counted
-- **Given** a Text with one or more Dashes that have whitespace, or the start or end of the Text, on both sides
+- **Given** a Text with one or more runs of Dashes that have whitespace, or the start or end of the Text, on both sides
 - **When** the Caller asks for its number of Words
 - **Then** those Dashes add nothing to the number
-- **And** a Dash joined to any other character, as in `well-known` or `-5`, leaves that Word counted as one
+- **And** a Dash joined to a character that is not a Dash, as in `well-known` or `-5`, leaves that Word counted as one
 
 ## Decisions
 - **D1 — Every kind of Dash is left out, not only the hyphen on the keyboard.** Chosen over the hyphen alone, because writers also put longer ones, such as `–` and `—`, between Words. The mathematical minus sign `−` is not a Dash, because Unicode lists it as a mathematical symbol. **Assumed (headless)**
