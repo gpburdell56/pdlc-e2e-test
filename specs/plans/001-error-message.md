@@ -30,7 +30,7 @@ The message is in the `raise ValueError(...)` line of `slugify`. Step 4 of the s
 - Test first, as `/build` and `.claude/rules/coding.md` say. In the specs, change only the Implementation section, to describe the code as built. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC4) Make the existing AC4 test also check the fixed start of the message, see it fail on the current message, then change the message in `slugify`
+- [x] (AC4) Make the existing AC4 test also check the fixed start of the message, see it fail on the current message, then change the message in `slugify`
 
 ## Definition of done
 - [ ] Every task above is ticked
