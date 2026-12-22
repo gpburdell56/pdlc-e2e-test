@@ -14,4 +14,8 @@ def join_title(title: str, separator: str, max_length: int) -> str:
                 result += separator
             result += char
         after_kept = keep
+    if len(result) > max_length:
+        # One place past the limit: a separator there leaves a full-length result.
+        cut = result.rfind(separator, 0, max_length + 1)
+        result = result[:cut] if cut != -1 else result[:max_length]
     return result

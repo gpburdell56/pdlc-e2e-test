@@ -37,3 +37,20 @@ class JoinTitleTest(unittest.TestCase):
         for title in ("", "   ", "?!_-", "\u0301"):
             with self.subTest(title=title):
                 self.assertEqual(join_title(title, "-", 50), "")
+
+    def test_g5_cuts_at_last_separator_within_limit(self):
+        self.assertEqual(join_title("one two three", "_", 9), "one_two")
+
+    def test_g5_keeps_full_length_when_separator_is_just_past_limit(self):
+        self.assertEqual(join_title("one two three", "_", 7), "one_two")
+
+    def test_g5_keeps_result_of_exactly_the_limit(self):
+        self.assertEqual(join_title("one two", "_", 7), "one_two")
+
+    def test_g5_cuts_at_limit_when_no_separator_leaves_few_enough(self):
+        self.assertEqual(join_title("abcdef", "_", 4), "abcd")
+        self.assertEqual(join_title("abcdef gh", "_", 4), "abcd")
+
+    def test_g5_counts_characters_of_result_not_title(self):
+        self.assertEqual(join_title("e\u0301" * 4, "_", 4), "\u00e9" * 4)
+        self.assertEqual(join_title("e\u0301" * 5, "_", 4), "\u00e9" * 4)
