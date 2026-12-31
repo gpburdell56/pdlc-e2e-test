@@ -1,0 +1,25 @@
+# BEGIN apm generated files: /
+/.claude/agents/acceptance-reviewer.md linguist-generated
+/.claude/agents/retro-reviewer.md linguist-generated
+/.claude/agents/spec-reviewer.md linguist-generated
+/.claude/rules/change.md linguist-generated
+/.claude/rules/coding.md linguist-generated
+/.claude/rules/grill.md linguist-generated
+/.claude/rules/pdlc.md linguist-generated
+/.claude/rules/specs.md linguist-generated
+/.claude/skills/bootstrap/SKILL.md linguist-generated
+/.claude/skills/bootstrap/assets/constitution.md linguist-generated
+/.claude/skills/bootstrap/assets/glossary.md linguist-generated
+/.claude/skills/bootstrap/assets/specs-readme.md linguist-generated
+/.claude/skills/bootstrap/scripts/permissions.py linguist-generated
+/.claude/skills/build/SKILL.md linguist-generated
+/.claude/skills/retro/SKILL.md linguist-generated
+/.claude/skills/retro/assets/retro-template.md linguist-generated
+/.claude/skills/spec/SKILL.md linguist-generated
+/.claude/skills/spec/assets/component-template.md linguist-generated
+/.claude/skills/spec/assets/plan-template.md linguist-generated
+/.claude/skills/spec/assets/spec-template.md linguist-generated
+/.claude/skills/spec/scripts/check_specs.py linguist-generated
+/.claude/skills/sync/SKILL.md linguist-generated
+/.claude/skills/sync/scripts/open_branches.py linguist-generated
+# END apm generated files: /
