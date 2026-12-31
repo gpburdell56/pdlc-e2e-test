@@ -92,7 +92,7 @@ The other tests keep their names.
 - [x] (001 AC1, AC2, AC5, AC7; Text Cleaner G1, G2, G3, G4, G5) `slugify` uses `_clean_text`, and every test in `tests/test_slugify.py` passes with its assertions untouched. Then rename the tests as the table says.
 - [x] (002 AC1, AC2) `file_name` gives the cleaned Document Title with its letter case and underscores, such as the example in the journey, with accents and with a long Document Title.
 - [x] (002 AC6) `file_name` refuses both kinds of Document Title, each with its reason in the message.
-- [ ] (002 AC3, AC4) A taken name gets the smallest free number: no names at all, the same name with no extension, one or two extensions, a different letter case, the other stored form of an accent, `_2` taken as well, a gap in the numbers, a name of 50 characters, a hidden file such as ".gitignore", which takes nothing, and names passed as an iterator.
+- [x] (002 AC3, AC4) A taken name gets the smallest free number: no names at all, the same name with no extension, one or two extensions, a different letter case, the other stored form of an accent, `_2` taken as well, a gap in the numbers, a name of 50 characters, a hidden file such as ".gitignore", which takes nothing, and names passed as an iterator.
 - [ ] (002 AC5, AC4) A reserved name gets a number, in any letter case, `COM¹` included; "Con" with "con_2.txt" in the folder gives "Con_3"; "Console" and "COM10" stay as they are.
 
 ## Definition of done

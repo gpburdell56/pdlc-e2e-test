@@ -28,7 +28,7 @@ def slugify(title: str) -> str:
 def file_name(title: str, existing_names: Iterable[str]) -> str:
     """Turn a Document Title into a File Name that is not among the existing names."""
     try:
-        return _clean_text(title, "_")
+        name = _clean_text(title, "_")
     except _NoLettersOrDigits:
         raise ValueError("document title has no letters or digits") from None
     except _FirstWordTooLong:
@@ -36,6 +36,20 @@ def file_name(title: str, existing_names: Iterable[str]) -> str:
             "document title's first word is too long: a file name has "
             f"at most {_MAX_CLEAN_LENGTH} characters before any number"
         ) from None
+    ruled_out = {_name_key(existing.split(".", 1)[0]) for existing in existing_names}
+    free_name = name
+    number = 2
+    while _name_key(free_name) in ruled_out:
+        free_name = f"{name}_{number}"
+        number += 1
+    return free_name
+
+
+def _name_key(name: str) -> str:
+    """Give names that differ only in letter case or stored form the same key."""
+    # Normalise again: casefold can leave accents in another order or form.
+    folded = unicodedata.normalize("NFD", name).casefold()
+    return unicodedata.normalize("NFD", folded)
 
 
 class _NoLettersOrDigits(ValueError):
