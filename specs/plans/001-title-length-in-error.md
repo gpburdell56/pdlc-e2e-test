@@ -40,11 +40,11 @@ In `tests/test_slugify.py`, `test_001_ac5_rejects_title_with_no_letters_or_digit
 - [x] (AC5) Change the test of AC5 to expect the number of characters, and see it fail on the message. Keep its Titles, which include an empty one (0), one of only spaces (3) and an apostrophe (1). Add two: a long one made only of symbols, and a symbol stored as several characters, such as the keycap emoji `"#\ufe0f\u20e3"` (3). Then add the number to the message in `slugify`.
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] Each line of `specs/findings.md` under **Fixes findings** is deleted from it (none: the change fixes only the issue)
-- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] Each line of `specs/findings.md` under **Fixes findings** is deleted from it (none: the change fixes only the issue)
+- [x] The acceptance review is done and its BLOCKERs are fixed
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, and a `Closes` line for the issue above. `/build` then opens the pull request with the record; without pull requests, the user is told which branch to merge.
 
