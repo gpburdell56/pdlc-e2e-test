@@ -61,3 +61,31 @@ class SlugifyTest(unittest.TestCase):
     def test_001_ac6_ac2_drops_last_word_of_slug_of_51_characters(self):
         title = "a" * 24 + " " + "b" * 26
         self.assertEqual(slugify(title), "a" * 24)
+
+    def test_001_ac6_leaves_out_whole_word_with_hyphens_inside(self):
+        self.assertEqual(slugify("a" * 40 + " mother-in-law"), "a" * 40)
+
+    def test_001_ac6_leaves_out_whole_word_with_full_stop_inside(self):
+        self.assertEqual(slugify("a" * 47 + " 3.14"), "a" * 47)
+
+    def test_001_ac6_keeps_whole_word_with_full_stop_inside(self):
+        self.assertEqual(slugify("a" * 45 + " 3.14 b"), "a" * 45 + "-3-14")
+
+    def test_001_ac6_does_not_fill_space_with_later_word(self):
+        title = "a" * 40 + " " + "b" * 20 + " c"
+        self.assertEqual(slugify(title), "a" * 40)
+
+    def test_001_ac6_counts_characters_not_bytes(self):
+        title = "\u00e9" * 24 + " " + "\u00e9" * 25
+        self.assertEqual(slugify(title), "\u00e9" * 24 + "-" + "\u00e9" * 25)
+
+    def test_001_ac6_counts_vowel_sign_as_a_character(self):
+        self.assertEqual(slugify("a" * 48 + " \u0915\u093f"), "a" * 48)
+
+    def test_001_ac6_does_not_count_apostrophe(self):
+        title = "a" * 24 + " " + "b" * 24 + "'s"
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 24 + "s")
+
+    def test_001_ac6_counts_letter_and_separate_accent_as_one(self):
+        title = "a" * 24 + " " + "e\u0301" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "\u00e9" * 25)
