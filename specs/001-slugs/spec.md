@@ -17,6 +17,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 
 **Alternatives and failures**
 - When the **Title** is only digits, such as "2026", the **Caller** gets a **Slug** of the same digits. → AC8
+- When the **Slug** would be exactly "new", the **Caller** gets "new-page" instead. → AC9
 - When the **Title** has no letters or digits, the **Caller** gets no **Slug** but a `ValueError` that says how many characters the **Title** has. So they can tell an empty **Title** from a long one made only of symbols. → AC5
 - When the first **Word** alone is too long for a **Slug**, the **Caller** gets a `ValueError` and no **Slug**. → AC7
 
@@ -25,7 +26,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 ### AC1 — A Slug is in lower case
 - **Given** a **Title** that the **Text Cleaner** doesn't refuse
 - **When** the **Caller** calls `slugify` with it
-- **Then** the **Slug** is what the **Text Cleaner** makes of the **Title** put in lower case
+- **Then** the **Slug** is what the **Text Cleaner** makes of the **Title** put in lower case, except where AC9 gives another
 
 ### AC2 — Hyphens join the parts
 - **Given** a **Title** that gives more than one run of letters and digits
@@ -47,6 +48,11 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - **When** the **Caller** calls `slugify` with it
 - **Then** the **Slug** is the same digits, with nothing added
 
+### AC9 — A Slug is never exactly "new"
+- **Given** a **Title** of which the **Text Cleaner**, once it is put in lower case, makes exactly "new", such as "New!"
+- **When** the **Caller** calls `slugify` with it
+- **Then** the **Slug** is "new-page"
+
 ## Decisions
 - **D4 — The separator is a hyphen.** Chosen over an underscore, because hyphens are the usual choice in URLs and stay visible in underlined links. **Assumed (headless)**
 - **D6 — The function is called `slugify`.** Chosen over `slug` and `title_to_slug`, because other libraries use this name for the same job. **Assumed (headless)**
@@ -54,3 +60,5 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - **D14 — A Slug may be only digits.** Chosen over refusing such a **Title** and over adding letters to its **Slug**, because "2026" is a reasonable **Title** and its digits are already readable in a URL. The cost is that such a **Slug** can look like an id number in a **Caller**'s URLs. **Assumed (headless)**
 - **D15 — The number in AC5 counts every character of the Title as the Caller passed it, as Python's `len` does.** So spaces, apostrophes and separate accents count too. Chosen over counting without spaces or after any clean-up, because a **Caller** can check the number against their own text, and a **Title** of only spaces differs from an empty one. The cost is that some symbols that look like one, such as a keycap emoji, count as several. **Assumed (headless)**
 - **D16 — Only the message in AC5 says how many characters the Title has.** Chosen over adding the number to the message in AC7, because it was asked for only when a **Title** has no letters or digits, and AC7 already gives its own reason and limit. **Assumed (headless)**
+- **D17 — "new-page" takes the place of the Slug "new".** In the web app the address `/pages/new` opens the form for creating a page, so nobody could open a page with the **Slug** "new". Chosen over leaving each **Caller** to check for it. The cost is that the **Titles** "New" and "New page" give the same **Slug**.
+- **D18 — "new" is the only Slug that is replaced.** Chosen over a longer list of names or one that the **Caller** passes in, because "new" is the only address known to clash. Longer **Slugs** such as "new-york" stay as they are. **Assumed (headless)**

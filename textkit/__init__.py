@@ -18,7 +18,7 @@ def slugify(title: str) -> str:
     """Turn a Title into a Slug."""
     try:
         # Lower first: some letter and accent pairs are one character only in lower case.
-        return _clean_text(title.lower(), "-")
+        slug = _clean_text(title.lower(), "-")
     except _NoLettersOrDigits:
         raise ValueError(
             "No Slug for this Title: it has no letters or digits "
@@ -29,6 +29,8 @@ def slugify(title: str) -> str:
             "title's first word is too long: "
             f"a slug has at most {_MAX_CLEAN_LENGTH} characters"
         ) from None
+    # In the web app, /pages/new opens the form for creating a page.
+    return "new-page" if slug == "new" else slug
 
 
 def file_name(title: str, existing_names: Iterable[str]) -> str:
