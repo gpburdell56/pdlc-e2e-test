@@ -34,11 +34,11 @@ The behaviour is already there: `slugify` in `textkit/__init__.py` passes the lo
 - [x] (AC8) Add `test_001_ac8_keeps_title_of_only_digits`: `slugify("2026")` gives `"2026"`. It will pass at once, so see it fail once as "Test first" in `.claude/rules/coding.md` says: make one small edit to `slugify` that breaks AC8, run the test, edit the code back at once and run the suite again.
 
 ## Definition of done
-- [ ] Every task above is ticked
-- [ ] Each acceptance criterion above has a passing test
-- [ ] Full test suite passes; lint and typecheck pass, if configured
-- [ ] Each line of `specs/findings.md` under **Fixes findings** is deleted from it (none: #131 is an issue, not a line there)
-- [ ] The acceptance review is done and its BLOCKERs are fixed
+- [x] Every task above is ticked
+- [x] Each acceptance criterion above has a passing test
+- [x] Full test suite passes; lint and typecheck pass, if configured
+- [x] Each line of `specs/findings.md` under **Fixes findings** is deleted from it (none: #131 is an issue, not a line there)
+- [x] The acceptance review is done and its BLOCKERs are fixed
 
 Then `/build`'s last commit deletes this file, with the record as its message: tests added, files changed, the review result, the Process line, and `Closes #131`. `/build` then opens the pull request with the record.
 
