@@ -18,4 +18,7 @@ def slugify(title: str) -> str:
         if not unicodedata.category(char).startswith("M"):
             in_letter = char.isalpha()
         kept += char if in_letter or char.isdigit() else " "
-    return "-".join(kept.split())
+    slug = "-".join(kept.split())
+    if not slug:
+        raise ValueError("title has no letters or digits")
+    return slug

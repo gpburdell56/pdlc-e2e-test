@@ -45,3 +45,11 @@ class SlugifyTest(unittest.TestCase):
 
     def test_001_ac4_leaves_out_curly_apostrophe(self):
         self.assertEqual(slugify("Don\u2019t Stop"), "dont-stop")
+
+    def test_001_ac5_rejects_title_with_no_letters_or_digits(self):
+        for title in ("", "   ", "!?", "'", "½", "™", "\u0301"):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(
+                    ValueError, "^title has no letters or digits$"
+                ):
+                    slugify(title)
