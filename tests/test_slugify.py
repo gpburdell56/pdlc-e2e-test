@@ -58,6 +58,11 @@ class SlugifyTest(unittest.TestCase):
                 ):
                     slugify(title)
 
+    def test_001_ac8_keeps_title_of_only_digits(self):
+        for title in ("2026", "007", "٢٠٢٦"):
+            with self.subTest(title=title):
+                self.assertEqual(slugify(title), title)
+
     def test_text_cleaner_g5_keeps_slug_of_50_characters_whole(self):
         title = "a" * 24 + " " + "b" * 25
         self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)

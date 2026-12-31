@@ -31,7 +31,7 @@ The behaviour is already there: `slugify` in `textkit/__init__.py` passes the lo
 - Test first, as `/build` and `.claude/rules/coding.md` say. Change no spec. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC8) Add `test_001_ac8_keeps_title_of_only_digits`: `slugify("2026")` gives `"2026"`. It will pass at once, so see it fail once as "Test first" in `.claude/rules/coding.md` says: make one small edit to `slugify` that breaks AC8, run the test, edit the code back at once and run the suite again.
+- [x] (AC8) Add `test_001_ac8_keeps_title_of_only_digits`: `slugify("2026")` gives `"2026"`. It will pass at once, so see it fail once as "Test first" in `.claude/rules/coding.md` says: make one small edit to `slugify` that breaks AC8, run the test, edit the code back at once and run the suite again.
 
 ## Definition of done
 - [ ] Every task above is ticked
