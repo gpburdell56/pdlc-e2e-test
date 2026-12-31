@@ -27,5 +27,8 @@ class SlugifyTest(unittest.TestCase):
     def test_001_ac2_replaces_underscore(self):
         self.assertEqual(slugify("snake_case"), "snake-case")
 
+    def test_001_ac2_replaces_marks_that_follow_no_letter(self):
+        self.assertEqual(slugify("1\ufe0f\u20e3 way"), "1-way")
+
     def test_001_ac2_has_no_hyphen_at_either_end(self):
         self.assertEqual(slugify("  --Hi--  "), "hi")

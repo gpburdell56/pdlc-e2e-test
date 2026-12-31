@@ -9,7 +9,10 @@ def word_count(text: str) -> int:
 def slugify(title: str) -> str:
     """Turn a Title into a Slug."""
     kept = ""
+    in_letter = False
     for char in title.lower():
-        is_mark = unicodedata.category(char).startswith("M")
-        kept += char if char.isalpha() or char.isdigit() or is_mark else " "
+        # A combining mark belongs to the letter before it, if there is one.
+        if not unicodedata.category(char).startswith("M"):
+            in_letter = char.isalpha()
+        kept += char if in_letter or char.isdigit() else " "
     return "-".join(kept.split())
