@@ -1,4 +1,5 @@
 import unicodedata
+from collections.abc import Iterable
 
 _MAX_CLEAN_LENGTH = 50
 
@@ -22,6 +23,11 @@ def slugify(title: str) -> str:
             "title's first word is too long: "
             f"a slug has at most {_MAX_CLEAN_LENGTH} characters"
         ) from None
+
+
+def file_name(title: str, existing_names: Iterable[str]) -> str:
+    """Turn a Document Title into a File Name that is not among the existing names."""
+    return _clean_text(title, "_")
 
 
 class _NoLettersOrDigits(ValueError):
