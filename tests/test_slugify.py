@@ -50,11 +50,22 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("Don\u2019t Stop"), "dont-stop")
 
     def test_001_ac5_rejects_title_with_no_letters_or_digits(self):
-        for title in ("", "   ", "!?", "'", "½", "™", "\u0301"):
+        for title, length in (
+            ("", 0),
+            ("   ", 3),
+            ("!?", 2),
+            ("'", 1),
+            ("½", 1),
+            ("™", 1),
+            ("\u0301", 1),
+            ("#\ufe0f\u20e3", 3),
+            ("*" * 120, 120),
+        ):
             with self.subTest(title=title):
                 with self.assertRaisesRegex(
                     ValueError,
-                    "^No Slug for this Title: it has no letters or digits$",
+                    "^No Slug for this Title: it has no letters or digits "
+                    rf"\(length in characters: {length}\)$",
                 ):
                     slugify(title)
 

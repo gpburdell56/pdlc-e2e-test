@@ -37,7 +37,7 @@ In `tests/test_slugify.py`, `test_001_ac5_rejects_title_with_no_letters_or_digit
 - Test first, as `/build` and `.claude/rules/coding.md` say. Change no spec. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC5) Change the test of AC5 to expect the number of characters, and see it fail on the message. Keep its Titles, which include an empty one (0), one of only spaces (3) and an apostrophe (1). Add two: a long one made only of symbols, and a symbol stored as several characters, such as the keycap emoji `"#\ufe0f\u20e3"` (3). Then add the number to the message in `slugify`.
+- [x] (AC5) Change the test of AC5 to expect the number of characters, and see it fail on the message. Keep its Titles, which include an empty one (0), one of only spaces (3) and an apostrophe (1). Add two: a long one made only of symbols, and a symbol stored as several characters, such as the keycap emoji `"#\ufe0f\u20e3"` (3). Then add the number to the message in `slugify`.
 
 ## Definition of done
 - [ ] Every task above is ticked

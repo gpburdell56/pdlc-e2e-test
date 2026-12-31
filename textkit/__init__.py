@@ -21,7 +21,8 @@ def slugify(title: str) -> str:
         return _clean_text(title.lower(), "-")
     except _NoLettersOrDigits:
         raise ValueError(
-            "No Slug for this Title: it has no letters or digits"
+            "No Slug for this Title: it has no letters or digits "
+            f"(length in characters: {len(title)})"
         ) from None
     except _FirstWordTooLong:
         raise ValueError(
