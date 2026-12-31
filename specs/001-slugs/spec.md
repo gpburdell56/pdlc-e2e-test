@@ -46,7 +46,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 ### AC5 — A Title with no letters or digits is refused
 - **Given** a **Title** with no letters or digits, an empty one included
 - **When** the **Caller** calls `slugify` with it
-- **Then** it raises a `ValueError` whose message says that the **Title** has no letters or digits
+- **Then** it raises a `ValueError` whose message starts with "No Slug for this Title:" and then says that the **Title** has no letters or digits
 
 ### AC6 — A Slug has at most 50 characters and never part of a Word
 - **Given** a **Title** that would give a **Slug** of more than 50 characters, hyphens included, and that AC7 doesn't refuse
@@ -71,3 +71,4 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - **D10 — A first Word that is too long is refused.** Chosen over cutting that **Word** and over going past 50 characters, because each breaks half of the rule. The cost is that a long **Title** in a script written without spaces, such as Chinese, can be refused; the **Caller** can then give a shorter one or add spaces. **Assumed (headless)**
 - **D11 — The limit counts Unicode characters, as Python's `len` does.** Chosen over counting bytes or the percent-encoded form, because a **Caller** can check it easily and it treats every script the same. A vowel sign or accent stored as its own character counts as one. **Assumed (headless)**
 - **D12 — A Slug ends at the first Word that doesn't fit, even if a later one would.** Chosen over filling the space with a later, shorter **Word**, because leaving out one in the middle can change the meaning. **Assumed (headless)**
+- **D13 — Only the message in AC5 has to start with "No Slug for this Title:".** Chosen over giving the message in AC7 the same start, because the fixed start was asked for only when a **Title** has no letters or digits. The cost is that a **Caller** can't recognise both refusals by one start. **Assumed (headless)**
