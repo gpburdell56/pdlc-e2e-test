@@ -74,6 +74,20 @@ class SlugifyTest(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(slugify(title), title)
 
+    def test_001_ac9_gives_new_page_instead_of_new(self):
+        for title in ("new", "NEW", " New! ", "ne'w", "new " + "a" * 50):
+            with self.subTest(title=title):
+                self.assertEqual(slugify(title), "new-page")
+
+    def test_001_ac9_keeps_slug_that_only_contains_new(self):
+        for title, slug in (
+            ("New York", "new-york"),
+            ("Brand new", "brand-new"),
+            ("News", "news"),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(slugify(title), slug)
+
     def test_text_cleaner_g5_keeps_slug_of_50_characters_whole(self):
         title = "a" * 24 + " " + "b" * 25
         self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
