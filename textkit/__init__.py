@@ -1,6 +1,6 @@
 import unicodedata
 
-_MAX_SLUG_LENGTH = 50
+_MAX_CLEAN_LENGTH = 50
 
 
 def word_count(text: str) -> int:
@@ -10,30 +10,50 @@ def word_count(text: str) -> int:
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug."""
-    text = title.replace("'", "").replace("\u2019", "")
-    # Lower first: some letter and accent pairs are one character only in lower case.
-    text = unicodedata.normalize("NFC", text.lower())
-    slug = ""
+    try:
+        # Lower first: some letter and accent pairs are one character only in lower case.
+        return _clean_text(title.lower(), "-")
+    except _NoLettersOrDigits:
+        raise ValueError(
+            "No Slug for this Title: it has no letters or digits"
+        ) from None
+    except _FirstWordTooLong:
+        raise ValueError(
+            "title's first word is too long: "
+            f"a slug has at most {_MAX_CLEAN_LENGTH} characters"
+        ) from None
+
+
+class _NoLettersOrDigits(ValueError):
+    """The Text Cleaner refuses a text with no letters or digits."""
+
+
+class _FirstWordTooLong(ValueError):
+    """The Text Cleaner refuses a text whose first Word is too long."""
+
+
+def _clean_text(text: str, separator: str) -> str:
+    """Turn a text into its first Words, with one separator between the parts."""
+    text = text.replace("'", "").replace("\u2019", "")
+    text = unicodedata.normalize("NFC", text)
+    result = ""
     for word in text.split():
-        part = _slug_part(word)
+        part = _clean_word(word, separator)
         if not part:
             continue
-        longer_slug = f"{slug}-{part}" if slug else part
-        if len(longer_slug) > _MAX_SLUG_LENGTH:
-            if not slug:
-                raise ValueError(
-                    "title's first word is too long: "
-                    f"a slug has at most {_MAX_SLUG_LENGTH} characters"
-                )
+        longer_result = f"{result}{separator}{part}" if result else part
+        if len(longer_result) > _MAX_CLEAN_LENGTH:
+            if not result:
+                raise _FirstWordTooLong
             break
-        slug = longer_slug
-    if not slug:
-        raise ValueError("No Slug for this Title: it has no letters or digits")
-    return slug
+        result = longer_result
+    if not result:
+        raise _NoLettersOrDigits
+    return result
 
 
-def _slug_part(word: str) -> str:
-    """Turn one Word into its part of a Slug, empty if it has no letters or digits."""
+def _clean_word(word: str, separator: str) -> str:
+    """Turn one Word into its part of the result, empty if it has no letters or digits."""
     kept = ""
     in_letter = False
     for char in word:
@@ -41,4 +61,4 @@ def _slug_part(word: str) -> str:
         if not unicodedata.category(char).startswith("M"):
             in_letter = char.isalpha()
         kept += char if in_letter or char.isdigit() else " "
-    return "-".join(kept.split())
+    return separator.join(kept.split())

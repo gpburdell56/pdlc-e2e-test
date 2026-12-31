@@ -88,7 +88,7 @@ The other tests keep their names.
 - Test first, as `/build` and `.claude/rules/coding.md` say. Change no spec. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (Text Cleaner G1, G2, G3, G4, G5, G6, G7) In `tests/test_text_cleaner.py`, test `_clean_text` directly: it keeps letter case (G1), uses the separator it is given (G2), and refuses each kind of text with its own error (G6, G7). Then move the code out of `slugify`.
+- [x] (Text Cleaner G1, G2, G3, G4, G5, G6, G7) In `tests/test_text_cleaner.py`, test `_clean_text` directly: it keeps letter case (G1), uses the separator it is given (G2), and refuses each kind of text with its own error (G6, G7). Then move the code out of `slugify`.
 - [ ] (001 AC1, AC2, AC5, AC7; Text Cleaner G1, G2, G3, G4, G5) `slugify` uses `_clean_text`, and every test in `tests/test_slugify.py` passes with its assertions untouched. Then rename the tests as the table says.
 - [ ] (002 AC1, AC2) `file_name` gives the cleaned Document Title with its letter case and underscores, such as the example in the journey, with accents and with a long Document Title.
 - [ ] (002 AC6) `file_name` refuses both kinds of Document Title, each with its reason in the message.
