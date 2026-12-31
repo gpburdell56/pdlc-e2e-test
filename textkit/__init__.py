@@ -20,6 +20,11 @@ def slugify(title: str) -> str:
             continue
         longer_slug = f"{slug}-{part}" if slug else part
         if len(longer_slug) > _MAX_SLUG_LENGTH:
+            if not slug:
+                raise ValueError(
+                    "title's first word is too long: "
+                    f"a slug has at most {_MAX_SLUG_LENGTH} characters"
+                )
             break
         slug = longer_slug
     if not slug:

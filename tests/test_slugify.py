@@ -92,3 +92,20 @@ class SlugifyTest(unittest.TestCase):
     def test_001_ac6_counts_letter_and_separate_accent_as_one(self):
         title = "a" * 24 + " " + "e\u0301" * 25
         self.assertEqual(slugify(title), "a" * 24 + "-" + "\u00e9" * 25)
+
+    def test_001_ac7_accepts_first_word_of_50_characters(self):
+        self.assertEqual(slugify("a" * 50 + " b"), "a" * 50)
+
+    def test_001_ac7_rejects_first_word_that_is_too_long(self):
+        for title in (
+            "a" * 51,
+            "a" * 51 + " b",
+            "& " + "a" * 51,
+            "-".join(["abcd"] * 11),
+        ):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "^title's first word is too long: a slug has at most 50 characters$",
+                ):
+                    slugify(title)
