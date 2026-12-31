@@ -17,7 +17,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 
 **Alternatives and failures**
 - When the **Title** is only digits, such as "2026", the **Caller** gets a **Slug** of the same digits. → AC8
-- When the **Title** has no letters or digits, the **Caller** gets a `ValueError` and no **Slug**. → AC5
+- When the **Title** has no letters or digits, the **Caller** gets no **Slug** but a `ValueError` that says how many characters the **Title** has. So they can tell an empty **Title** from a long one made only of symbols. → AC5
 - When the first **Word** alone is too long for a **Slug**, the **Caller** gets a `ValueError` and no **Slug**. → AC7
 
 ## Requirements & acceptance criteria
@@ -35,7 +35,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 ### AC5 — A Title with no letters or digits is refused
 - **Given** a **Title** that the **Text Cleaner** refuses because it has no letters or digits
 - **When** the **Caller** calls `slugify` with it
-- **Then** it raises a `ValueError` whose message starts with "No Slug for this Title:" and then says that the **Title** has no letters or digits
+- **Then** it raises a `ValueError` whose message starts with "No Slug for this Title:" and then says that the **Title** has no letters or digits and how many characters it has, 0 for an empty one
 
 ### AC7 — A Title whose first Word is too long is refused
 - **Given** a **Title** that, put in lower case, the **Text Cleaner** refuses because its first **Word** is too long
@@ -52,3 +52,5 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - **D6 — The function is called `slugify`.** Chosen over `slug` and `title_to_slug`, because other libraries use this name for the same job. **Assumed (headless)**
 - **D13 — Only the message in AC5 has to start with "No Slug for this Title:".** Chosen over giving the message in AC7 the same start, because the fixed start was asked for only when a **Title** has no letters or digits. The cost is that a **Caller** can't recognise both refusals by one start. **Assumed (headless)**
 - **D14 — A Slug may be only digits.** Chosen over refusing such a **Title** and over adding letters to its **Slug**, because "2026" is a reasonable **Title** and its digits are already readable in a URL. The cost is that such a **Slug** can look like an id number in a **Caller**'s URLs. **Assumed (headless)**
+- **D15 — The number in AC5 counts every character of the Title as the Caller passed it, as Python's `len` does.** So spaces, apostrophes and separate accents count too. Chosen over counting without spaces or after any clean-up, because a **Caller** can check the number against their own text, and a **Title** of only spaces differs from an empty one. The cost is that some symbols that look like one, such as a keycap emoji, count as several. **Assumed (headless)**
+- **D16 — Only the message in AC5 says how many characters the Title has.** Chosen over adding the number to the message in AC7, because it was asked for only when a **Title** has no letters or digits, and AC7 already gives its own reason and limit. **Assumed (headless)**
