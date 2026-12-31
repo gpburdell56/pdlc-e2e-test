@@ -9,6 +9,21 @@ class SlugifyTest(unittest.TestCase):
     def test_001_ac1_ac2_keeps_digits(self):
         self.assertEqual(slugify("3.14"), "3-14")
 
+    def test_001_ac1_keeps_letters_of_other_scripts(self):
+        self.assertEqual(slugify("北京"), "北京")
+
+    def test_001_ac1_keeps_accents_in_lower_case(self):
+        self.assertEqual(slugify("CAF\u00c9"), "caf\u00e9")
+
+    def test_001_ac1_keeps_vowel_signs(self):
+        self.assertEqual(slugify("हिन्दी"), "हिन्दी")
+
+    def test_001_ac1_keeps_superscript_digit(self):
+        self.assertEqual(slugify("x²"), "x²")
+
+    def test_001_ac2_replaces_fraction(self):
+        self.assertEqual(slugify("1½ cups"), "1-cups")
+
     def test_001_ac2_replaces_underscore(self):
         self.assertEqual(slugify("snake_case"), "snake-case")
 

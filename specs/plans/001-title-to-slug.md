@@ -51,7 +51,7 @@ Callers need a readable part of a URL made from a Title, by one set of rules. `t
 
 ## Tasks
 - [x] (AC1, AC2) Add a `slugify` stub that returns a wrong value, then make plain Titles work: "Hello, World!" → "hello-world", "3.14" → "3-14", "snake_case" → "snake-case", and "  --Hi--  " → "hi"
-- [ ] (AC1) Keep letters, digits, accents and vowel signs of any script: "北京" → "北京", "Café" → "café", "हिन्दी" → "हिन्दी", "x²" → "x²"
+- [x] (AC1) Keep letters, digits, accents and vowel signs of any script: "北京" → "北京", "Café" → "café", "हिन्दी" → "हिन्दी", "x²" → "x²"
 - [ ] (AC2) Treat a mark that follows no letter as another character: the keycap "1" U+FE0F U+20E3 followed by " way" → "1-way"
 - [ ] (AC3) Give one Slug for both stored forms: "Caf" U+00E9 and "Cafe" U+0301 → "caf" U+00E9, and "J" U+030C → U+01F0
 - [ ] (AC4) Leave out both apostrophes: "Don't Stop" and "Don’t Stop" → "dont-stop"
