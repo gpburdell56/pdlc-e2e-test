@@ -9,8 +9,11 @@ class WordCountTest(unittest.TestCase):
     def test_003_ac1_empty(self):
         self.assertEqual(word_count(""), 0)
 
+    def test_003_ac1_any_whitespace_sets_words_apart(self):
+        self.assertEqual(word_count("hello\nbig\tworld"), 3)
+
     def test_003_ac2_leaves_out_a_dash_on_its_own(self):
-        for dash in ("-", "\u2013", "\u2014", "--"):
+        for dash in ("-", "\u2011", "\u2013", "\u2014", "--"):
             with self.subTest(dash=dash):
                 self.assertEqual(word_count(f"red {dash} green"), 2)
 
