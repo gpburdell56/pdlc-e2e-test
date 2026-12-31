@@ -39,3 +39,9 @@ class SlugifyTest(unittest.TestCase):
 
     def test_001_ac3_joins_accent_that_fits_only_the_lower_case_letter(self):
         self.assertEqual(slugify("J\u030c"), "\u01f0")
+
+    def test_001_ac4_leaves_out_straight_apostrophe(self):
+        self.assertEqual(slugify("Don't Stop"), "dont-stop")
+
+    def test_001_ac4_leaves_out_curly_apostrophe(self):
+        self.assertEqual(slugify("Don\u2019t Stop"), "dont-stop")

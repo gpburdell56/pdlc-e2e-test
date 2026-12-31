@@ -54,7 +54,7 @@ Callers need a readable part of a URL made from a Title, by one set of rules. `t
 - [x] (AC1) Keep letters, digits, accents and vowel signs of any script: "北京" → "北京", "Café" → "café", "हिन्दी" → "हिन्दी", "x²" → "x²"
 - [x] (AC2) Treat a mark that follows no letter as another character: the keycap "1" U+FE0F U+20E3 followed by " way" → "1-way"
 - [x] (AC3) Give one Slug for both stored forms: "Caf" U+00E9 and "Cafe" U+0301 → "caf" U+00E9, and "J" U+030C → U+01F0
-- [ ] (AC4) Leave out both apostrophes: "Don't Stop" and "Don’t Stop" → "dont-stop"
+- [x] (AC4) Leave out both apostrophes: "Don't Stop" and "Don’t Stop" → "dont-stop"
 - [ ] (AC5) Raise the `ValueError` and check its message, for "", "   ", "!?", "'", "½", "™" and a lone U+0301
 
 ## Definition of done

@@ -8,10 +8,12 @@ def word_count(text: str) -> int:
 
 def slugify(title: str) -> str:
     """Turn a Title into a Slug."""
+    text = title.replace("'", "").replace("\u2019", "")
+    # Lower first: some letter and accent pairs are one character only in lower case.
+    text = unicodedata.normalize("NFC", text.lower())
     kept = ""
     in_letter = False
-    # Lower first: some letter and accent pairs are one character only in lower case.
-    for char in unicodedata.normalize("NFC", title.lower()):
+    for char in text:
         # A combining mark belongs to the letter before it, if there is one.
         if not unicodedata.category(char).startswith("M"):
             in_letter = char.isalpha()
