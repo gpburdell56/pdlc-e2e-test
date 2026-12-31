@@ -3,6 +3,11 @@ from collections.abc import Iterable
 
 _MAX_CLEAN_LENGTH = 50
 
+# The names Windows reserves for devices, as _name_key gives them.
+_RESERVED_NAME_KEYS = {"con", "prn", "aux", "nul"} | {
+    device + digit for device in ("com", "lpt") for digit in "123456789\u00b9\u00b2\u00b3"
+}
+
 
 def word_count(text: str) -> int:
     """Count whitespace-separated words."""
@@ -37,6 +42,7 @@ def file_name(title: str, existing_names: Iterable[str]) -> str:
             f"at most {_MAX_CLEAN_LENGTH} characters before any number"
         ) from None
     ruled_out = {_name_key(existing.split(".", 1)[0]) for existing in existing_names}
+    ruled_out |= _RESERVED_NAME_KEYS
     free_name = name
     number = 2
     while _name_key(free_name) in ruled_out:

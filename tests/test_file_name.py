@@ -59,6 +59,23 @@ class FileNameTest(unittest.TestCase):
             file_name("Report", iter(["Report_2.pdf", "Report.pdf"])), "Report_3"
         )
 
+    def test_002_ac5_ac4_numbers_reserved_name(self):
+        reserved = ["CON", "PRN", "AUX", "NUL"]
+        for device in ("COM", "LPT"):
+            reserved += [device + digit for digit in "123456789\u00b9\u00b2\u00b3"]
+        for name in reserved:
+            for title in (name, name.lower(), name.capitalize()):
+                with self.subTest(title=title):
+                    self.assertEqual(file_name(title, []), title + "_2")
+
+    def test_002_ac5_ac4_skips_taken_number_of_reserved_name(self):
+        self.assertEqual(file_name("Con", ["con_2.txt"]), "Con_3")
+
+    def test_002_ac5_keeps_name_that_only_resembles_a_reserved_one(self):
+        for title in ("Console", "COM10", "COM0", "COM", "LPT\u2074"):
+            with self.subTest(title=title):
+                self.assertEqual(file_name(title, []), title)
+
     def test_002_ac6_rejects_title_with_no_letters_or_digits(self):
         for title in ("", "   ", "!?", "_", "\u00bd"):
             with self.subTest(title=title):
