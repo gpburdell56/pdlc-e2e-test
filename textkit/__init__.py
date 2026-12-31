@@ -27,7 +27,15 @@ def slugify(title: str) -> str:
 
 def file_name(title: str, existing_names: Iterable[str]) -> str:
     """Turn a Document Title into a File Name that is not among the existing names."""
-    return _clean_text(title, "_")
+    try:
+        return _clean_text(title, "_")
+    except _NoLettersOrDigits:
+        raise ValueError("document title has no letters or digits") from None
+    except _FirstWordTooLong:
+        raise ValueError(
+            "document title's first word is too long: a file name has "
+            f"at most {_MAX_CLEAN_LENGTH} characters before any number"
+        ) from None
 
 
 class _NoLettersOrDigits(ValueError):

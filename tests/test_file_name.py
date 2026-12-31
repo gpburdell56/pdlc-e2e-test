@@ -19,3 +19,17 @@ class FileNameTest(unittest.TestCase):
 
     def test_002_ac2_replaces_hyphens(self):
         self.assertEqual(file_name("Mother-in-Law", []), "Mother_in_Law")
+
+    def test_002_ac6_rejects_title_with_no_letters_or_digits(self):
+        for title in ("", "   ", "!?", "_", "\u00bd"):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(ValueError, "no letters or digits"):
+                    file_name(title, [])
+
+    def test_002_ac6_rejects_first_word_that_is_too_long(self):
+        for title in ("A" * 51, "& " + "A" * 51 + " b"):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(
+                    ValueError, "first word is too long: .* at most 50 characters"
+                ):
+                    file_name(title, [])
