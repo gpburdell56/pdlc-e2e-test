@@ -30,6 +30,9 @@ class SlugifyTest(unittest.TestCase):
     def test_001_ac2_replaces_marks_that_follow_no_letter(self):
         self.assertEqual(slugify("1\ufe0f\u20e3 way"), "1-way")
 
+    def test_001_ac2_leaves_out_mark_at_start_of_word(self):
+        self.assertEqual(slugify("a \u0301b"), "a-b")
+
     def test_001_ac2_has_no_hyphen_at_either_end(self):
         self.assertEqual(slugify("  --Hi--  "), "hi")
 
@@ -51,5 +54,58 @@ class SlugifyTest(unittest.TestCase):
             with self.subTest(title=title):
                 with self.assertRaisesRegex(
                     ValueError, "^title has no letters or digits$"
+                ):
+                    slugify(title)
+
+    def test_001_ac6_keeps_slug_of_50_characters_whole(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_001_ac6_ac2_drops_last_word_of_slug_of_51_characters(self):
+        title = "a" * 24 + " " + "b" * 26
+        self.assertEqual(slugify(title), "a" * 24)
+
+    def test_001_ac6_leaves_out_whole_word_with_hyphens_inside(self):
+        self.assertEqual(slugify("a" * 40 + " mother-in-law"), "a" * 40)
+
+    def test_001_ac6_leaves_out_whole_word_with_full_stop_inside(self):
+        self.assertEqual(slugify("a" * 47 + " 3.14"), "a" * 47)
+
+    def test_001_ac6_keeps_whole_word_with_full_stop_inside(self):
+        self.assertEqual(slugify("a" * 45 + " 3.14 b"), "a" * 45 + "-3-14")
+
+    def test_001_ac6_does_not_fill_space_with_later_word(self):
+        title = "a" * 40 + " " + "b" * 20 + " c"
+        self.assertEqual(slugify(title), "a" * 40)
+
+    def test_001_ac6_counts_characters_not_bytes(self):
+        title = "\u00e9" * 24 + " " + "\u00e9" * 25
+        self.assertEqual(slugify(title), "\u00e9" * 24 + "-" + "\u00e9" * 25)
+
+    def test_001_ac6_counts_vowel_sign_as_a_character(self):
+        self.assertEqual(slugify("a" * 48 + " \u0915\u093f"), "a" * 48)
+
+    def test_001_ac6_does_not_count_apostrophe(self):
+        title = "a" * 24 + " " + "b" * 24 + "'s"
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 24 + "s")
+
+    def test_001_ac6_counts_letter_and_separate_accent_as_one(self):
+        title = "a" * 24 + " " + "e\u0301" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "\u00e9" * 25)
+
+    def test_001_ac7_accepts_first_word_of_50_characters(self):
+        self.assertEqual(slugify("a" * 50 + " b"), "a" * 50)
+
+    def test_001_ac7_rejects_first_word_that_is_too_long(self):
+        for title in (
+            "a" * 51,
+            "a" * 51 + " b",
+            "& " + "a" * 51,
+            "-".join(["abcd"] * 11),
+        ):
+            with self.subTest(title=title):
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "^title's first word is too long: a slug has at most 50 characters$",
                 ):
                     slugify(title)
