@@ -16,6 +16,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 1. The **Caller** passes one **Title** to `slugify`, such as "Hello, World!", and gets back its **Slug**, "hello-world". The **Slug** has the **Title**'s letters and digits in lower case, with a single hyphen in place of any other characters between them. → AC1, AC2
 
 **Alternatives and failures**
+- When the **Title** is only digits, such as "2026", the **Caller** gets a **Slug** of the same digits. → AC8
 - When the **Title** has no letters or digits, the **Caller** gets a `ValueError` and no **Slug**. → AC5
 - When the first **Word** alone is too long for a **Slug**, the **Caller** gets a `ValueError` and no **Slug**. → AC7
 
@@ -41,7 +42,13 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - **When** the **Caller** calls `slugify` with it
 - **Then** it raises a `ValueError` whose message says that the first **Word** is too long and that the limit is 50 characters
 
+### AC8 — A Title of only digits keeps its digits
+- **Given** a **Title** of only digits, such as "2026", that the **Text Cleaner** doesn't refuse
+- **When** the **Caller** calls `slugify` with it
+- **Then** the **Slug** is the same digits, with nothing added
+
 ## Decisions
 - **D4 — The separator is a hyphen.** Chosen over an underscore, because hyphens are the usual choice in URLs and stay visible in underlined links. **Assumed (headless)**
 - **D6 — The function is called `slugify`.** Chosen over `slug` and `title_to_slug`, because other libraries use this name for the same job. **Assumed (headless)**
 - **D13 — Only the message in AC5 has to start with "No Slug for this Title:".** Chosen over giving the message in AC7 the same start, because the fixed start was asked for only when a **Title** has no letters or digits. The cost is that a **Caller** can't recognise both refusals by one start. **Assumed (headless)**
+- **D14 — A Slug may be only digits.** Chosen over refusing such a **Title** and over adding letters to its **Slug**, because "2026" is a reasonable **Title** and its digits are already readable in a URL. The cost is that such a **Slug** can look like an id number in a **Caller**'s URLs. **Assumed (headless)**
