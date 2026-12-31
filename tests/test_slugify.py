@@ -53,3 +53,11 @@ class SlugifyTest(unittest.TestCase):
                     ValueError, "^title has no letters or digits$"
                 ):
                     slugify(title)
+
+    def test_001_ac6_keeps_slug_of_50_characters_whole(self):
+        title = "a" * 24 + " " + "b" * 25
+        self.assertEqual(slugify(title), "a" * 24 + "-" + "b" * 25)
+
+    def test_001_ac6_ac2_drops_last_word_of_slug_of_51_characters(self):
+        title = "a" * 24 + " " + "b" * 26
+        self.assertEqual(slugify(title), "a" * 24)

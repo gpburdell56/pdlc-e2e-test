@@ -47,7 +47,7 @@ All the code is in `slugify` in `textkit/__init__.py`; its signature stays the s
 - Test first, as `/build` and `.claude/rules/coding.md` say. Change no spec. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC6, AC2) End a long Slug at the last whole Word that fits. Test a Slug of exactly 50 characters, which stays whole, and one of 51, which loses its last Word and has no hyphen at the end.
+- [x] (AC6, AC2) End a long Slug at the last whole Word that fits. Test a Slug of exactly 50 characters, which stays whole, and one of 51, which loses its last Word and has no hyphen at the end.
 - [ ] (AC6) Test the choices behind the rule: a Word with a hyphen or full stop inside it is kept or left out whole (D9), a later short Word doesn't fill the space (D12), and characters are counted, not bytes, after apostrophes are left out and accents joined (D11).
 - [ ] (AC2) Test that a combining mark at the start of a Word, such as in `"a \u0301b"`, is still left out (D7), giving "a-b". It passes already, so see it fail once as `.claude/rules/coding.md` says.
 - [ ] (AC7) Refuse a Title whose first Word is too long. Test a first Word of 50 characters, which is accepted, and one of 51; one after a Word with nothing to keep, such as "&"; and one with hyphens inside it (D9, D10). Check that the message names the limit.
