@@ -13,7 +13,7 @@ Summary: Turns a Title into a Slug of at most 50 characters, for a Caller who ne
 - Rewriting letters in another alphabet, such as "北京" as "beijing".
 
 ## User journey
-1. The **Caller** gives a **Title** to `slugify` and gets back its **Slug**: the letters and digits in lower case, with hyphens between the parts. → AC1, AC2, AC3
+1. The **Caller** passes one **Title** to `slugify`, such as "Hello, World!", and gets back its **Slug**, "hello-world". The **Slug** has the **Title**'s letters and digits in lower case, with a single hyphen in place of any other characters between them. → AC1, AC2, AC3
 
 **Alternatives and failures**
 - When the **Title** has an apostrophe, the **Caller** gets a **Slug** that isn't split there. → AC4
