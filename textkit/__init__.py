@@ -28,7 +28,7 @@ def slugify(title: str) -> str:
             break
         slug = longer_slug
     if not slug:
-        raise ValueError("title has no letters or digits")
+        raise ValueError("No Slug for this Title: it has no letters or digits")
     return slug
 
 

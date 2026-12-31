@@ -31,7 +31,7 @@ In `tests/test_slugify.py`, `test_001_ac5_rejects_title_with_no_letters_or_digit
 - Test first, as `/build` and `.claude/rules/coding.md` say. Change no spec. Don't work outside this plan's scope: if a criterion or decision gets in the way, stop and tell the user to run `/spec`. A problem this plan doesn't cover becomes a line in `specs/findings.md`, not a fix in this change.
 
 ## Tasks
-- [ ] (AC5) Change the message that `test_001_ac5_rejects_title_with_no_letters_or_digits` expects, see it fail on the old message, then change the message in `slugify`
+- [x] (AC5) Change the message that `test_001_ac5_rejects_title_with_no_letters_or_digits` expects, see it fail on the old message, then change the message in `slugify`
 
 ## Definition of done
 - [ ] Every task above is ticked
