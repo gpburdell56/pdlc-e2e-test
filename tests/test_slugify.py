@@ -53,7 +53,8 @@ class SlugifyTest(unittest.TestCase):
         for title in ("", "   ", "!?", "'", "½", "™", "\u0301"):
             with self.subTest(title=title):
                 with self.assertRaisesRegex(
-                    ValueError, "^title has no letters or digits$"
+                    ValueError,
+                    "^No Slug for this Title: it has no letters or digits$",
                 ):
                     slugify(title)
 
