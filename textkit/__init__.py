@@ -10,8 +10,13 @@ _RESERVED_NAME_KEYS = {"con", "prn", "aux", "nul"} | {
 
 
 def word_count(text: str) -> int:
-    """Count whitespace-separated words."""
-    return len(text.split())
+    """Count the Words in a text, except those made only of dashes."""
+    return sum(not _is_only_dashes(word) for word in text.split())
+
+
+def _is_only_dashes(word: str) -> bool:
+    """Say whether every character of a Word is a dash."""
+    return all(unicodedata.category(char) == "Pd" for char in word)
 
 
 def slugify(title: str) -> str:
